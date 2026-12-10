@@ -19,8 +19,7 @@ const agendar = trialContact();
   <div class="hero__frame">
     <div class="hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow">Inglês em {site.city}</p>
-        <h1 id="hero-title"><span class="hero__linha">Um jeito diferente</span> <span class="hero__linha hero__accent">de aprender inglês!</span></h1>
+        <h1 id="hero-title"><span class="eyebrow hero__kicker">Escola de inglês em {site.city}</span> <span class="hero__linha">Um jeito diferente</span> <span class="hero__linha hero__accent">de aprender inglês!</span></h1>
         <p class="lead">
           Desde {site.foundingYear}, a Loft English ajuda crianças, adolescentes e adultos a falar inglês com mais confiança,
           com foco em pronúncia e conversação.
@@ -147,6 +146,14 @@ const agendar = trialContact();
 
   .hero__linha {
     display: block;
+  }
+
+  /* Rótulo dentro do H1 (palavra-chave local), com o mesmo visual do .eyebrow */
+  .hero__kicker {
+    display: flex;
+    margin-bottom: var(--sp-5);
+    line-height: 1.3;
+    text-wrap: pretty;
   }
 
   .hero__accent {

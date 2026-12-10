@@ -14,11 +14,23 @@ import Depoimentos from '../components/home/Depoimentos.astro';
 import { courses } from '../data/courses';
 import { faq } from '../data/faq';
 import { site } from '../config/site';
+
+const semHtml = (s: string) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: semHtml(f.a) },
+  })),
+};
 ---
 
 <BaseLayout
-  title="Loft English: escola de inglês em São Gabriel da Palha – ES"
-  description="Escola de inglês desde 2014 em São Gabriel da Palha (ES), com foco em pronúncia e conversação. Kids, Teens e Adults, presencial ou online ao vivo. Agende sua aula experimental gratuita."
+  schema={[faqSchema]}
+  title="Escola de inglês em São Gabriel da Palha (ES) | Loft English"
+  description="Escola de inglês em São Gabriel da Palha (ES) desde 2014. Kids, Teens e Adults com foco em conversação, presencial ou online ao vivo. Aula experimental grátis."
 >
   <Hero />
 
@@ -27,10 +39,10 @@ import { site } from '../config/site';
     <div class="container">
       <div class="audiences__head">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Cursos</p>
-          <h2 id="aud-title">Cada fase tem seu jeito de aprender.</h2>
+          <p class="eyebrow">Kids, Teens e Adults</p>
+          <h2 id="aud-title">Cursos de inglês para cada fase da vida.</h2>
         </div>
-        <p class="lead" data-reveal style="--reveal-delay:150ms">Presencial em {site.city} e região ou online ao vivo, em aulas individuais (VIP) ou em pequenos grupos.</p>
+        <p class="lead" data-reveal style="--reveal-delay:150ms">Cada fase tem seu jeito de aprender: aulas presenciais em {site.city} e região ou online ao vivo, individuais (VIP) ou em pequenos grupos.</p>
       </div>
       <div class="audiences__grid">
         {
@@ -74,8 +86,8 @@ import { site } from '../config/site';
   <section class="section faq-section" aria-labelledby="faq-title">
     <div class="container faq-section__grid">
       <div class="section-head faq-section__head" data-reveal>
-        <p class="eyebrow">Dúvidas</p>
-        <h2 id="faq-title">Antes de começar.</h2>
+        <p class="eyebrow">Antes de começar</p>
+        <h2 id="faq-title">Dúvidas sobre as aulas de inglês.</h2>
         <p class="lead">Respostas diretas para as perguntas mais comuns. Para turmas, horários e valores, fale com a equipe.</p>
       </div>
       <div data-reveal style="--reveal-delay:150ms">

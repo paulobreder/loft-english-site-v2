@@ -176,3 +176,12 @@ Todas retratam menores de idade.
 - "Vida na Loft" implementada com trava de autorização na build (v0.2): sem liberação, a pasta 05_ nunca é lida pela build pública.
 - Sem analytics, cookies, pixels, embeds ou fontes externas.
 - Repositório Git na raiz do kit; commit inicial com a v0.1 (sem a pasta 05_, ignorada no `.gitignore`).
+
+## Otimização de textos para SEO local (10/12/2026)
+
+- Títulos ≤ 60 caracteres e descrições 145–159 caracteres em todas as páginas, com a palavra-chave principal ("escola/curso de inglês em São Gabriel da Palha").
+- H1 da home passa a incluir "Escola de inglês em São Gabriel da Palha" (mesmo visual do rótulo); H1 de /cursos/ = "Cursos de inglês para crianças, adolescentes e adultos."
+- H2 e perguntas frequentes com termos de busca naturais ("aulas de inglês online", "curso de inglês"), sem mudar o sentido dos textos aprovados.
+- Dados estruturados: EducationalOrganization com `description`, `areaServed` e `knowsLanguage`; FAQPage na home (mesmas respostas visíveis); ItemList de Course em /cursos/; BreadcrumbList nas páginas internas.
+- Ferramentas: checagem SearchFit sobre o build. Bright Data (`bdata`) e Nimble não rodaram (CLI ausente / conector sem autorização) — sem dados de ranking ou volume de busca.
+- Pendente para indexar: o preview é `noindex`; a versão oficial precisa ir ao Google Search Console + Perfil da Empresa no Google (endereço e telefone confirmados).

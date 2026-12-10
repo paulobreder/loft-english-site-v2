@@ -8,23 +8,41 @@ import Icon from '../components/Icon.astro';
 import ContactBand from '../components/ContactBand.astro';
 import FormasDeEstudar from '../components/home/FormasDeEstudar.astro';
 import { courses, askTheTeam } from '../data/courses';
-import { primaryContact } from '../config/site';
+import { primaryContact, site } from '../config/site';
 
 const detailLabels = {
   ages: 'Idades',
   format: 'Modalidade',
   schedule: 'Aulas',
 } as const;
+
+/** Cursos como ItemList de Course — só nome, descrição e escola (idades/horários seguem pendentes). */
+const coursesSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: courses.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Course',
+      name: `${c.audience} – ${c.name}`,
+      description: c.description,
+      provider: { '@type': 'EducationalOrganization', name: site.name, url: new URL(url('/'), Astro.site).href },
+    },
+  })),
+};
 ---
 
 <BaseLayout
-  title="Cursos de inglês para crianças, adolescentes e adultos | Loft English"
-  description="Cursos de inglês Kids, Teens e Adults da Loft English: presencial em São Gabriel da Palha (ES) e região ou online ao vivo, em aulas individuais (VIP) ou em pequenos grupos."
+  breadcrumb="Cursos"
+  schema={[coursesSchema]}
+  title="Cursos de inglês em São Gabriel da Palha (ES) | Loft English"
+  description="Cursos de inglês para crianças, adolescentes e adultos: Kids, Teens e Adults presenciais em São Gabriel da Palha (ES) ou online ao vivo, VIP ou em grupo."
 >
   <PageHero
-    eyebrow="Cursos"
-    title="Inglês para crianças, adolescentes e adultos."
-    lead="Kids, Teens e Adults, com foco em pronúncia e conversação. Estude presencialmente em São Gabriel da Palha e região ou online ao vivo, de qualquer lugar do Brasil."
+    eyebrow="Kids, Teens e Adults"
+    title="Cursos de inglês para crianças, adolescentes e adultos."
+    lead="Kids, Teens e Adults, com foco em pronúncia e conversação. Estude inglês presencialmente em São Gabriel da Palha e região ou em aulas online ao vivo, de qualquer lugar do Brasil."
   >
     <nav class="course-nav" aria-label="Públicos">
       <ul>
