@@ -4,7 +4,6 @@
  * idades, modalidades), as respostas passam a usá-los automaticamente.
  */
 import { site, contact, primaryContact } from '../config/site';
-import { url } from '../lib/url';
 
 export interface FaqItem {
   q: string;
@@ -26,22 +25,22 @@ const whereAnswer = contact.addressLine
 export const faq: FaqItem[] = [
   {
     q: 'Para quem são os cursos da Loft English?',
-    a: 'A escola organiza seus cursos em três públicos: <strong>Kids</strong> (crianças), <strong>Teens</strong> (adolescentes) e <strong>Adults</strong> (adultos). Idades, turmas e organização das aulas são informadas diretamente pela equipe.',
+    a: 'Para crianças, adolescentes e adultos, nos cursos <strong>Kids</strong>, <strong>Teens</strong> e <strong>Adults</strong>, em aulas individuais (VIP) ou em pequenos grupos. Idades e organização das turmas são informadas diretamente pela equipe.',
+  },
+  {
+    q: 'Como funciona a aula experimental?',
+    a: `Primeiro, você agenda a aula pelo ${channelLink}. Depois, participa da aula, que é <strong>gratuita e sem compromisso</strong>, conhece a metodologia ${site.methodName} e decide se quer se matricular. Qualquer pagamento só acontece depois da aula experimental.`,
+  },
+  {
+    q: 'A Loft English oferece aulas online?',
+    a: `Sim. Além das aulas presenciais em ${site.city} e região Norte do ${site.stateName}, a escola oferece <strong>aulas online ao vivo</strong> para alunos de todo o Brasil. Consulte dias e horários pelo ${channelLink}.`,
   },
   {
     q: 'Onde fica a escola?',
     a: whereAnswer,
   },
   {
-    q: 'A Loft English oferece aulas online?',
-    a: `O ensino online é mencionado no perfil oficial da escola. Para saber se essa modalidade está disponível para o seu caso e para o público desejado, consulte a equipe pelo ${channelLink}.`,
-  },
-  {
     q: 'Quanto custa estudar na Loft English?',
-    a: `Valores e condições são informados diretamente pela escola. Entre em contato pelo ${channelLink} para consultar.`,
-  },
-  {
-    q: 'Como faço para começar?',
-    a: `O primeiro passo é conhecer os <a href="${url('/cursos/')}">cursos</a> e conversar com a equipe pelo ${channelLink}. Pergunte sobre turmas, horários e como funciona a matrícula.`,
+    a: `Valores e condições são informados diretamente pela escola, pelo ${channelLink}. A primeira aula é gratuita, e a matrícula só acontece se você decidir continuar depois dela.`,
   },
 ];

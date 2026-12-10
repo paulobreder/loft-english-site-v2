@@ -88,7 +88,7 @@ export const courses: Course[] = [
     headline: 'Inglês para usar na vida real.',
     summary: 'Para adultos que querem falar inglês com mais confiança.',
     description:
-      'O segmento Adults é dedicado ao público adulto. Consulte a equipe sobre turmas, modalidades e condições para o seu momento.',
+      'O segmento Adults é dedicado ao público adulto, com foco em pronúncia e conversação para usar o inglês na vida pessoal, nos estudos e no trabalho. Consulte a equipe sobre turmas e condições para o seu momento.',
     icon: 'messages-square',
     image: {
       src: adultsPhoto,
@@ -102,7 +102,7 @@ export const courses: Course[] = [
 /** O que o interessado pode consultar diretamente com a escola (sem afirmar valores). */
 export const askTheTeam = [
   'Idades e turmas disponíveis',
-  'Modalidade: presencial ou online',
+  'Formatos e modalidades para este curso',
   'Dias, horários e duração das aulas',
   'Valores e condições de matrícula',
 ] as const;

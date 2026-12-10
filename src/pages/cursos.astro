@@ -6,6 +6,7 @@ import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import ContactBand from '../components/ContactBand.astro';
+import FormasDeEstudar from '../components/home/FormasDeEstudar.astro';
 import { courses, askTheTeam } from '../data/courses';
 import { primaryContact } from '../config/site';
 
@@ -18,12 +19,12 @@ const detailLabels = {
 
 <BaseLayout
   title="Cursos de inglês para crianças, adolescentes e adultos | Loft English"
-  description="Conheça os cursos Kids, Teens e Adults da Loft English em São Gabriel da Palha (ES) e consulte com a equipe as turmas, modalidades e condições disponíveis."
+  description="Cursos de inglês Kids, Teens e Adults da Loft English: presencial em São Gabriel da Palha (ES) e região ou online ao vivo, em aulas individuais (VIP) ou em pequenos grupos."
 >
   <PageHero
     eyebrow="Cursos"
     title="Inglês para crianças, adolescentes e adultos."
-    lead="A Loft English organiza seus cursos em três públicos. Escolha o seu e fale com a equipe para conhecer turmas, modalidades e condições."
+    lead="Kids, Teens e Adults, com foco em pronúncia e conversação. Estude presencialmente em São Gabriel da Palha e região ou online ao vivo, de qualquer lugar do Brasil."
   >
     <nav class="course-nav" aria-label="Públicos">
       <ul>
@@ -119,9 +120,11 @@ const detailLabels = {
     }
   </div>
 
+  <FormasDeEstudar />
+
   <ContactBand
-    title="Ainda em dúvida sobre qual curso escolher?"
-    text="Conte para a equipe da Loft English quem vai estudar e o que você procura."
+    title="Conheça a Loft na prática."
+    text="Agende sua aula experimental: a primeira aula é gratuita e sem compromisso, e a matrícula só acontece se você decidir continuar."
     secondary={{ href: url('/contato/'), label: 'Ver formas de contato' }}
   />
 </BaseLayout>

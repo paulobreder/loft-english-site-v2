@@ -2,10 +2,10 @@
 import { url, routePath } from '../lib/url';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { primaryContact } from '../config/site';
+import { trialContact } from '../config/site';
 
 const path = routePath(Astro.url.pathname);
-const cta = primaryContact();
+const cta = trialContact();
 
 const nav = [
   { label: 'Início', href: url('/'), match: (p: string) => p === '/' },
@@ -35,9 +35,9 @@ const nav = [
     </nav>
 
     <a class="site-header__cta" href={cta.href} target="_blank" rel="noopener noreferrer">
-      <Icon name={cta.channel === 'whatsapp' ? 'whatsapp' : 'instagram'} size={18} />
-      <span>{cta.label}</span>
-      <span class="visually-hidden"> (abre em nova aba)</span>
+      <Icon name="calendar" size={18} />
+      <span aria-hidden="true">Aula experimental</span>
+      <span class="visually-hidden">{cta.label} {cta.via} (abre em nova aba)</span>
     </a>
 
     <button
@@ -68,7 +68,7 @@ const nav = [
         }
       </ul>
       <a class="mobile-menu__cta" href={cta.href} target="_blank" rel="noopener noreferrer">
-        <Icon name={cta.channel === 'whatsapp' ? 'whatsapp' : 'instagram'} size={20} />
+        <Icon name="calendar" size={20} />
         <span>{cta.label}</span>
         <span class="visually-hidden"> (abre em nova aba)</span>
       </a>

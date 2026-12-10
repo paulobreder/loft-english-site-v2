@@ -80,10 +80,20 @@ Atende ao feedback da proprietária (`06_CONTEUDOS_PLANEJADOS/FEEDBACK-PROPRIETA
 | Página Nossa equipe | `/equipe/` (menu e rodapé): destaque da Teacher Fabiola (dona), equipe e professores, convite pelo Instagram. Fotos do kit de 21/11/2026, liberadas pelo responsável; textos editoriais a validar com a proprietária |
 | Depoimentos | Seção após "Vida na Loft" (referência Overlake): painel vermelho profundo com citação curta e PT/EN; metade da seção com foto de turma em roda de conversa (imagem de apoio de 21/11/2026) sob véu vermelho; retrato do aluno em círculo junto do nome. Dados em `src/data/institucional/depoimentos.ts` (fases, níveis, áudio e vídeo opcionais). **Sofia é persona DEMONSTRATIVA**: aparece só nas prévias (selo visível removido a pedido do responsável em 21/11/2026); no site oficial não é renderizada. Substituir por depoimentos reais autorizados |
 | Animação ao rolar | Elementos entram conforme a rolagem (como na Overlake): `data-reveal` em `global.css` + script em `BaseLayout`. Sem JS ou com "reduzir movimento", tudo aparece direto |
-| Pontos fortes | "Como a Loft ajuda você a avançar": American English, método próprio, aprender junto, na sua cidade, com o búfalo maior no centro |
+| Metodologia | "Como você aprende na Loft" (Loft English Express, 10/12/2026): foco na fala, no seu ritmo, perto de você, para a vida real, com o búfalo no centro (balão *Let's practice!*) |
 | Manifesto | Faixa listrada vermelha com cantão de estrelas e o slogan *opening the world for you* |
 | Por que aprender inglês | Cards com imagem de topo em arco (1,1:1), ritmo desalinhado; imagens de apoio provisórias (abaixo) |
 | Chamada final | Foto da aula com sobreposição vermelha, 3 botões coloridos e mascote |
+
+### Novos contextos da proprietária (10/12/2026)
+Fonte: mensagens de Fabíola Martinelli (WhatsApp, 08/12/2026), organizadas em `06_CONTEUDOS_PLANEJADOS/NOVOS-CONTEXTOS-2026-12.md`. Fatos confirmados centralizados em `src/config/site.ts` (`foundingYear`, `presentialArea`, `methodName`, `signature`, `modalidades`, `formatosDeAula`, `aulaExperimental`, `trialContact()`).
+- **Home** (scroll do celular +2%: 16.295 → 16.619 px a 390 px): hero com o título da cliente "Um jeito diferente de aprender inglês!", texto "desde 2014" com foco em pronúncia e conversação, CTA **Agendar minha aula experimental** + nota "A primeira aula é gratuita e sem compromisso. Agendamento pelo Instagram"; cartão de fatos (desde 2014, presencial na região Norte do ES, online ao vivo para todo o Brasil). Cursos com modalidades e formatos (VIP/pequenos grupos). Sobre: "Nossa história" (2014, Teacher Fabíola Martinelli, 17+ anos nos EUA) e "Nosso compromisso" (equipe e resultados descritos pela escola, sem números). Metodologia Loft English Express. Faixa listrada com *Let's Practice! Let's Be Awesome!*. Vida na Loft com música, atividades extras e datas comemorativas. FAQ com aula experimental e online. Chamada final "Seu futuro começa com uma nova língua!".
+- **Cabeçalho, barra fixa do celular e faixas**: CTA de agendamento da aula experimental (mesmo canal: Instagram até o WhatsApp ser confirmado).
+- **/cursos/**: nova seção "Onde e como estudar" (presencial, online ao vivo, individuais VIP, pequenos grupos). Não detalha formato por curso (não informado).
+- **/contato/**: passo a passo "Primeiro você conhece. Depois decide." (agende → experimente → decida; pagamento só depois).
+- **/equipe/**: bio da Teacher Fabíola (gestora e professora, 17+ anos nos EUA, fundou a escola em 2014) e "Visão de futuro" como direção (sem anunciar lançamentos).
+- **Dados estruturados**: `foundingDate` 2014 e `founder` Fabíola Martinelli.
+- **Ainda em aberto** (fora do texto público): canal de agendamento e horários, idades por curso, frequência/duração, formatos por curso, curso avulso de conversação, total de alunos formados.
 
 Imagens: a de Londres saiu do site em 20/11 (substituída a pedido do responsável), mas continua em `04_ASSETS_APROVADOS/` e `src/assets/images/`.
 **Imagens de apoio PROVISÓRIAS** em "Por que aprender inglês" (geradas pelo responsável, só para apresentar à proprietária; trocar depois): `src/assets/images/apoio/estudos-universidade.webp`, `carreira-aluno-estudando.webp`, `mundo-musica-aviao.webp` (cópias em `04_ASSETS_APROVADOS/v2-apoio-provisorio-*`). A de carreira mostra capas "Loft English — General English / Conversation" criadas pela IA: **não são livros reais da escola** — substituir pelas capas verdadeiras quando chegarem. **A imagem dos EUA veio do Pinterest — confirmar licença ou substituir antes da publicação oficial.** Referências da Overlake em `03_REFERENCIAS_DESIGN/OVERLAKE-REFERENCIA-V2/` (só inspiração, fora do repositório público).
@@ -153,7 +163,7 @@ Todas retratam menores de idade.
 ## Pendências para a proprietária (antes de publicar)
 1. **WhatsApp oficial** completo + quem atende + horário de atendimento.
 2. **Endereço atual** (rua, número, bairro, CEP) e link correto do Google Maps — as fontes consultadas divergem (detalhes no dossiê interno, fora do repositório público).
-3. **Por curso:** idades, presencial/online, frequência/duração, como funciona a matrícula. (Valores podem continuar "sob consulta".)
+3. **Por curso:** idades, quais formatos (VIP/grupo, presencial/online) valem para cada curso, frequência/duração. (Valores podem continuar "sob consulta".) **Aula experimental:** canal de agendamento e horários.
 4. **Logo:** aprovar a aplicação da versão minimalista C no site e, se existir, enviar o vetor original (SVG/PDF) da marca.
 5. **Fotos originais autorizadas** da escola, turmas e equipe (com autorização dos responsáveis para menores) — para ativar cards, "A escola" e liberar "Vida na Loft" (3 confirmações em `mediaRelease.vidaNaLoft`).
 6. **Domínio e hospedagem:** titular, acesso ao DNS. Depois, revisar `/privacidade/` com o provedor real e ativar `flags.privacyReviewed`.

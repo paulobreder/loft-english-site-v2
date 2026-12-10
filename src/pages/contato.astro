@@ -68,6 +68,12 @@ if (contact.email) {
 
 const hasAddress = Boolean(contact.addressLine);
 
+const passos = [
+  { titulo: 'Agende', texto: 'Mande uma mensagem pelos canais oficiais e combine o melhor momento para a sua aula.' },
+  { titulo: 'Experimente', texto: `Participe da aula gratuita e sem compromisso e conheça a metodologia ${site.methodName}.` },
+  { titulo: 'Decida', texto: 'Se quiser continuar, faça a matrícula. Qualquer pagamento só acontece depois da aula experimental.' },
+];
+
 /**
  * Mapa: imagem estática da CIDADE (OpenStreetMap, gerada por scripts/gerar-mapa.mjs),
  * sem pino em endereço — o endereço exato ainda não foi confirmado.
@@ -84,12 +90,12 @@ const mapLink = contact.mapsUrl
 <BaseLayout
   stickyContact={false}
   title="Contato | Loft English em São Gabriel da Palha – ES"
-  description="Fale com a Loft English para conhecer os cursos de inglês Kids, Teens e Adults e consultar as condições disponíveis em São Gabriel da Palha (ES)."
+  description="Agende sua aula experimental gratuita na Loft English e tire dúvidas sobre os cursos Kids, Teens e Adults, presenciais em São Gabriel da Palha (ES) ou online ao vivo."
 >
   <PageHero
     eyebrow="Contato"
     title="Fale com a Loft English."
-    lead="Tire suas dúvidas sobre os cursos e encontre o melhor caminho para começar. Escolha um dos canais oficiais abaixo."
+    lead="Agende sua aula experimental ou tire suas dúvidas sobre os cursos. A primeira aula é gratuita e sem compromisso."
   />
 
   <section class="section contact" aria-label="Canais de atendimento">
@@ -119,7 +125,7 @@ const mapLink = contact.mapsUrl
               <div class="channel__body">
                 <p class="channel__label">{c.label}</p>
                 <p class="channel__value">{c.value}</p>
-                {c.primary && <p class="channel__hint">Envie uma mensagem direta para tirar suas dúvidas sobre os cursos.</p>}
+                {c.primary && <p class="channel__hint">Envie uma mensagem para agendar sua aula experimental ou tirar dúvidas sobre os cursos.</p>}
               </div>
               {c.href && (
                 <a
@@ -179,7 +185,8 @@ const mapLink = contact.mapsUrl
               </p>
             ) : (
               <p class="place__note">
-                Para orientações sobre endereço e atendimento presencial, fale com a equipe pelos canais oficiais.
+                Aulas presenciais em {site.city} e região Norte do {site.stateName}, e online ao vivo para todo o Brasil. Para
+                orientações sobre o endereço, fale com a equipe pelos canais oficiais.
               </p>
             )
           }
@@ -199,9 +206,74 @@ const mapLink = contact.mapsUrl
       </aside>
     </div>
   </section>
+  <!-- Aula experimental: sequência real informada pela escola (08/12/2026) -->
+  <section class="section section--alt experimental" aria-labelledby="experimental-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Aula experimental</p>
+        <h2 id="experimental-title">Primeiro você conhece. Depois decide.</h2>
+      </div>
+      <ol class="passos">
+        {
+          passos.map((p, i) => (
+            <li class="passo" data-reveal style={`--reveal-delay:${i * 130}ms`}>
+              <span class="passo__num" aria-hidden="true">{i + 1}</span>
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
+  /* ---------- Aula experimental ---------- */
+  .passos {
+    list-style: none;
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .passo {
+    display: grid;
+    gap: var(--sp-3);
+    align-content: start;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    border-radius: var(--r-xl);
+    background: var(--color-surface);
+  }
+
+  .passo__num {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--brand-red);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--fs-md);
+  }
+
+  .passo h3 {
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    color: var(--brand-navy);
+  }
+
+  .passo p {
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .passos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
   .contact__grid {
     display: grid;
     gap: var(--sp-5);

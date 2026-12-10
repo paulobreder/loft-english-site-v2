@@ -1,153 +1,166 @@
 ---
 /**
- * "Formas de estudar" — alternância Presencial / Online (abas acessíveis).
- * Oculta até a escola confirmar ao menos uma modalidade em src/config/site.ts → modalidades.
+ * "Onde e como estudar" — modalidades (presencial / online ao vivo) e formatos de turma
+ * (individual VIP / pequenos grupos). Usado na página /cursos/.
+ * Só mostra o que está confirmado em src/config/site.ts (modalidades.*.confirmado e formatosDeAula).
+ * A combinação de formatos por curso ainda não foi informada: o bloco descreve a oferta geral.
  */
 import Icon from '../Icon.astro';
 import type { IconName } from '../icons';
-import { modalidades, primaryContact } from '../../config/site';
+import { modalidades, formatosDeAula, trialContact, aulaExperimental } from '../../config/site';
 
 const lista = (
   [
     { id: 'presencial', rotulo: 'Presencial', icon: 'home', ...modalidades.presencial },
-    { id: 'online', rotulo: 'Online', icon: 'monitor', ...modalidades.online },
+    { id: 'online', rotulo: 'Online ao vivo', icon: 'monitor', ...modalidades.online },
   ] as { id: string; rotulo: string; icon: IconName; confirmado: boolean; texto: string | null }[]
 ).filter((m) => m.confirmado && m.texto);
-const cta = primaryContact();
+const agendar = trialContact();
 ---
 
 {
   lista.length > 0 && (
-    <section class="section section--alt formas" aria-labelledby="formas-title" data-formas>
-      <div class="container formas__inner">
-        <div class="section-head">
-          <p class="eyebrow">Formas de estudar</p>
-          <h2 id="formas-title">Escolha como prefere aprender.</h2>
+    <section class="section section--alt formas" aria-labelledby="formas-title">
+      <div class="container">
+        <div class="formas__cabeca">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Onde e como estudar</p>
+            <h2 id="formas-title">Escolha como prefere aprender.</h2>
+          </div>
+          <p class="lead" data-reveal style="--reveal-delay:120ms">
+            Em qualquer formato, as aulas têm foco em pronúncia e conversação, com acompanhamento pedagógico.
+          </p>
         </div>
-        {lista.length > 1 && (
-          <div class="formas__tabs" role="tablist" aria-label="Modalidades">
-            {lista.map((m, i) => (
-              <button
-                type="button"
-                role="tab"
-                id={`tab-${m.id}`}
-                aria-controls={`painel-${m.id}`}
-                aria-selected={i === 0 ? 'true' : 'false'}
-                tabindex={i === 0 ? 0 : -1}
-                class="formas__tab"
-              >
-                <Icon name={m.icon} size={18} />
-                {m.rotulo}
-              </button>
-            ))}
-          </div>
-        )}
-        {lista.map((m, i) => (
-          <div
-            class="formas__painel"
-            role={lista.length > 1 ? 'tabpanel' : undefined}
-            id={`painel-${m.id}`}
-            aria-labelledby={lista.length > 1 ? `tab-${m.id}` : undefined}
-            hidden={i > 0}
-          >
-            <span class="formas__icon"><Icon name={m.icon} size={28} /></span>
-            <h3>{m.rotulo}</h3>
-            <p>{m.texto}</p>
-            <a class="arrow-link" href={cta.href} target="_blank" rel="noopener noreferrer">
-              Consultar disponibilidade <Icon name="arrow-up-right" size={18} />
-              <span class="visually-hidden"> (abre em nova aba)</span>
-            </a>
-          </div>
-        ))}
+
+        <ul class="formas__modos">
+          {lista.map((m, i) => (
+            <li class="modo" data-reveal style={`--reveal-delay:${i * 130}ms`}>
+              <span class="modo__icon"><Icon name={m.icon} size={26} /></span>
+              <h3>{m.rotulo}</h3>
+              <p>{m.texto}</p>
+            </li>
+          ))}
+        </ul>
+
+        <ul class="formas__formatos" aria-label="Formatos de aula">
+          {formatosDeAula.map((f, i) => (
+            <li data-reveal style={`--reveal-delay:${260 + i * 130}ms`}>
+              <Icon name="users" size={20} />
+              <span><strong>{f.titulo}</strong> {f.texto}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p class="formas__acao" data-reveal>
+          <a class="arrow-link" href={agendar.href} target="_blank" rel="noopener noreferrer">
+            {agendar.label} <Icon name="arrow-up-right" size={18} />
+            <span class="visually-hidden"> {agendar.via} (abre em nova aba)</span>
+          </a>
+          <span>{aulaExperimental.nota}</span>
+        </p>
       </div>
     </section>
   )
 }
 
-<script>
-  document.querySelectorAll<HTMLElement>('[data-formas]').forEach((sec) => {
-    const tabs = [...sec.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const select = (t: HTMLButtonElement) => {
-      tabs.forEach((x) => {
-        const on = x === t;
-        x.setAttribute('aria-selected', String(on));
-        x.tabIndex = on ? 0 : -1;
-        const p = sec.querySelector<HTMLElement>('#' + x.getAttribute('aria-controls'));
-        if (p) p.hidden = !on;
-      });
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(t));
-      t.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-        select(n);
-        n.focus();
-      });
-    });
-  });
-</script>
-
 <style>
-  .formas__inner {
+  .formas__cabeca {
     display: grid;
-    justify-items: start;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-7);
   }
 
-  .formas__tabs {
-    display: inline-flex;
-    gap: var(--sp-1);
-    padding: var(--sp-1);
-    margin-bottom: var(--sp-5);
-    border-radius: var(--r-pill);
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
+  .formas__cabeca .section-head {
+    margin-bottom: 0;
   }
 
-  .formas__tab {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    min-height: 44px;
-    padding: 0.5rem 1.25rem;
-    border: 0;
-    border-radius: var(--r-pill);
-    background: transparent;
-    color: var(--color-ink);
-    font-weight: 600;
-    cursor: pointer;
+  .formas__modos {
+    list-style: none;
+    display: grid;
+    gap: var(--sp-4);
   }
 
-  .formas__tab[aria-selected='true'] {
-    background: var(--brand-navy);
-    color: #fff;
-  }
-
-  .formas__painel {
+  .modo {
     display: grid;
     gap: var(--sp-3);
-    justify-items: start;
-    width: 100%;
-    max-width: 40rem;
-    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    align-content: start;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
     border-radius: var(--r-xl);
     background: var(--color-surface);
   }
 
-  .formas__painel[hidden] {
-    display: none;
+  .modo__icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--brand-red);
+    color: #fff;
   }
 
-  .formas__icon {
+  .modo h3 {
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    color: var(--brand-navy);
+  }
+
+  .modo p {
+    color: var(--color-muted);
+    max-width: 40ch;
+  }
+
+  .formas__formatos {
+    list-style: none;
+    display: grid;
+    gap: var(--sp-3);
+    margin-top: var(--sp-4);
+  }
+
+  .formas__formatos li {
+    display: flex;
+    gap: var(--sp-3);
+    align-items: flex-start;
+    padding: var(--sp-4) var(--sp-5);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--r-lg);
+    color: var(--color-muted);
+  }
+
+  .formas__formatos :global(svg) {
+    flex: none;
+    margin-top: 0.15rem;
     color: var(--brand-red);
   }
 
-  .formas__painel h3 {
-    font-size: var(--fs-xl);
-    font-weight: 800;
+  .formas__formatos strong {
+    display: block;
+    color: var(--brand-navy);
+    font-family: var(--font-display);
   }
 
-  .formas__painel p {
+  .formas__acao {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-4);
+    margin-top: var(--sp-6);
     color: var(--color-muted);
+    font-size: var(--fs-sm);
+  }
+
+  @media (min-width: 48rem) {
+    .formas__modos,
+    .formas__formatos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .formas__cabeca {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: end;
+      gap: var(--sp-9);
+    }
   }
 </style>

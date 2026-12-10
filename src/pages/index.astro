@@ -4,7 +4,6 @@ import Hero from '../components/home/Hero.astro';
 import VidaNaLoft from '../components/home/VidaNaLoft.astro';
 import SobreNos from '../components/home/SobreNos.astro';
 import PorQueIngles from '../components/home/PorQueIngles.astro';
-import FormasDeEstudar from '../components/home/FormasDeEstudar.astro';
 import ProvaSocial from '../components/home/ProvaSocial.astro';
 import AudienceCard from '../components/AudienceCard.astro';
 import Faq from '../components/Faq.astro';
@@ -19,7 +18,7 @@ import { site } from '../config/site';
 
 <BaseLayout
   title="Loft English: escola de inglês em São Gabriel da Palha – ES"
-  description="Conheça a Loft English em São Gabriel da Palha (ES). Inglês para crianças, adolescentes e adultos: Kids, Teens e Adults. Fale com a equipe para saber mais."
+  description="Escola de inglês desde 2014 em São Gabriel da Palha (ES), com foco em pronúncia e conversação. Kids, Teens e Adults, presencial ou online ao vivo. Agende sua aula experimental gratuita."
 >
   <Hero />
 
@@ -31,7 +30,7 @@ import { site } from '../config/site';
           <p class="eyebrow">Cursos</p>
           <h2 id="aud-title">Cada fase tem seu jeito de aprender.</h2>
         </div>
-        <p class="lead" data-reveal style="--reveal-delay:150ms">Conheça as opções da Loft English para diferentes momentos da vida e encontre o seu caminho no inglês.</p>
+        <p class="lead" data-reveal style="--reveal-delay:150ms">Presencial em {site.city} e região ou online ao vivo, em aulas individuais (VIP) ou em pequenos grupos.</p>
       </div>
       <div class="audiences__grid">
         {
@@ -56,7 +55,7 @@ import { site } from '../config/site';
       <h2 id="statement-title" class="statement__quote" data-reveal style="--reveal-delay:120ms">
         Inglês de verdade, <span>para a vida.</span>
       </h2>
-      <p class="statement__sub" data-reveal style="--reveal-delay:280ms">Fale inglês com confiança.</p>
+      <p class="statement__sub" lang="en" data-reveal style="--reveal-delay:280ms">{site.signature}</p>
       <p class="statement__slogan" lang="en" data-reveal style="--reveal-delay:420ms">{site.slogan}</p>
     </div>
   </section>
@@ -69,8 +68,6 @@ import { site } from '../config/site';
 
   <Depoimentos />
 
-  <FormasDeEstudar />
-
   <ProvaSocial />
 
   <!-- Dúvidas -->
@@ -79,7 +76,7 @@ import { site } from '../config/site';
       <div class="section-head faq-section__head" data-reveal>
         <p class="eyebrow">Dúvidas</p>
         <h2 id="faq-title">Antes de começar.</h2>
-        <p class="lead">Respostas diretas para as perguntas mais comuns. Para detalhes de turmas e valores, fale com a equipe.</p>
+        <p class="lead">Respostas diretas para as perguntas mais comuns. Para turmas, horários e valores, fale com a equipe.</p>
       </div>
       <div data-reveal style="--reveal-delay:150ms">
         <Faq items={faq} />

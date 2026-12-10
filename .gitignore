@@ -6,3 +6,6 @@ dist/
 .env.*
 # Fotos de pessoas reais aguardando autorização (inclui menores). Nunca versionar em repositório que possa ser público.
 05_FOTOS_ESCOLA_PENDENTES_LIBERACAO/
+
+# Pacotes de entrega gerados localmente
+08_ENTREGAS/

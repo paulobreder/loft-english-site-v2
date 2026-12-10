@@ -1,8 +1,10 @@
 ---
 /**
- * Nossa equipe — fotos reais da equipe Loft English, com destaque para a Teacher Fabiola (dona da escola).
+ * Nossa equipe — fotos reais da equipe Loft English, com destaque para a Teacher Fabíola (dona da escola).
  * Imagens: kit "LOFT-ENGLISH-ASSETS-CLAUDE-CODE" (21/11/2026), WebPs otimizados, cópias em src/assets/images/equipe/.
- * Regras do kit: não inventar nomes, cargos ou biografias — só "Teacher Fabiola" é nomeada
+ * Regras do kit: não inventar nomes, cargos ou biografias — só "Teacher Fabíola" é nomeada.
+ * Nome completo, cargo (gestora e professora), 17+ anos nos EUA, fundação em 2014 e visão de futuro:
+ * confirmados pela proprietária em 08/12/2026 (06_CONTEUDOS_PLANEJADOS/NOVOS-CONTEXTOS-2026-12.md).
  * (forma como é chamada na escola, informada pelo responsável). Os professores não têm nome exibido.
  * Textos curtos e editoriais; a proprietária deve validá-los antes da versão oficial.
  */
@@ -12,25 +14,31 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Mascote from '../components/Mascote.astro';
 import type { IconName } from '../components/icons';
-import { primaryContact, site } from '../config/site';
+import { trialContact, site } from '../config/site';
 import fotoFabiola from '../assets/images/equipe/loft-equipe-fabiola.webp';
 import fotoEquipeVermelho from '../assets/images/equipe/loft-equipe-grupo-vermelho.webp';
 import fotoEquipeEmPe from '../assets/images/equipe/loft-equipe-grupo-em-pe.webp';
 import fotoProfessor1 from '../assets/images/equipe/loft-equipe-professor-01.webp';
 import fotoProfessor2 from '../assets/images/equipe/loft-equipe-professor-02.webp';
 
-const cta = primaryContact();
+const cta = trialContact();
+const futuro: { icon: IconName; texto: string }[] = [
+  { icon: 'monitor', texto: 'Novas tecnologias a serviço das aulas' },
+  { icon: 'book-open', texto: 'Materiais didáticos exclusivos' },
+  { icon: 'plane', texto: 'Experiências de imersão cultural' },
+  { icon: 'compass', texto: 'Formatos cada vez mais flexíveis e acessíveis' },
+];
 
 const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
   { icon: 'users', titulo: 'Preparo para cada fase', texto: 'Aulas pensadas para o ritmo de Kids, Teens e Adults.' },
-  { icon: 'messages-square', titulo: 'Inglês na prática', texto: 'Conversa, música e jogos para usar o idioma de verdade.' },
+  { icon: 'messages-square', titulo: 'Inglês na prática', texto: 'Conversação, música, atividades extras e datas comemorativas para usar o idioma de verdade.' },
   { icon: 'shield-check', titulo: 'Acolhimento em sala', texto: 'Um ambiente em que todo aluno se sente à vontade para participar.' },
 ];
 ---
 
 <BaseLayout
   title="Nossa equipe | Loft English – São Gabriel da Palha (ES)"
-  description="Conheça a equipe da Loft English, escola de inglês em São Gabriel da Palha (ES), e a Teacher Fabiola, que está à frente da escola."
+  description="Conheça a equipe da Loft English, escola de inglês em São Gabriel da Palha (ES), e a Teacher Fabíola, que está à frente da escola."
 >
   <PageHero
     eyebrow="Nossa equipe"
@@ -38,7 +46,7 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
     lead={`Conheça quem recebe os alunos, prepara as aulas e faz o inglês acontecer em ${site.city}.`}
   />
 
-  <!-- Destaque: Teacher Fabiola -->
+  <!-- Destaque: Teacher Fabíola -->
   <section class="section fabiola" aria-labelledby="fabiola-title">
     <div class="container fabiola__grid">
       <div class="fabiola__retrato" data-reveal="foto">
@@ -46,7 +54,7 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
         <div class="fabiola__foto media-fill">
           <Picture
             src={fotoFabiola}
-            alt="Retrato da Teacher Fabiola, de blazer vermelho, sorrindo"
+            alt="Retrato da Teacher Fabíola, de blazer vermelho, sorrindo"
             formats={['avif', 'webp']}
             fallbackFormat="jpg"
             quality={80}
@@ -56,16 +64,17 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
             fetchpriority="high"
           />
         </div>
-        <p class="fabiola__faixa" aria-hidden="true">Teacher Fabiola</p>
+        <p class="fabiola__faixa" aria-hidden="true">Teacher Fabíola</p>
         <Mascote variante="circulo" largura={150} class="fabiola__mascote" reveal="zoom" revealDelay={600} />
       </div>
 
       <div class="fabiola__texto">
-        <p class="eyebrow" data-reveal>À frente da Loft English</p>
-        <h2 id="fabiola-title" class="fabiola__nome" data-reveal style="--reveal-delay:100ms">Teacher Fabiola</h2>
+        <p class="eyebrow" data-reveal>Gestora e professora</p>
+        <h2 id="fabiola-title" class="fabiola__nome" data-reveal style="--reveal-delay:100ms">Teacher Fabíola</h2>
         <p class="fabiola__bio" data-reveal style="--reveal-delay:200ms">
-          É assim que alunos e equipe chamam a dona da Loft English. Ela acompanha de perto o dia a dia das turmas e da
-          equipe, com um propósito que está na assinatura da escola: usar o inglês para abrir caminhos.
+          Fabíola Martinelli tem mais de 17 anos de experiência nos Estados Unidos. Em {site.foundingYear}, criou a Loft English
+          para tornar o inglês acessível e aproximar o ensino da vida real. Hoje, à frente da escola como gestora e professora,
+          ela ensina de maneira simples e objetiva.
         </p>
         <p class="fabiola__slogan" lang="en" data-reveal style="--reveal-delay:300ms">{site.slogan}</p>
 
@@ -73,7 +82,7 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
           <div class="fabiola__com-equipe-foto media-fill">
             <Picture
               src={fotoEquipeVermelho}
-              alt="Teacher Fabiola com três integrantes da equipe, todas de blusa vermelha, diante da parede da Loft English"
+              alt="Teacher Fabíola com três integrantes da equipe, todas de blusa vermelha, diante da parede da Loft English"
               formats={['avif', 'webp']}
               fallbackFormat="jpg"
               quality={78}
@@ -94,8 +103,8 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
         <p class="eyebrow" data-reveal>A equipe</p>
         <h2 id="time-title" data-reveal style="--reveal-delay:100ms">Preparada para cada fase do aprendizado.</h2>
         <p class="lead" data-reveal style="--reveal-delay:200ms">
-          Do primeiro contato com o idioma às conversas mais avançadas, a equipe da Loft trabalha junto para que o inglês
-          faça parte da rotina de cada aluno.
+          Do primeiro contato com o idioma aos níveis avançados, a equipe acompanha cada aluno e o ajuda a ganhar confiança
+          para se comunicar, presencialmente ou online ao vivo.
         </p>
         <ul class="jeitos">
           {
@@ -117,7 +126,7 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
       <div class="time__foto media-fill" data-reveal="foto" style="--reveal-delay:150ms">
         <Picture
           src={fotoEquipeEmPe}
-          alt="Cinco integrantes da equipe Loft English, entre elas a Teacher Fabiola ao centro, caminhando lado a lado"
+          alt="Cinco integrantes da equipe Loft English, entre elas a Teacher Fabíola ao centro, caminhando lado a lado"
           formats={['avif', 'webp']}
           fallbackFormat="jpg"
           quality={78}
@@ -160,21 +169,45 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
         </div>
 
         <div class="convite on-dark" data-reveal="zoom" style="--reveal-delay:300ms">
-          <p class="convite__texto">Quer conhecer a equipe de perto?</p>
+          <p class="convite__texto">Quer conhecer a equipe de perto? A primeira aula é gratuita.</p>
           <a class="convite__link" href={cta.href} target="_blank" rel="noopener noreferrer">
-            <Icon name={cta.channel === 'whatsapp' ? 'whatsapp' : 'instagram'} size={20} />
+            <Icon name="calendar" size={20} />
             <span>{cta.label}</span>
-            <span class="visually-hidden"> (abre em nova aba)</span>
+            <span class="visually-hidden"> {cta.via} (abre em nova aba)</span>
           </a>
           <Mascote variante="corpo" largura={220} class="convite__mascote" />
         </div>
       </div>
     </div>
   </section>
+  <!-- Visão de futuro (direção da escola; não anuncia lançamentos) -->
+  <section class="section section--alt futuro" aria-labelledby="futuro-title">
+    <div class="container futuro__grid">
+      <div class="futuro__texto">
+        <p class="eyebrow" data-reveal>Visão de futuro</p>
+        <h2 id="futuro-title" data-reveal style="--reveal-delay:100ms">Inovar, conectar e transformar vidas através do inglês.</h2>
+        <p class="lead" data-reveal style="--reveal-delay:200ms">
+          Para os próximos anos, a Loft quer ampliar as oportunidades de aprendizado e formar pessoas confiantes para se
+          comunicar e alcançar conquistas pessoais, acadêmicas e profissionais.
+        </p>
+        <p class="futuro__assinatura" lang="en" data-reveal style="--reveal-delay:300ms">Together, we build the future!</p>
+      </div>
+      <ul class="futuro__lista">
+        {
+          futuro.map((f, i) => (
+            <li data-reveal style={`--reveal-delay:${200 + i * 110}ms`}>
+              <span class="futuro__icon"><Icon name={f.icon} size={20} /></span>
+              <span>{f.texto}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  /* ---------- Teacher Fabiola ---------- */
+  /* ---------- Teacher Fabíola ---------- */
   .fabiola {
     overflow-x: clip;
   }
@@ -373,6 +406,69 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
     font-weight: 800;
     text-align: center;
     margin-bottom: clamp(var(--sp-7), 2rem + 2vw, var(--sp-9));
+  }
+
+  /* ---------- Visão de futuro ---------- */
+  .futuro__grid {
+    display: grid;
+    gap: var(--sp-7);
+  }
+
+  .futuro__texto {
+    display: grid;
+    gap: var(--sp-4);
+    align-content: start;
+  }
+
+  .futuro__texto h2 {
+    font-size: var(--fs-2xl);
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+
+  .futuro__assinatura {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: var(--fs-lg);
+    color: var(--brand-red);
+  }
+
+  .futuro__lista {
+    list-style: none;
+    display: grid;
+    gap: var(--sp-3);
+    align-content: center;
+  }
+
+  .futuro__lista li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: var(--sp-4) var(--sp-5);
+    border-radius: var(--r-lg);
+    background: var(--color-surface);
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--brand-navy);
+  }
+
+  .futuro__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--brand-red);
+    color: #fff;
+  }
+
+  @media (min-width: 64rem) {
+    .futuro__grid {
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--sp-10);
+    }
   }
 
   .professores__grid {

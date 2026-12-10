@@ -44,6 +44,9 @@ const org: Record<string, unknown> = {
   logo: new URL(url('/apple-touch-icon.png'), Astro.site).href,
   sameAs: [contact.instagramUrl],
   address,
+  // Confirmados pela proprietária em 08/12/2026.
+  foundingDate: String(site.foundingYear),
+  founder: { '@type': 'Person', name: 'Fabíola Martinelli' },
 };
 if (contact.phoneDisplay) org.telephone = contact.phoneDisplay;
 if (contact.email) org.email = contact.email;

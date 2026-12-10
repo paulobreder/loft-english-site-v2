@@ -10,33 +10,28 @@ import Button from '../Button.astro';
 import Icon from '../Icon.astro';
 import heroImg from '../../assets/images/hero-estudante-loft.png';
 import usaImg from '../../assets/images/apoio-eua-nova-york.webp';
-import { site, contact, primaryContact } from '../../config/site';
+import { site, aulaExperimental, trialContact } from '../../config/site';
 
-const cta = primaryContact();
+const agendar = trialContact();
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__frame">
     <div class="hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow">Escola de inglês em {site.city}</p>
-        <h1 id="hero-title"><span class="hero__linha">Um novo idioma.</span> <span class="hero__linha">Um <span class="hero__accent">mundo de possibilidades.</span></span></h1>
+        <p class="eyebrow">Inglês em {site.city}</p>
+        <h1 id="hero-title"><span class="hero__linha">Um jeito diferente</span> <span class="hero__linha hero__accent">de aprender inglês!</span></h1>
         <p class="lead">
-          Conheça a Loft English e os caminhos de aprendizado para crianças, adolescentes e adultos em {site.city}, {site.stateName}.
+          Desde {site.foundingYear}, a Loft English ajuda crianças, adolescentes e adultos a falar inglês com mais confiança,
+          com foco em pronúncia e conversação.
         </p>
         <div class="hero__actions">
-          <Button href={url('/cursos/')} icon="arrow-right" size="lg">Conheça os cursos</Button>
-          <Button
-            href={cta.href}
-            variant="secondary"
-            external
-            icon={cta.channel === 'whatsapp' ? 'whatsapp' : 'instagram'}
-            iconPosition="start"
-            size="lg"
-          >
-            {cta.label}
-          </Button>
+          <Button href={agendar.href} external icon="calendar" iconPosition="start" size="lg">{agendar.label}</Button>
+          <Button href={url('/cursos/')} variant="secondary" icon="arrow-right" size="lg">Conheça os cursos</Button>
         </div>
+        <p class="hero__nota">
+          <strong>{aulaExperimental.nota}</strong> Agendamento {agendar.channel === 'whatsapp' ? 'pelo WhatsApp' : 'pelo Instagram'}.
+        </p>
       </div>
 
       <figure class="hero__portrait media-fill">
@@ -80,21 +75,16 @@ const cta = primaryContact();
         <div class="hero__facts">
           <ul>
             <li>
-              <span class="hero__fact-icon"><Icon name="users" size={18} /></span>
-              <span><strong>Kids, Teens e Adults</strong> Crianças, adolescentes e adultos</span>
+              <span class="hero__fact-icon"><Icon name="calendar" size={18} /></span>
+              <span><strong>Desde {site.foundingYear}</strong> Kids, Teens e Adults</span>
             </li>
             <li>
               <span class="hero__fact-icon"><Icon name="map-pin" size={18} /></span>
-              <span><strong>{site.city}</strong> {site.stateName}</span>
+              <span><strong>Presencial</strong> {site.city} e região Norte do ES</span>
             </li>
             <li>
-              <span class="hero__fact-icon"><Icon name="instagram" size={18} /></span>
-              <span>
-                <strong>{contact.instagramHandle}</strong>
-                <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer">
-                  Perfil oficial no Instagram<span class="visually-hidden"> (abre em nova aba)</span>
-                </a>
-              </span>
+              <span class="hero__fact-icon"><Icon name="monitor" size={18} /></span>
+              <span><strong>Online ao vivo</strong> Para todo o Brasil</span>
             </li>
           </ul>
         </div>
@@ -141,8 +131,18 @@ const cta = primaryContact();
     font-weight: 800;
     line-height: 1.04;
     letter-spacing: -0.035em;
-    max-width: 15ch;
     text-wrap: balance;
+  }
+
+  /* Desktop: o título cabe em duas linhas ("Um jeito diferente / de aprender inglês!") */
+  @media (min-width: 64rem) {
+    .hero h1 {
+      font-size: clamp(3rem, 1rem + 3.1vw, 4rem);
+    }
+
+    .hero__linha {
+      white-space: nowrap;
+    }
   }
 
   .hero__linha {
@@ -159,6 +159,17 @@ const cta = primaryContact();
     flex-wrap: wrap;
     gap: var(--sp-3);
     margin-top: var(--sp-2);
+  }
+
+  .hero__nota {
+    margin-top: calc(var(--sp-3) * -1);
+    font-size: var(--fs-sm);
+    color: var(--color-muted);
+  }
+
+  .hero__nota strong {
+    color: var(--brand-red);
+    font-weight: 600;
   }
 
   /* ---------- Retrato com recorte de canto ---------- */
@@ -322,18 +333,6 @@ const cta = primaryContact();
     font-weight: 600;
   }
 
-  .hero__facts a {
-    display: inline-block;
-    padding-block: 3px;
-    color: var(--color-muted);
-    text-decoration: underline;
-    text-decoration-color: var(--color-line-strong);
-  }
-
-  .hero__facts a:hover {
-    color: var(--brand-red);
-    text-decoration-color: currentColor;
-  }
 
   .hero__fact-icon {
     flex: none;

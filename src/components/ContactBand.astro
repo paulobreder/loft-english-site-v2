@@ -2,7 +2,7 @@
 import { url } from '../lib/url';
 import Button from './Button.astro';
 import BuffaloMark from './BuffaloMark.astro';
-import { primaryContact } from '../config/site';
+import { trialContact } from '../config/site';
 
 interface Props {
   title?: string;
@@ -15,7 +15,7 @@ const {
   text = 'Tire suas dúvidas sobre os cursos e encontre o melhor caminho para começar.',
   secondary = { href: url('/cursos/'), label: 'Conheça os cursos' },
 } = Astro.props;
-const cta = primaryContact();
+const cta = trialContact();
 ---
 
 <section class="band" aria-labelledby="band-title">
@@ -26,7 +26,7 @@ const cta = primaryContact();
         <h2 id="band-title">{title}</h2>
         <p>{text}</p>
         <div class="band__actions">
-          <Button href={cta.href} external icon={cta.channel === 'whatsapp' ? 'whatsapp' : 'instagram'} iconPosition="start" size="lg">
+          <Button href={cta.href} external icon="calendar" iconPosition="start" size="lg">
             {cta.label}
           </Button>
           {

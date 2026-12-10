@@ -1,10 +1,8 @@
 ---
 /**
- * "Como a Loft ajuda você a avançar" — pontos fortes da escola, com o búfalo no centro.
- * Só pontos confirmados: inglês americano e metodologia/material próprios (áudio da proprietária,
- * ver 06_CONTEUDOS_PLANEJADOS/FEEDBACK-PROPRIETARIA-2026-11.md), aulas em turma e atividades
- * (fotos autorizadas da seção Vida na Loft) e a cidade. Nada de números, prêmios ou promessas
- * de resultado até a escola enviar os materiais.
+ * "Como você aprende" — a metodologia Loft English Express, com o búfalo no centro.
+ * Fonte: mensagens da proprietária (08/12/2026), ver 06_CONTEUDOS_PLANEJADOS/NOVOS-CONTEXTOS-2026-12.md.
+ * Sem prazo para fluência nem duração de curso (não informados): a rapidez é PROPOSTA do método.
  */
 import Icon from '../Icon.astro';
 import type { IconName } from '../icons';
@@ -21,28 +19,27 @@ interface Ponto {
 
 const pontos: Ponto[] = [
   {
-    destaque: 'American English',
-    texto: 'O inglês americano é a referência das aulas: o mesmo de muitos filmes, séries e músicas que você já conhece.',
+    destaque: 'Foco na fala',
+    texto: 'Pronúncia e conversação no centro das aulas, com o inglês americano como referência.',
     icon: 'messages-square',
     tom: 'var(--brand-red)',
-    lang: 'en',
   },
   {
-    destaque: 'Método próprio',
-    texto: 'A Loft English trabalha com metodologia e material próprios em suas aulas.',
-    icon: 'book-open',
+    destaque: 'No seu ritmo',
+    texto: 'Do básico ao avançado, em um processo natural, dinâmico e progressivo.',
+    icon: 'graduation-cap',
     tom: 'var(--brand-navy)',
   },
   {
-    destaque: 'Aprender junto',
-    texto: 'Aulas em turma e atividades além do livro para praticar o inglês com outras pessoas.',
+    destaque: 'Perto de você',
+    texto: 'Ensino personalizado e acompanhamento pedagógico em todas as modalidades.',
     icon: 'users',
     tom: 'var(--brand-red-deep)',
   },
   {
-    destaque: 'Na sua cidade',
-    texto: `Estude inglês sem sair de ${site.city}, no ${site.stateName}.`,
-    icon: 'map-pin',
+    destaque: 'Para a vida real',
+    texto: 'Mais compreensão do idioma e segurança para se expressar fora da sala de aula.',
+    icon: 'globe',
     tom: 'var(--brand-red)',
   },
 ];
@@ -50,13 +47,17 @@ const pontos: Ponto[] = [
 
 <section class="section fatos" aria-labelledby="fatos-title">
   <div class="container">
-    <h2 id="fatos-title" class="fatos__titulo" data-reveal>Como a Loft ajuda você a avançar</h2>
+    <div class="fatos__cabeca" data-reveal>
+      <p class="eyebrow">Metodologia {site.methodName}</p>
+      <h2 id="fatos-title" class="fatos__titulo">Como você aprende na Loft</h2>
+      <p class="fatos__lema">O inglês que acompanha você, no seu tempo, só que mais rápido.</p>
+    </div>
 
     <div class="fatos__hub">
       <div class="fatos__mascote" data-reveal="zoom" style="--reveal-delay:150ms">
         <span class="fatos__orbita" aria-hidden="true"></span>
         <Mascote variante="circulo" largura={420} />
-        <span class="fatos__balao" aria-hidden="true" lang="en">Let’s go!</span>
+        <span class="fatos__balao" aria-hidden="true" lang="en">Let’s practice!</span>
       </div>
 
       <ul class="fatos__lista">
@@ -84,14 +85,27 @@ const pontos: Ponto[] = [
     overflow-x: clip;
   }
 
+  .fatos__cabeca {
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-3);
+    text-align: center;
+    margin-bottom: clamp(var(--sp-7), 2rem + 2vw, var(--sp-9));
+  }
+
   .fatos__titulo {
     font-size: var(--fs-2xl);
     font-weight: 800;
     letter-spacing: -0.03em;
     color: var(--brand-red-deep);
-    text-align: center;
     text-wrap: balance;
-    margin-bottom: clamp(var(--sp-7), 2rem + 2vw, var(--sp-9));
+  }
+
+  .fatos__lema {
+    max-width: 44ch;
+    color: var(--color-muted);
+    font-size: var(--fs-md);
+    text-wrap: balance;
   }
 
   .fatos__hub {

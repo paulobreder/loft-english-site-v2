@@ -5,20 +5,20 @@
  * ou o rodapé ficam visíveis (para nunca cobrir conteúdo útil). Respeita a área segura do iPhone.
  */
 import Icon from './Icon.astro';
-import { primaryContact } from '../config/site';
+import { trialContact } from '../config/site';
 
-const cta = primaryContact();
+const cta = trialContact();
 ---
 
 <div class="sticky-contact" data-sticky-contact aria-hidden="true" inert>
   <p class="sticky-contact__text">
-    <strong>Dúvidas sobre os cursos?</strong>
-    <span>Fale com a Loft English</span>
+    <strong>Primeira aula gratuita</strong>
+    <span>Agende sua aula experimental</span>
   </p>
   <a class="sticky-contact__btn" href={cta.href} target="_blank" rel="noopener noreferrer">
-    <Icon name={cta.channel === 'whatsapp' ? 'whatsapp' : 'instagram'} size={18} />
-    <span>{cta.shortLabel}</span>
-    <span class="visually-hidden"> — {cta.label} (abre em nova aba)</span>
+    <Icon name="calendar" size={18} />
+    <span aria-hidden="true">Agendar</span>
+    <span class="visually-hidden">{cta.label} {cta.via} (abre em nova aba)</span>
   </a>
 </div>
 

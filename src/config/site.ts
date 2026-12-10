@@ -40,6 +40,14 @@ export const site = {
   stateName: 'Espírito Santo',
   country: 'BR',
   locale: 'pt-BR',
+  /** Ano de início — CONFIRMADO pela proprietária (mensagens de 08/12/2026). Preferir "desde 2014" a "há X anos". */
+  foundingYear: 2014,
+  /** Região do atendimento presencial — CONFIRMADO (08/12/2026). */
+  presentialArea: 'São Gabriel da Palha e região Norte do Espírito Santo',
+  /** Nome da metodologia exclusiva — CONFIRMADO (08/12/2026). */
+  methodName: 'Loft English Express',
+  /** Assinatura institucional da escola (frase da proprietária). */
+  signature: "Let's Practice! Let's Be Awesome!",
 } as const;
 
 export const contact: ContactConfig = {
@@ -106,15 +114,34 @@ export const videoSobreALoft = {
  */
 export const modalidades = {
   presencial: {
-    confirmado: false,
-    /** Ex.: 'Aulas na sede da Loft English, em São Gabriel da Palha, para Kids, Teens e Adults.' */
-    texto: null as string | null,
+    /** CONFIRMADO pela proprietária em 08/12/2026. */
+    confirmado: true,
+    texto: 'Aulas na Loft English, para quem está em São Gabriel da Palha e na região Norte do Espírito Santo.' as string | null,
   },
   online: {
-    confirmado: false,
-    /** Ex.: 'Aulas ao vivo pela internet para adultos.' — o dossiê só confirma a MENÇÃO ao online. */
-    texto: null as string | null,
+    /** CONFIRMADO pela proprietária em 08/12/2026 (aulas ao vivo, para todo o Brasil). */
+    confirmado: true,
+    texto: 'Aulas ao vivo pela internet, com professor, para estudar de qualquer lugar do Brasil.' as string | null,
   },
+};
+
+/**
+ * Formatos de turma — CONFIRMADOS em 08/12/2026: aulas individuais (VIP) e em pequenos grupos.
+ * Quais formatos valem para cada curso (Kids/Teens/Adults) AINDA NÃO foi informado: não detalhar por curso.
+ */
+export const formatosDeAula = [
+  { titulo: 'Aulas individuais (VIP)', texto: 'Só você e o professor, com o conteúdo no seu ritmo.' },
+  { titulo: 'Pequenos grupos', texto: 'Turmas reduzidas para praticar a conversação com outras pessoas.' },
+] as const;
+
+/**
+ * Aula experimental — CONFIRMADA em 08/12/2026: a primeira aula é gratuita e sem compromisso;
+ * matrícula e qualquer pagamento só depois dela. Canal de agendamento e horários NÃO informados:
+ * o agendamento usa o canal oficial disponível (WhatsApp quando confirmado; até lá, Instagram).
+ */
+export const aulaExperimental = {
+  disponivel: true,
+  nota: 'A primeira aula é gratuita e sem compromisso.',
 };
 
 /** Mensagem inicial sugerida para o WhatsApp (sem dados pessoais na URL). */
@@ -150,6 +177,24 @@ export function primaryContact(topic?: string): ContactAction {
     shortLabel: 'Instagram',
     channel: 'instagram',
     external: true,
+  };
+}
+
+/**
+ * CTA de agendamento da aula experimental. Mesmo canal de `primaryContact()`;
+ * o rótulo diz o que a pessoa vai fazer e `via` diz por onde (sem prometer formulário ou agenda on-line).
+ */
+export function trialContact(): ContactAction & { via: string } {
+  const base = primaryContact();
+  const href = contact.whatsappE164
+    ? `https://wa.me/${contact.whatsappE164}?text=${encodeURIComponent(`${WHATSAPP_MESSAGE} sobre a aula experimental.`)}`
+    : base.href;
+  return {
+    ...base,
+    href,
+    label: 'Agendar minha aula experimental',
+    shortLabel: 'Agendar aula',
+    via: contact.whatsappE164 ? 'pelo WhatsApp' : `pelo Instagram ${contact.instagramHandle}`,
   };
 }
 
