@@ -1,0 +1,250 @@
+---
+/**
+ * "No que a Loft acredita": missão, visão e valores, conforme os quadros da sala de aula.
+ * Abertura com céu e avião: o avião sai de trás de uma nuvem e sobe com a rolagem, deixando a trilha tracejada.
+ * Movimento suave (segue a rolagem com atraso) e parado em prefers-reduced-motion.
+ * Textos dos quadros: confirmar com a proprietária que são os atuais antes da versão oficial.
+ */
+const valores = [
+  ['Excelência', 'Para oferecer o melhor.'],
+  ['Ética', 'Para todos os momentos.'],
+  ['Honestidade', 'Para reconhecer nossas falhas.'],
+  ['Competência', 'Para aprimorar e crescer sempre.'],
+  ['Simplicidade', 'Para ensinar e aprender junto.'],
+  ['Criatividade', 'Para sermos inovadores.'],
+];
+const marcos = [
+  ['Missão', 'Oferecer o melhor ensino da língua inglesa de forma simples e efetiva, com resultados concretos e ao alcance de todos.'],
+  ['Visão', 'Ser um ambiente acolhedor e inovador, onde o ensino é feito de forma estruturada, gerando em nossos alunos segurança para se comunicar e uma compreensão total do idioma.'],
+  ['Valores', 'Seis valores guiam cada aula, da primeira palavra à conversa com confiança.'],
+];
+---
+
+<section class="crencas" aria-labelledby="crencas-title" data-crencas>
+  <div class="ceu" aria-hidden="true" data-ceu>
+    <div class="nuvem nuvem--1" data-par="0.12"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><defs><linearGradient id="crenca-1" x1="0" y1="10" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f4fb"/><stop offset="1" stop-color="#d9e2f2"/></linearGradient></defs><g fill="url(#crenca-1)"><circle cx="72" cy="86" r="44"/><circle cx="132" cy="60" r="56"/><circle cx="200" cy="72" r="48"/><circle cx="252" cy="96" r="34"/><rect x="40" y="86" width="234" height="46" rx="23"/></g></svg></div>
+    <div class="nuvem nuvem--2" data-par="0.05"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><defs><linearGradient id="crenca-2" x1="0" y1="10" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f4fb"/><stop offset="1" stop-color="#d9e2f2"/></linearGradient></defs><g fill="url(#crenca-2)"><circle cx="72" cy="86" r="44"/><circle cx="132" cy="60" r="56"/><circle cx="200" cy="72" r="48"/><circle cx="252" cy="96" r="34"/><rect x="40" y="86" width="234" height="46" rx="23"/></g></svg></div>
+    <div class="nuvem nuvem--5" data-par="0.08"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><defs><linearGradient id="crenca-5" x1="0" y1="10" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f4fb"/><stop offset="1" stop-color="#d9e2f2"/></linearGradient></defs><g fill="url(#crenca-5)"><circle cx="72" cy="86" r="44"/><circle cx="132" cy="60" r="56"/><circle cx="200" cy="72" r="48"/><circle cx="252" cy="96" r="34"/><rect x="40" y="86" width="234" height="46" rx="23"/></g></svg></div>
+    <div class="nuvem nuvem--4" data-par="0.16"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><defs><linearGradient id="crenca-4" x1="0" y1="10" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f4fb"/><stop offset="1" stop-color="#d9e2f2"/></linearGradient></defs><g fill="url(#crenca-4)"><circle cx="72" cy="86" r="44"/><circle cx="132" cy="60" r="56"/><circle cx="200" cy="72" r="48"/><circle cx="252" cy="96" r="34"/><rect x="40" y="86" width="234" height="46" rx="23"/></g></svg></div>
+    <div class="nuvem nuvem--6" data-par="0.06"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><defs><linearGradient id="crenca-6" x1="0" y1="10" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f4fb"/><stop offset="1" stop-color="#d9e2f2"/></linearGradient></defs><g fill="url(#crenca-6)"><circle cx="72" cy="86" r="44"/><circle cx="132" cy="60" r="56"/><circle cx="200" cy="72" r="48"/><circle cx="252" cy="96" r="34"/><rect x="40" y="86" width="234" height="46" rx="23"/></g></svg></div>
+    <div class="nuvem nuvem--7" data-par="0.09"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><defs><linearGradient id="crenca-7" x1="0" y1="10" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f4fb"/><stop offset="1" stop-color="#d9e2f2"/></linearGradient></defs><g fill="url(#crenca-7)"><circle cx="72" cy="86" r="44"/><circle cx="132" cy="60" r="56"/><circle cx="200" cy="72" r="48"/><circle cx="252" cy="96" r="34"/><rect x="40" y="86" width="234" height="46" rx="23"/></g></svg></div>
+    <div class="nuvem nuvem--8" data-par="0.14"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><defs><linearGradient id="crenca-8" x1="0" y1="10" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f4fb"/><stop offset="1" stop-color="#d9e2f2"/></linearGradient></defs><g fill="url(#crenca-8)"><circle cx="72" cy="86" r="44"/><circle cx="132" cy="60" r="56"/><circle cx="200" cy="72" r="48"/><circle cx="252" cy="96" r="34"/><rect x="40" y="86" width="234" height="46" rx="23"/></g></svg></div>
+    <div class="nuvem nuvem--9" data-par="0.04"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><defs><linearGradient id="crenca-9" x1="0" y1="10" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f4fb"/><stop offset="1" stop-color="#d9e2f2"/></linearGradient></defs><g fill="url(#crenca-9)"><circle cx="72" cy="86" r="44"/><circle cx="132" cy="60" r="56"/><circle cx="200" cy="72" r="48"/><circle cx="252" cy="96" r="34"/><rect x="40" y="86" width="234" height="46" rx="23"/></g></svg></div>
+    <svg class="ceu__voo" viewBox="0 0 1440 600" preserveAspectRatio="none" focusable="false">
+      <defs><mask id="crenca-revela" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1900" height="1000"><path data-mascara d="M 230 360 C 420 400, 560 330, 800 290 S 1220 140, 1580 30" fill="none" stroke="#fff" stroke-width="14" /></mask></defs>
+      <path data-rota class="ceu__trilha" d="M 230 360 C 420 400, 560 330, 800 290 S 1220 140, 1580 30" mask="url(#crenca-revela)" vector-effect="non-scaling-stroke" />
+    </svg>
+    <div class="ceu__aviao" data-aviao><svg viewBox="0 0 120 48" aria-hidden="true" focusable="false"><path d="M52 18 66 18 58 9 53 9Z" fill="#d5deee" stroke="#071D3D" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 26C8 20 14 18 22 18h70c12 0 22 4 25 8-3 4-13 7-25 7H22c-8 0-14-2-14-7Z" fill="#fff" stroke="#071D3D" stroke-width="1.5"/><rect x="22" y="28.2" width="72" height="2.2" rx="1.1" fill="#C40018"/><path d="M100 20.6c6 .4 10 2.4 12 4.6h-10Z" fill="#071D3D"/><circle cx="30" cy="23.6" r="1.7" fill="#071D3D" opacity=".75"/><circle cx="38" cy="23.6" r="1.7" fill="#071D3D" opacity=".75"/><circle cx="46" cy="23.6" r="1.7" fill="#071D3D" opacity=".75"/><circle cx="54" cy="23.6" r="1.7" fill="#071D3D" opacity=".75"/><circle cx="62" cy="23.6" r="1.7" fill="#071D3D" opacity=".75"/><circle cx="70" cy="23.6" r="1.7" fill="#071D3D" opacity=".75"/><circle cx="78" cy="23.6" r="1.7" fill="#071D3D" opacity=".75"/><circle cx="86" cy="23.6" r="1.7" fill="#071D3D" opacity=".75"/><path d="M10 24 20 18 15 3.5 8.5 3.5Z" fill="#C40018" stroke="#071D3D" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 27.5H22l-8 6H9Z" fill="#e6ecf7" stroke="#071D3D" stroke-width="1.3" stroke-linejoin="round"/><path d="M47 28.5h23L58 45h-8Z" fill="#e6ecf7" stroke="#071D3D" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+    <div class="nuvem nuvem--3" data-par="0.24"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><defs><linearGradient id="crenca-3" x1="0" y1="10" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f4fb"/><stop offset="1" stop-color="#d9e2f2"/></linearGradient></defs><g fill="url(#crenca-3)"><circle cx="72" cy="86" r="44"/><circle cx="132" cy="60" r="56"/><circle cx="200" cy="72" r="48"/><circle cx="252" cy="96" r="34"/><rect x="40" y="86" width="234" height="46" rx="23"/></g></svg></div>
+    <div class="nuvem nuvem--origem" data-par="0"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><defs><linearGradient id="crenca-0" x1="0" y1="10" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f4fb"/><stop offset="1" stop-color="#d9e2f2"/></linearGradient></defs><g fill="url(#crenca-0)"><circle cx="72" cy="86" r="44"/><circle cx="132" cy="60" r="56"/><circle cx="200" cy="72" r="48"/><circle cx="252" cy="96" r="34"/><rect x="40" y="86" width="234" height="46" rx="23"/></g></svg></div>
+  </div>
+  <div class="container crencas__corpo">
+    <div class="crencas__head">
+      <p class="eyebrow">Missão, visão e valores</p>
+      <h2 id="crencas-title" class="crencas__title">No que a Loft acredita.</h2>
+    </div>
+
+    <ol class="crencas__linha" data-linha>
+      <span class="crencas__trilho" aria-hidden="true"><span class="crencas__preenche"></span></span>
+      {marcos.map(([titulo, texto], i) => (
+        <li class="crencas__marco" style={`--i:${i}`}>
+          <span class="crencas__ponto" aria-hidden="true"></span>
+          <p class="crencas__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+          <h3>{titulo}</h3>
+          <p class="crencas__desc">{texto}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="crencas__valores" data-valores>
+      <div class="crencas__palco" aria-live="polite">
+        <p class="crencas__palco-rotulo">Valor <span data-n>1</span> de {valores.length}</p>
+        <p class="crencas__palco-nome" data-nome>{valores[0][0]}</p>
+        <p class="crencas__palco-frase" data-frase>{valores[0][1]}</p>
+        <span class="crencas__barra" aria-hidden="true"><span data-barra></span></span>
+      </div>
+      <ul class="crencas__lista" aria-label="Valores da Loft English">
+        {valores.map(([nome, frase], i) => (
+          <li>
+            <button type="button" class="crencas__valor" aria-pressed={i === 0 ? 'true' : 'false'} data-frase={frase}>
+              <span class="crencas__valor-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="crencas__valor-nome">{nome}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .crencas { --p: 0; position: relative; overflow-x: clip; padding-bottom: var(--section-y); background: var(--color-surface); }
+
+  /* ---------- céu com avião ---------- */
+  .ceu { position: absolute; left: 0; right: 0; top: 0; height: clamp(24rem, 13rem + 22vw, 40rem); pointer-events: none; z-index: 0; }
+  .crencas__corpo { position: relative; z-index: 1; padding-top: clamp(19rem, 9rem + 20vw, 34rem); }
+  .nuvem { position: absolute; will-change: transform; filter: drop-shadow(0 18px 28px rgb(7 29 61 / 0.08)); }
+  .nuvem :global(svg) { display: block; width: 100%; height: auto; }
+  .nuvem--1 { left: -5%; top: 6%; width: 30%; z-index: 1; }
+  .nuvem--2 { right: 3%; top: -4%; width: 20%; z-index: 1; opacity: 0.9; }
+  .nuvem--3 { left: 40%; top: 50%; width: 19%; z-index: 4; }
+  .nuvem--4 { right: -7%; top: 48%; width: 28%; z-index: 1; }
+  .nuvem--5 { left: 22%; top: 30%; width: 11%; z-index: 1; opacity: 0.8; }
+  .nuvem--6 { left: 58%; top: 14%; width: 13%; z-index: 1; opacity: 0.85; }
+  .nuvem--7 { left: 2%; top: 36%; width: 15%; z-index: 1; opacity: 0.75; }
+  .nuvem--8 { right: 24%; top: 64%; width: 15%; z-index: 1; opacity: 0.9; }
+  .nuvem--9 { left: 74%; top: 30%; width: 10%; z-index: 1; opacity: 0.7; }
+  .nuvem--origem { left: 2.5%; top: 44%; width: 27%; z-index: 5; }
+  .ceu__voo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 2; }
+  .ceu__trilha { fill: none; stroke: var(--brand-red); stroke-width: 2.2; stroke-dasharray: 1 11; stroke-linecap: round; }
+  .ceu__aviao { position: absolute; left: 0; top: 0; width: clamp(8.5rem, 4rem + 9vw, 14.5rem); z-index: 3; will-change: transform; filter: drop-shadow(0 10px 14px rgb(7 29 61 / 0.14)); }
+  .ceu__aviao :global(svg) { display: block; width: 100%; height: auto; }
+
+  @media (max-width: 47.99rem) {
+    .ceu { height: 22rem; }
+    .crencas__corpo { padding-top: 20rem; }
+    .nuvem--1 { width: 52%; top: 8%; } .nuvem--2 { width: 36%; } .nuvem--3 { width: 34%; left: 46%; top: 56%; } .nuvem--4 { width: 46%; }
+    .nuvem--5, .nuvem--9 { display: none; } .nuvem--6 { width: 26%; left: 52%; } .nuvem--7 { width: 30%; top: 30%; }
+    .nuvem--8 { width: 30%; right: 4%; top: 70%; } .nuvem--origem { width: 58%; left: -13%; top: 43%; }
+  }
+
+  /* ---------- cabeçalho e linha ---------- */
+  .crencas__head { display: grid; gap: var(--sp-3); }
+  .crencas__title { font-size: clamp(2.1rem, 1.2rem + 3vw, 3.6rem); text-wrap: balance; }
+  .crencas__linha { position: relative; list-style: none; display: grid; gap: 2.5rem; margin: clamp(3rem, 2rem + 3vw, 5rem) 0 0; padding: 0 0 0 2rem; }
+  .crencas__trilho { position: absolute; left: 5px; top: 0.4rem; bottom: 0.4rem; width: 2px; background: #e3e6ee; }
+  .crencas__preenche { position: absolute; inset: 0; background: var(--brand-red); transform-origin: top; transform: scaleY(var(--p)); }
+  .crencas__marco { --on: clamp(0, (var(--p) - var(--i) * 0.4) * 6, 1); position: relative; opacity: calc(0.25 + var(--on) * 0.75); transform: translateY(calc((1 - var(--on)) * 14px)); }
+  .crencas__ponto { position: absolute; left: -2rem; top: 0.35rem; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #d5d9e3; transition: background-color 0.3s, box-shadow 0.3s; }
+  .crencas__marco:global(.is-on) .crencas__ponto { background: var(--brand-red); box-shadow: 0 0 0 3px var(--brand-red), 0 0 0 9px rgb(196 0 24 / 0.12); }
+  .crencas__num { font-family: var(--font-display); font-weight: 600; font-size: 0.875rem; color: var(--brand-red); }
+  .crencas__marco h3 { margin-top: 0.25rem; font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem); }
+  .crencas__desc { margin-top: 0.625rem; max-width: 36ch; color: var(--color-muted); }
+
+  /* ---------- valores ---------- */
+  .crencas__valores { display: grid; gap: 1.25rem; margin-top: clamp(3rem, 2rem + 3vw, 5rem); padding-top: clamp(2rem, 1.5rem + 2vw, 3rem); border-top: 1px solid #e3e6ee; }
+  .crencas__palco { min-height: 9.5rem; }
+  .crencas__palco-rotulo { font-size: 0.875rem; font-weight: 600; color: var(--color-muted); }
+  .crencas__palco-nome { margin-top: 0.25rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 1.2rem + 5vw, 5.5rem); line-height: 1; letter-spacing: -0.045em; color: var(--brand-navy); }
+  .crencas__palco-frase { margin-top: 0.5rem; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); color: var(--brand-red); font-weight: 600; }
+  .crencas__palco:global(.is-trocando) .crencas__palco-nome, .crencas__palco:global(.is-trocando) .crencas__palco-frase { animation: crencas-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @keyframes crencas-in { from { opacity: 0; transform: translateY(12px); } }
+  .crencas__barra { display: block; height: 2px; margin-top: 1.25rem; background: #e3e6ee; overflow: hidden; }
+  .crencas__barra span { display: block; height: 100%; background: var(--brand-red); transform-origin: left; transform: scaleX(0); }
+  .crencas__barra span:global(.is-correndo) { animation: crencas-barra 3.2s linear forwards; }
+  @keyframes crencas-barra { to { transform: scaleX(1); } }
+  .crencas__lista { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; }
+  .crencas__valor { display: flex; align-items: baseline; gap: 0.5rem; width: 100%; min-height: 3rem; padding: 0.75rem 1rem; border: 0; border-radius: var(--r-pill); background: #f2f3f6; color: var(--brand-navy); font: 600 0.9375rem/1.2 var(--font-body); text-align: left; cursor: pointer; transition: background-color 0.25s, color 0.25s; }
+  .crencas__valor-n { font-family: var(--font-display); font-size: 0.75rem; color: var(--brand-red); transition: color 0.25s; }
+  .crencas__valor:hover { background: #e8ebf1; }
+  .crencas__valor[aria-pressed='true'] { background: var(--brand-red); color: #fff; }
+  .crencas__valor[aria-pressed='true'] .crencas__valor-n { color: #ffd5da; }
+
+  @media (min-width: 48rem) {
+    .crencas__linha { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 1rem + 3vw, 4rem); padding: 2.5rem 0 0; }
+    .crencas__trilho { left: 0; right: 0; top: 5px; bottom: auto; width: auto; height: 2px; }
+    .crencas__preenche { transform-origin: left; transform: scaleX(var(--p)); }
+    .crencas__ponto { left: 0; top: -2.5rem; }
+    .crencas__valores { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+    .crencas__lista { gap: 0.625rem; }
+    .crencas__valor { padding: 0.875rem 1.25rem; font-size: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .crencas { --p: 1 !important; }
+    .crencas__marco { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Céu: o avião sai de trás da nuvem e sobe devagar, seguindo a rolagem com atraso suave. */
+  const ceu = document.querySelector<HTMLElement>('[data-ceu]');
+  if (ceu) {
+    const rota = ceu.querySelector<SVGPathElement>('[data-rota]')!;
+    const mascara = ceu.querySelector<SVGPathElement>('[data-mascara]')!;
+    const aviao = ceu.querySelector<HTMLElement>('[data-aviao]')!;
+    const nuvens = [...ceu.querySelectorAll<HTMLElement>('[data-par]')];
+    const L = rota.getTotalLength();
+    mascara.style.strokeDasharray = String(L);
+    let pS: number | null = null;
+    const quadro = (t = 0) => {
+      const r = ceu.getBoundingClientRect(), vh = innerHeight;
+      let alvo = Math.min(1, Math.max(0, (vh * 0.55 - r.top) / (vh * 1.15)));
+      if (reduz) alvo = 0.6;
+      pS = pS === null || reduz ? alvo : pS + (alvo - pS) * 0.045;
+      const p = pS;
+      mascara.style.strokeDashoffset = String(L * (1 - p));
+      const a = rota.getPointAtLength(L * p), b = rota.getPointAtLength(Math.min(L, L * p + 3));
+      const sx = r.width / 1440, sy = r.height / 600;
+      const bob = reduz ? 0 : Math.sin(t / 1600) * 3;
+      const ang = (Math.atan2((b.y - a.y) * sy, (b.x - a.x) * sx) * 180) / Math.PI * 0.8;
+      aviao.style.transform = `translate(${a.x * sx}px, ${a.y * sy + bob}px) translate(-50%, -50%) rotate(${ang}deg) scale(${0.8 + 0.2 * Math.min(1, p / 0.5)})`;
+      nuvens.forEach((n) => {
+        const k = Number(n.dataset.par);
+        const x = reduz ? 0 : Math.sin(t / 14000 + k * 40) * 12 + (p - 0.5) * -50 * k;
+        const y = reduz ? 0 : (vh - r.top) * -k * 0.55;
+        n.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+    };
+    let visivel = false, raf = 0;
+    const loop = (t: number) => { quadro(t); if (visivel && !reduz) raf = requestAnimationFrame(loop); };
+    new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting; cancelAnimationFrame(raf);
+      if (visivel) loop(performance.now());
+    }, { rootMargin: '150px' }).observe(ceu);
+    addEventListener('resize', () => quadro(performance.now()));
+    quadro(0);
+  }
+
+  /* Linha de missão, visão e valores que se desenha com a rolagem. */
+  const sec = document.querySelector<HTMLElement>('[data-crencas]');
+  if (sec) {
+    const marcos = [...sec.querySelectorAll<HTMLElement>('.crencas__marco')];
+    const linha = sec.querySelector<HTMLElement>('[data-linha]')!;
+    const progresso = () => {
+      const r = linha.getBoundingClientRect(), vh = innerHeight;
+      const p = reduz ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.6)));
+      sec.style.setProperty('--p', p.toFixed(3));
+      marcos.forEach((m, i) => m.classList.toggle('is-on', p >= i * 0.4 + 0.08));
+    };
+    addEventListener('scroll', () => requestAnimationFrame(progresso), { passive: true });
+    addEventListener('resize', progresso);
+    progresso();
+
+    /* Valores: trocam sozinhos com a seção na tela; pausam ao passar o mouse, focar ou escolher. */
+    const caixa = sec.querySelector<HTMLElement>('[data-valores]')!;
+    const btns = [...caixa.querySelectorAll<HTMLButtonElement>('.crencas__valor')];
+    const palco = caixa.querySelector<HTMLElement>('.crencas__palco')!;
+    const nome = caixa.querySelector<HTMLElement>('[data-nome]')!;
+    const frase = caixa.querySelector<HTMLElement>('[data-frase]')!;
+    const num = caixa.querySelector<HTMLElement>('[data-n]')!;
+    const barra = caixa.querySelector<HTMLElement>('[data-barra]')!;
+    let atual = 0, timer = 0, visivel = false, pausado = false, escolhido = false;
+    const rodando = () => !reduz && visivel && !pausado && !escolhido;
+    const reiniciaBarra = () => { barra.classList.remove('is-correndo'); void barra.offsetWidth; if (rodando()) barra.classList.add('is-correndo'); };
+    const mostra = (i: number) => {
+      atual = i;
+      btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      nome.textContent = btns[i].querySelector('.crencas__valor-nome')!.textContent;
+      frase.textContent = btns[i].dataset.frase ?? '';
+      num.textContent = String(i + 1);
+      palco.classList.remove('is-trocando'); void palco.offsetWidth; palco.classList.add('is-trocando');
+      reiniciaBarra();
+    };
+    const agenda = () => {
+      clearInterval(timer);
+      reiniciaBarra();
+      if (rodando()) timer = window.setInterval(() => mostra((atual + 1) % btns.length), 3200);
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => { escolhido = true; mostra(i); agenda(); });
+      b.addEventListener('mouseenter', () => { if (!escolhido) mostra(i); });
+    });
+    caixa.addEventListener('mouseenter', () => { pausado = true; agenda(); });
+    caixa.addEventListener('mouseleave', () => { pausado = false; agenda(); });
+    caixa.addEventListener('focusin', () => { pausado = true; agenda(); });
+    caixa.addEventListener('focusout', () => { pausado = false; agenda(); });
+    new IntersectionObserver(([e]) => { visivel = e.isIntersecting; agenda(); }, { threshold: 0.4 }).observe(caixa);
+  }
+</script>
