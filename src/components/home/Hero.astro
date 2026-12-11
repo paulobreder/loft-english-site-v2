@@ -42,9 +42,13 @@ const agendar = trialContact();
           <span class="hero__linha">aprender <span class="hero__ring">inglês!<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M262 22 C 190 4, 70 8, 26 38 C -8 62, 30 104, 150 108 C 252 112, 300 80, 286 52 C 276 32, 230 20, 168 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg></span></span>
         </h1>
         <p class="hero__lead">
-          Desde {site.foundingYear}, a Loft English ajuda crianças, adolescentes e adultos a falar inglês com mais confiança,
-          com foco em pronúncia e conversação.
+          Aulas de inglês com foco em conversação e pronúncia para crianças, adolescentes e adultos: presenciais em {site.city} ou online ao vivo, com a metodologia {site.methodName}.
         </p>
+        <ul class="hero__pontos" aria-label="Diferenciais da Loft English">
+          <li><Icon name="messages-square" size={18} /> Inglês americano para falar de verdade</li>
+          <li><Icon name="users" size={18} /> Aulas VIP ou em pequenos grupos</li>
+          <li><Icon name="compass" size={18} /> Acompanhamento pedagógico</li>
+        </ul>
         <div class="hero__actions">
           <Button href={agendar.href} external variant="light" icon="calendar" iconPosition="start" size="lg" class="hero__cta">{agendar.label}</Button>
           <Button href={url('/cursos/')} variant="ghost-light" icon="arrow-up-right" size="lg">Conheça os cursos</Button>
@@ -166,6 +170,38 @@ const agendar = trialContact();
     line-height: 1.5;
     color: rgb(255 255 255 / 0.92);
     text-wrap: pretty;
+  }
+
+  .hero__pontos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: var(--sp-5);
+    list-style: none;
+  }
+
+  .hero__pontos li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem 0.5rem 0.75rem;
+    border-radius: var(--r-pill);
+    background: rgb(255 255 255 / 0.12);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.25;
+    color: #fff;
+  }
+
+  .hero__pontos :global(svg) {
+    flex: none;
+    color: #ffd5da;
+  }
+
+  /* a seção seguinte começa mais perto do fim do cartão, marcando a passagem hero → corpo */
+  :global(.hero + .section) {
+    padding-top: clamp(2.5rem, 1.5rem + 2.5vw, 4.5rem);
   }
 
   .hero__actions {
@@ -336,7 +372,7 @@ const agendar = trialContact();
   /* ---------- Duas colunas ---------- */
   @media (min-width: 54rem) {
     .hero__card {
-      min-height: 37rem;
+      min-height: clamp(40rem, calc(100svh - var(--header-h) - 1.5rem), 52rem);
     }
 
     .hero__inner {
@@ -346,7 +382,7 @@ const agendar = trialContact();
 
     .hero__copy {
       align-self: center;
-      padding: clamp(3rem, 1rem + 4vw, 4.5rem) 0 clamp(6rem, 3rem + 4vw, 7rem) clamp(2.25rem, 0rem + 4vw, 4rem);
+      padding: clamp(3rem, 1rem + 4vw, 5rem) 0 clamp(6rem, 3rem + 4vw, 7.5rem) clamp(2.25rem, 0rem + 4vw, 4rem);
     }
 
     .hero h1 {
@@ -358,7 +394,7 @@ const agendar = trialContact();
     }
 
     .hero__lead {
-      max-width: 36ch;
+      max-width: 40ch;
     }
 
     .hero__visual {
@@ -368,12 +404,12 @@ const agendar = trialContact();
 
     .hero__circle {
       bottom: -3rem;
-      width: min(31rem, 94%);
+      width: min(38rem, 96%);
       transform: translateX(-46%);
     }
 
     .hero__visual :global(.hero__mascote) {
-      height: clamp(28rem, 18rem + 15vw, 35rem);
+      height: clamp(30rem, 10rem + 30vw, 44rem);
     }
 
     .hero__stat {

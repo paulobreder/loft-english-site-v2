@@ -204,3 +204,4 @@ Todas retratam menores de idade.
 - Navegação do desktop passou a ser em pílula (todas as páginas).
 - QA: `astro check` sem erros; sem overflow, colisões ou erros de console em 4 páginas × 7 larguras; título em 3 linhas de 360 a 1440 px.
 - Pendente: validar o novo mascote 3D com a proprietária antes de tratá-lo como versão oficial da marca.
+- Ajuste (11/12/2026, pedido do responsável): hero mais alto no desktop (ocupa a primeira tela, entre 40 e 52rem) e seção seguinte mais próxima do fim do cartão. Texto de apoio reescrito com foco em SEO local e diferenciais, sem repetir o ano: o "2014" aparece só na aba do canto. Novos selos: inglês americano, aulas VIP ou em pequenos grupos e acompanhamento pedagógico (todos confirmados).
