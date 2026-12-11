@@ -3,8 +3,10 @@
    Ver docs/DESIGN-SYSTEM.md para racional e contrastes medidos.
    ========================================================================== */
 
+/* Chillax (títulos) + Satoshi (texto) — Fontshare/ITF, auto-hospedadas (decisão de 11/12/2026, opção A).
+   Montserrat fica só no lettering do logo e no slogan "opening the world for you", como na marca. */
+@import './fonts.css';
 @import '@fontsource-variable/montserrat/wght.css';
-@import '@fontsource-variable/inter/wght.css';
 @import '@fontsource-variable/montserrat/wght-italic.css';
 
 :root {
@@ -37,8 +39,10 @@
   --color-focus: #0b5fff;
 
   /* Tipografia */
-  --font-display: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
-  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Chillax', system-ui, sans-serif;
+  --font-body: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Lettering da marca (logo e slogan) */
+  --font-logo: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
 
   --fs-xs: 0.8125rem;   /* 13 */
   --fs-sm: 0.9375rem;   /* 15 */

@@ -185,3 +185,12 @@ Todas retratam menores de idade.
 - Dados estruturados: EducationalOrganization com `description`, `areaServed` e `knowsLanguage`; FAQPage na home (mesmas respostas visíveis); ItemList de Course em /cursos/; BreadcrumbList nas páginas internas.
 - Ferramentas: checagem SearchFit sobre o build. Bright Data (`bdata`) e Nimble não rodaram (CLI ausente / conector sem autorização) — sem dados de ranking ou volume de busca.
 - Pendente para indexar: o preview é `noindex`; a versão oficial precisa ir ao Google Search Console + Perfil da Empresa no Google (endereço e telefone confirmados).
+
+## Nova tipografia da v2 (11/12/2026)
+
+- Decisão do responsável: opção A do laboratório tipográfico (`08_ENTREGAS/laboratorio-tipografico/chillax.html`, fora do repositório).
+- `--font-display` = **Chillax** (Fontshare/ITF, variável 200–700) e `--font-body` = **Satoshi** (Fontshare/ITF, variável 300–900, com itálico), auto-hospedadas em `src/assets/fonts/` via `src/styles/fonts.css`.
+- Montserrat fica só no lettering do logo e no slogan "opening the world for you" (`--font-logo`), para não recriar a marca. Inter foi removida.
+- A Chillax não tem itálico: as frases em itálico que não são slogan usam o itálico da Satoshi.
+- Licença: ITF Free Font License (uso comercial e web permitidos). Confirmar a troca com a proprietária, já que a identidade aprovada citava Montserrat/Inter.
+- v1 (main) não foi alterada.
