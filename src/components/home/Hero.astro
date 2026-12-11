@@ -1,392 +1,419 @@
 ---
 import { url } from '../../lib/url';
 /**
- * Hero editorial — reinterpretação da composição SpeakEasy (referência de layout apenas):
- * moldura gelo de cantos generosos, texto à esquerda, retrato à direita com recorte
- * de canto, apoio inferior com imagem menor dos EUA (inglês americano) + cartão de fatos verificados.
+ * Hero v2 — "Hero 2" do laboratório (11/12/2026), inspirado na referência "Kids' Language School":
+ * cartão vermelho com ondas e rabiscos, título com "inglês!" circulado à mão, mascote 3D com fones
+ * dentro de um círculo branco e aba recortada com o ano de fundação.
+ * Celular = versão A (texto primeiro, mascote compacto, aba em uma linha).
+ * O mascote é ilustração gerada por IA (não representa aluno real).
  */
 import { Picture } from 'astro:assets';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
-import heroImg from '../../assets/images/hero-estudante-loft.png';
-import usaImg from '../../assets/images/apoio-eua-nova-york.webp';
+import mascote from '../../assets/images/mascote/bufalo-3d-fones.webp';
 import { site, aulaExperimental, trialContact } from '../../config/site';
 
 const agendar = trialContact();
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__frame">
-    <div class="hero__grid">
+  <div class="hero__card">
+    <svg class="hero__waves" viewBox="0 0 1280 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#b10016" stroke-width="58" stroke-linecap="round">
+        <path d="M-60 120 C 120 20, 260 220, 420 110 S 700 -20, 820 90" />
+        <path d="M640 640 C 760 520, 900 600, 1000 500 S 1180 380, 1340 460" />
+        <path d="M-40 560 C 80 470, 200 520, 300 430" />
+        <path d="M1020 40 C 1110 120, 1200 40, 1320 120" />
+      </g>
+      <g fill="none" stroke-linecap="round">
+        <path d="M-30 705 C 10 655, 60 665, 90 630 S 140 605, 170 585" stroke="#fff" stroke-width="16" />
+        <path d="M1150 330 C 1190 300, 1230 330, 1270 300" stroke="#fff" stroke-width="16" />
+        <path d="M960 150 l 38 -22" stroke="#ffd5da" stroke-width="14" />
+        <path d="M560 560 l 40 -18" stroke="#ffd5da" stroke-width="14" />
+      </g>
+    </svg>
+
+    <div class="hero__inner">
       <div class="hero__copy">
-        <h1 id="hero-title"><span class="eyebrow hero__kicker">Escola de inglês em {site.city}</span> <span class="hero__linha">Um jeito diferente</span> <span class="hero__linha hero__accent">de aprender inglês!</span></h1>
-        <p class="lead">
+        <h1 id="hero-title">
+          <span class="eyebrow hero__kicker">Escola de inglês em {site.city}</span>
+          <span class="hero__linha">Um jeito</span>
+          <span class="hero__linha">diferente de</span>
+          <span class="hero__linha">aprender <span class="hero__ring">inglês!<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M262 22 C 190 4, 70 8, 26 38 C -8 62, 30 104, 150 108 C 252 112, 300 80, 286 52 C 276 32, 230 20, 168 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg></span></span>
+        </h1>
+        <p class="hero__lead">
           Desde {site.foundingYear}, a Loft English ajuda crianças, adolescentes e adultos a falar inglês com mais confiança,
           com foco em pronúncia e conversação.
         </p>
         <div class="hero__actions">
-          <Button href={agendar.href} external icon="calendar" iconPosition="start" size="lg">{agendar.label}</Button>
-          <Button href={url('/cursos/')} variant="secondary" icon="arrow-right" size="lg">Conheça os cursos</Button>
+          <Button href={agendar.href} external variant="light" icon="calendar" iconPosition="start" size="lg" class="hero__cta">{agendar.label}</Button>
+          <Button href={url('/cursos/')} variant="ghost-light" icon="arrow-up-right" size="lg">Conheça os cursos</Button>
         </div>
         <p class="hero__nota">
-          <strong>{aulaExperimental.nota}</strong> Agendamento {agendar.channel === 'whatsapp' ? 'pelo WhatsApp' : 'pelo Instagram'}.
+          {aulaExperimental.nota} Agendamento {agendar.channel === 'whatsapp' ? 'pelo WhatsApp' : 'pelo Instagram'}.
         </p>
       </div>
 
-      <figure class="hero__portrait media-fill">
+      <div class="hero__visual">
+        <span class="hero__circle" aria-hidden="true"></span>
         <Picture
-          src={heroImg}
+          src={mascote}
           formats={['avif', 'webp']}
-          fallbackFormat="jpg"
-          quality={70}
-          widths={[420, 640, 860, 1024]}
-          sizes="(min-width: 64rem) 38vw, (min-width: 40rem) 70vw, 92vw"
-          alt="Estudante sorrindo ao ar livre, com mochila e apostila da Loft English nos braços"
+          fallbackFormat="webp"
+          quality={78}
+          widths={[320, 480, 640, 900]}
+          sizes="(min-width: 54rem) 34vw, 72vw"
+          alt="Mascote da Loft English: um búfalo ilustrado com fones de ouvido, celular na mão e mochila vermelha"
           loading="eager"
           fetchpriority="high"
-          class="hero__portrait-img"
+          class="hero__mascote"
         />
-        <span class="hero__chip">Kids · Teens · Adults</span>
-        <div class="hero__notch">
-          <a class="hero__notch-btn" href={url('/cursos/')} aria-label="Ver todos os cursos">
-            <Icon name="arrow-up-right" size={24} />
-          </a>
-        </div>
-      </figure>
-
-      <div class="hero__support">
-        <figure class="hero__london media-fill">
-          <Picture
-            src={usaImg}
-            formats={['avif', 'webp']}
-            fallbackFormat="jpg"
-            quality={70}
-            widths={[320, 480, 720]}
-            sizes="(min-width: 64rem) 18vw, (min-width: 40rem) 40vw, 92vw"
-            alt="Bandeira dos Estados Unidos tremulando sobre os prédios de Nova York"
-            loading="eager"
-            fetchpriority="low"
-            class="hero__london-img"
-          />
-          <figcaption lang="en">{site.slogan}</figcaption>
-        </figure>
-
-        <div class="hero__facts">
-          <ul>
-            <li>
-              <span class="hero__fact-icon"><Icon name="calendar" size={18} /></span>
-              <span><strong>Desde {site.foundingYear}</strong> Kids, Teens e Adults</span>
-            </li>
-            <li>
-              <span class="hero__fact-icon"><Icon name="map-pin" size={18} /></span>
-              <span><strong>Presencial</strong> {site.city} e região Norte do ES</span>
-            </li>
-            <li>
-              <span class="hero__fact-icon"><Icon name="monitor" size={18} /></span>
-              <span><strong>Online ao vivo</strong> Para todo o Brasil</span>
-            </li>
-          </ul>
-        </div>
       </div>
+    </div>
+
+    <div class="hero__stat">
+      <strong>{site.foundingYear}</strong>
+      <p>Ano em que a Loft English começou a ensinar inglês em {site.city}.</p>
+      <ul class="hero__trio" aria-label="Kids, Teens e Adults">
+        <li><Icon name="shapes" size={20} /><span class="visually-hidden">Kids</span></li>
+        <li><Icon name="backpack" size={20} /><span class="visually-hidden">Teens</span></li>
+        <li><Icon name="briefcase" size={20} /><span class="visually-hidden">Adults</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding: var(--frame-inset);
-    padding-top: 0;
+    --hero-red: var(--brand-red);
+    --tab-r: 1.75rem;
+    padding: 0 clamp(0.75rem, 0.4rem + 1vw, 1rem) clamp(0.75rem, 0.4rem + 1vw, 1rem);
   }
 
-  .hero__frame {
-    --notch: 5.5rem;
-    --notch-r: 1.5rem;
-    background: var(--color-surface-alt);
-    border-radius: var(--r-frame);
-    padding: clamp(2rem, 1rem + 4vw, 4.5rem) clamp(1.25rem, 0.5rem + 3.4vw, 4.5rem);
+  .hero__card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
+    background: var(--hero-red);
+    color: #fff;
   }
 
-  .hero__grid {
+  .hero__waves {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__inner {
+    display: grid;
     max-width: var(--container);
     margin-inline: auto;
-    display: grid;
-    gap: var(--sp-7);
-    grid-template-areas:
-      'copy'
-      'portrait'
-      'support';
   }
 
   /* ---------- Texto ---------- */
   .hero__copy {
-    grid-area: copy;
-    display: grid;
-    gap: var(--sp-5);
-    align-content: center;
+    padding: clamp(1.75rem, 1rem + 3vw, 4.5rem) clamp(1.5rem, 1rem + 2vw, 2.5rem) 1.25rem;
   }
 
   .hero h1 {
-    font-size: var(--fs-3xl);
-    font-weight: 800;
-    line-height: 1.04;
+    color: #fff;
+    font-size: clamp(2.2rem, 1.05rem + 5.2vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.02;
     letter-spacing: -0.035em;
-    text-wrap: balance;
   }
 
-  /* Desktop: o título cabe em duas linhas ("Um jeito diferente / de aprender inglês!") */
-  @media (min-width: 64rem) {
-    .hero h1 {
-      font-size: clamp(3rem, 1rem + 3.1vw, 4rem);
-    }
-
-    .hero__linha {
-      white-space: nowrap;
-    }
+  .hero__kicker {
+    display: block;
+    margin-bottom: var(--sp-3);
+    color: #ffd5da;
+    font-size: var(--fs-xs);
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
   }
 
   .hero__linha {
     display: block;
   }
 
-  /* Rótulo dentro do H1 (palavra-chave local), com o mesmo visual do .eyebrow */
-  .hero__kicker {
-    display: flex;
-    margin-bottom: var(--sp-5);
-    line-height: 1.3;
-    text-wrap: pretty;
+  .hero__ring {
+    position: relative;
+    display: inline-block;
+    margin-left: 0.12em;
+    white-space: nowrap;
   }
 
-  .hero__accent {
-    position: relative;
-    color: var(--brand-red);
+  .hero__ring svg {
+    position: absolute;
+    left: -7%;
+    top: -16%;
+    width: 114%;
+    max-width: none;
+    height: 138%;
+    transform: rotate(-3deg);
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .hero__lead {
+    margin-top: var(--sp-4);
+    max-width: 34ch;
+    font-size: var(--fs-base);
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.92);
+    text-wrap: pretty;
   }
 
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sp-3);
-    margin-top: var(--sp-2);
+    gap: 0.625rem;
+    margin-top: var(--sp-5);
+  }
+
+  .hero__actions :global(.btn) {
+    flex: 1 1 100%;
+  }
+
+  .hero :global(.hero__cta) {
+    color: var(--brand-red);
   }
 
   .hero__nota {
-    margin-top: calc(var(--sp-3) * -1);
+    margin-top: var(--sp-3);
     font-size: var(--fs-sm);
-    color: var(--color-muted);
+    font-weight: 500;
+    color: #ffd5da;
   }
 
-  .hero__nota strong {
-    color: var(--brand-red);
-    font-weight: 600;
-  }
-
-  /* ---------- Retrato com recorte de canto ---------- */
-  .hero__portrait {
-    grid-area: portrait;
+  /* ---------- Mascote no círculo ---------- */
+  .hero__visual {
     position: relative;
-    margin: 0;
-    border-radius: var(--r-xl);
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    background: #9cc0e6;
-  }
-
-  .hero__portrait :global(.hero__portrait-img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 68%;
-  }
-
-  .hero__chip {
-    position: absolute;
-    left: var(--sp-4);
-    top: var(--sp-4);
-    padding: 0.5rem 0.875rem;
-    border-radius: var(--r-pill);
-    background: rgb(255 255 255 / 0.92);
-    color: var(--color-ink);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    box-shadow: var(--shadow-1);
-  }
-
-  .hero__notch {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: var(--notch);
-    height: var(--notch);
-    display: grid;
-    place-items: end;
-    background: var(--color-surface-alt);
-    border-top-left-radius: var(--notch-r);
-    padding: 0.75rem 0 0 0.75rem;
-  }
-
-  .hero__notch::before,
-  .hero__notch::after {
-    content: '';
-    position: absolute;
-    width: var(--notch-r);
-    height: var(--notch-r);
-    background: radial-gradient(
-      circle at 0 0,
-      transparent calc(var(--notch-r) - 0.5px),
-      var(--color-surface-alt) var(--notch-r)
-    );
-  }
-
-  .hero__notch::before {
-    right: 0;
-    bottom: 100%;
-  }
-
-  .hero__notch::after {
-    right: 100%;
-    bottom: 0;
-  }
-
-  .hero__notch-btn {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: var(--brand-red);
-    color: #fff;
-    transition:
-      background-color var(--dur-fast) var(--ease-out),
-      transform var(--dur-base) var(--ease-out);
-  }
-
-  .hero__notch-btn:hover {
-    background: var(--brand-red-deep);
-  }
-
-  .hero__notch-btn:hover :global(svg) {
-    transform: translate(2px, -2px);
-  }
-
-  .hero__notch-btn :global(svg) {
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-
-  /* ---------- Apoio: EUA + fatos ---------- */
-  .hero__support {
-    grid-area: support;
-    display: grid;
-    gap: var(--sp-4);
-  }
-
-  .hero__london {
-    position: relative;
-    margin: 0;
-    border-radius: var(--r-lg);
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    background: #9cc0e6;
-  }
-
-  .hero__london :global(.hero__london-img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* Enquadra a bandeira dos EUA com o horizonte de Nova York logo abaixo */
-    object-position: 45% 26%;
-  }
-
-  .hero__london figcaption {
-    position: absolute;
-    left: var(--sp-3);
-    bottom: var(--sp-3);
-    padding: 0.375rem 0.75rem;
-    border-radius: var(--r-pill);
-    background: rgb(142 0 18 / 0.9);
-    color: #fff;
-    font-family: var(--font-logo);
-    font-style: italic;
-    font-weight: 600;
-    font-size: var(--fs-xs);
-  }
-
-  .hero__facts {
-    background: var(--color-surface);
-    border-radius: var(--r-lg);
-    padding: var(--sp-5);
-    box-shadow: var(--shadow-1);
-    display: grid;
-    align-content: center;
-  }
-
-  .hero__facts ul {
-    list-style: none;
-    display: grid;
-    gap: var(--sp-4);
-  }
-
-  .hero__facts li {
     display: flex;
-    gap: var(--sp-3);
-    align-items: flex-start;
-    font-size: var(--fs-sm);
-    color: var(--color-muted);
-    line-height: 1.45;
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: var(--sp-2);
   }
 
-  .hero__facts strong {
+  .hero__circle {
+    position: absolute;
+    left: 50%;
+    bottom: -2.5rem;
+    width: min(16.5rem, 80%);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 1.25rem rgb(255 255 255 / 0.14);
+  }
+
+  .hero__visual :global(picture) {
+    position: relative;
     display: block;
-    color: var(--color-ink);
-    font-weight: 600;
   }
 
+  .hero__visual :global(.hero__mascote) {
+    display: block;
+    width: auto;
+    height: 17.5rem;
+  }
 
-  .hero__fact-icon {
-    flex: none;
+  /* ---------- Aba com o ano de fundação ---------- */
+  .hero__stat {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1.25rem;
+    background: #fff;
+    border-radius: 1.25rem 1.25rem 0 0;
+    color: var(--color-ink);
+  }
+
+  .hero__stat strong {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .hero__stat p {
+    font-size: var(--fs-xs);
+    line-height: 1.35;
+    color: var(--color-text);
+  }
+
+  .hero__trio {
+    display: none;
+    list-style: none;
+  }
+
+  .hero__trio li {
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: -0.6rem;
+    border: 3px solid #fff;
     border-radius: 50%;
-    background: var(--color-surface-alt);
-    color: var(--brand-red);
+    color: #fff;
   }
 
-  @media (max-width: 29.99rem) {
-    .hero__actions > :global(.btn) {
-      flex: 1 1 100%;
+  .hero__trio li:first-child {
+    margin-left: 0;
+    background: var(--brand-red);
+  }
+
+  .hero__trio li:nth-child(2) {
+    background: var(--brand-navy);
+  }
+
+  .hero__trio li:nth-child(3) {
+    background: #e8a33d;
+  }
+
+  /* rabiscos claros só a partir de 36rem: no celular eles cruzariam o círculo do mascote */
+  @media (max-width: 35.99rem) {
+    .hero__waves g + g {
+      display: none;
     }
   }
 
-  @media (min-width: 40rem) {
-    .hero__support {
-      grid-template-columns: 1fr 1.15fr;
+  /* ---------- Celular grande / tablet em coluna ---------- */
+  @media (min-width: 36rem) {
+    .hero h1 {
+      font-size: clamp(2.75rem, 1.5rem + 3.6vw, 3.5rem);
     }
 
-    .hero__london {
-      aspect-ratio: auto;
-      min-height: 12rem;
+    .hero__kicker {
+      font-size: var(--fs-sm);
+    }
+
+    .hero__lead {
+      font-size: var(--fs-md);
+    }
+
+    .hero__actions :global(.btn) {
+      flex: 0 0 auto;
+    }
+
+    .hero__visual :global(.hero__mascote) {
+      height: 24rem;
+    }
+
+    .hero__circle {
+      width: min(22rem, 80%);
+    }
+
+    .hero__stat {
+      padding: 1.125rem 1.5rem;
+    }
+
+    .hero__stat strong {
+      font-size: 2.6rem;
+    }
+
+    .hero__stat p {
+      font-size: var(--fs-sm);
+    }
+
+    .hero__trio {
+      display: flex;
+    }
+
+    .hero__stat {
+      grid-template-columns: auto 1fr auto;
     }
   }
 
-  @media (min-width: 64rem) {
-    .hero__grid {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      grid-template-areas:
-        'copy portrait'
-        'support portrait';
-      column-gap: clamp(2.5rem, 1rem + 3vw, 4.5rem);
-      row-gap: var(--sp-8);
+  /* ---------- Duas colunas ---------- */
+  @media (min-width: 54rem) {
+    .hero__card {
+      min-height: 37rem;
     }
 
-    .hero__portrait {
-      aspect-ratio: auto;
-      min-height: 36rem;
-      height: 100%;
+    .hero__inner {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      min-height: inherit;
     }
 
-    .hero__frame {
-      --notch: 6.25rem;
+    .hero__copy {
+      align-self: center;
+      padding: clamp(3rem, 1rem + 4vw, 4.5rem) 0 clamp(6rem, 3rem + 4vw, 7rem) clamp(2.25rem, 0rem + 4vw, 4rem);
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 0.6rem + 3.9vw, 4.25rem);
+    }
+
+    .hero__linha {
+      white-space: nowrap;
+    }
+
+    .hero__lead {
+      max-width: 36ch;
+    }
+
+    .hero__visual {
+      align-self: stretch;
+      padding-top: 2rem;
+    }
+
+    .hero__circle {
+      bottom: -3rem;
+      width: min(31rem, 94%);
+      transform: translateX(-46%);
+    }
+
+    .hero__visual :global(.hero__mascote) {
+      height: clamp(28rem, 18rem + 15vw, 35rem);
+    }
+
+    .hero__stat {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: min(32rem, 46%);
+      padding: 1.25rem 1.5rem 1.25rem 1.75rem;
+      border-radius: var(--tab-r) 0 0 0;
+    }
+
+    /* cantos côncavos: a aba parece recortada no cartão */
+    .hero__stat::before,
+    .hero__stat::after {
+      content: '';
+      position: absolute;
+      width: var(--tab-r);
+      height: var(--tab-r);
+      background: radial-gradient(circle at 0 0, transparent var(--tab-r), #fff calc(var(--tab-r) + 0.5px));
+    }
+
+    .hero__stat::before {
+      right: 0;
+      top: calc(var(--tab-r) * -1);
+    }
+
+    .hero__stat::after {
+      left: calc(var(--tab-r) * -1);
+      bottom: 0;
+    }
+  }
+
+  @media (min-width: 54rem) and (max-width: 63.99rem) {
+    .hero__trio {
+      display: none;
+    }
+
+    .hero__stat {
+      grid-template-columns: auto 1fr;
+      width: min(25rem, 50%);
     }
   }
 </style>

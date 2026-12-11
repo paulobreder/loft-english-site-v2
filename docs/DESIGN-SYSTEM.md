@@ -26,7 +26,7 @@ navy/branco 16,77 · navy/gelo 14,95 · vermelho/branco 6,25 · vermelho/gelo 5,
 Tema único claro por decisão de marca (prancha aprovada é clara); sem modo escuro nesta versão.
 
 ## Tipografia
-- **Montserrat** (variável, 700–800) em títulos, logo e destaques; **Inter** (variável, 400–600) em corpo, navegação e botões.
+- **v2 (11/12/2026):** **Chillax** (variável, 200–700) em títulos e destaques; **Satoshi** (variável, 300–900, com itálico) em corpo, navegação e botões; **Montserrat** só no lettering do logo e no slogan. *(v1: Montserrat + Inter.)*
 - Fontes **auto‑hospedadas** via `@fontsource-variable` (sem requisição ao Google; só o subconjunto latino é baixado).
 - Escala fluida: 13 / 15 / 16 / 18 / 20–24 / 24–32 / 30–44 / 38–68 px. Corpo 16 px, entrelinha 1,6–1,75; títulos com `text-wrap: balance`.
 

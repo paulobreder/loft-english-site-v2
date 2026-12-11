@@ -194,3 +194,13 @@ Todas retratam menores de idade.
 - A Chillax não tem itálico: as frases em itálico que não são slogan usam o itálico da Satoshi.
 - Licença: ITF Free Font License (uso comercial e web permitidos). Confirmar a troca com a proprietária, já que a identidade aprovada citava Montserrat/Inter.
 - v1 (main) não foi alterada.
+
+## Novo hero da v2 (11/12/2026)
+
+- Escolha do responsável: "Hero 2" do laboratório `08_ENTREGAS/laboratorio-heros/` (fora do repositório), inspirado na referência "Kids' Language School" (Dribbble), adaptado à paleta Loft. No celular, versão A (texto primeiro, mascote compacto, aba do ano em uma linha).
+- Cartão vermelho com ondas e rabiscos em SVG, "inglês!" circulado à mão, mascote 3D com fones dentro de círculo branco e aba recortada com o ano de fundação (2014, confirmado) e ícones de Kids, Teens e Adults.
+- Mascote: `src/assets/images/mascote/bufalo-3d-fones.webp`, ilustração gerada por IA a partir do mascote oficial (não representa aluno real). Originais das três estéticas guardados em `02_IDENTIDADE_VISUAL/mascote/bufalo-3d-*-original.webp`.
+- A foto da estudante (`hero-estudante-loft.png`) e a imagem de Nova York deixaram o hero; continuam no projeto.
+- Navegação do desktop passou a ser em pílula (todas as páginas).
+- QA: `astro check` sem erros; sem overflow, colisões ou erros de console em 4 páginas × 7 larguras; título em 3 linhas de 360 a 1440 px.
+- Pendente: validar o novo mascote 3D com a proprietária antes de tratá-lo como versão oficial da marca.

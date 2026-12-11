@@ -140,42 +140,37 @@ const nav = [
     display: none;
   }
 
+  /* Navegação em pílula (hero v2, 11/12/2026) */
   .site-nav__list {
     display: flex;
-    gap: var(--sp-2);
+    gap: 0.125rem;
+    padding: 0.3rem;
     list-style: none;
+    background: #f2f3f6;
+    border-radius: var(--r-pill);
   }
 
   .site-nav__link {
-    position: relative;
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding-inline: var(--sp-3);
+    min-height: 40px;
+    padding-inline: 0.95rem;
     font-size: var(--fs-sm);
     font-weight: 500;
     color: var(--color-ink);
     text-decoration: none;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-pill);
+    transition: background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
   }
 
-  .site-nav__link::after {
-    content: '';
-    position: absolute;
-    left: var(--sp-3);
-    right: var(--sp-3);
-    bottom: 8px;
-    height: 2px;
-    background: var(--brand-red);
-    border-radius: 2px;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--dur-base) var(--ease-out);
+  .site-nav__link:hover {
+    background: rgb(255 255 255 / 0.7);
   }
 
-  .site-nav__link:hover::after,
-  .site-nav__link[aria-current='page']::after {
-    transform: scaleX(1);
+  .site-nav__link[aria-current='page'] {
+    font-weight: 700;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(7 29 61 / 0.12);
   }
 
   .site-header__cta {
