@@ -1,0 +1,259 @@
+---
+/**
+ * Nossa história — página separada (fora do scroll da home), aberta pelo botão da seção "Sobre a Loft English".
+ * Versão E1 ajustada, aprovada pelo responsável em 11/12/2026 (laboratório: 08_ENTREGAS/laboratorio-sobre/nossa-historia-e1b-duas-fotos.html).
+ * Textos: só fatos de 06_CONTEUDOS_PLANEJADOS/NOVOS-CONTEXTOS-2026-12.md (mensagens da Teacher Fabíola, 08/12/2026),
+ * reorganizados em blocos curtos. "Para onde vamos" é a direção da escola, não lançamento confirmado.
+ * Frase final: pintada na parede da escola (foto enviada pelo responsável); "Let's practice! Let's be awesome!" é assinatura da Fabíola.
+ * Fotos: as mesmas da página Equipe (já publicadas). Ajuste de imagens previsto pelo responsável.
+ */
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { url } from '../lib/url';
+import { site } from '../config/site';
+import fotoFabiola from '../assets/images/equipe/loft-equipe-fabiola.webp';
+import fotoEquipe from '../assets/images/equipe/loft-equipe-grupo-vermelho.webp';
+
+const blocos = [
+  [
+    'Como começou',
+    `A Loft English nasceu em ${site.foundingYear}, em ${site.city}, da vontade da Teacher Fabíola Martinelli de tornar o inglês acessível e aproximar o ensino da vida real: aprender para se comunicar no dia a dia, nos estudos e no trabalho.`,
+  ],
+  [
+    'Quem está à frente',
+    'Gestora e professora, Fabíola tem mais de 17 anos de experiência nos Estados Unidos. Ela traz para a sala de aula o inglês americano usado de verdade e ensina de maneira simples e objetiva.',
+  ],
+  [
+    'Como ensinamos',
+    `A metodologia ${site.methodName} conduz o aluno dos fundamentos aos níveis avançados, no seu ritmo, com foco em pronúncia e conversação. As aulas podem ser individuais (VIP) ou em pequenos grupos, presenciais em ${site.city} e região ou online ao vivo, sempre com acompanhamento de perto da equipe.`,
+  ],
+  [
+    'O dia a dia na Loft',
+    'Música, atividades extras e celebrações de datas comemorativas fazem parte das aulas, para que crianças, adolescentes e adultos se sintam à vontade e motivados a aprender. Hoje, alunos que passaram pela escola usam o inglês com fluência, confiança e autonomia.',
+  ],
+  [
+    'Para onde vamos',
+    'A Loft quer continuar inovando, com novas tecnologias, materiais didáticos próprios, experiências de imersão cultural e formatos cada vez mais flexíveis, para formar pessoas confiantes para se comunicar. Together, we build the future!',
+  ],
+];
+---
+
+<BaseLayout
+  breadcrumb="Nossa história"
+  title="Nossa história | Loft English, escola de inglês em São Gabriel da Palha"
+  description={`Como a Loft English nasceu em ${site.foundingYear} em ${site.city} (ES), quem está à frente da escola e como ensinamos inglês com foco em pronúncia e conversação.`}
+>
+  <section class="historia" aria-labelledby="historia-title">
+    <div class="container historia__grade">
+      <div class="historia__fotos">
+        <div class="historia__foto historia__foto--retrato media-fill" data-reveal="foto">
+          <Picture
+            src={fotoFabiola}
+            alt="Retrato da Teacher Fabíola Martinelli, de blazer vermelho, sorrindo"
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            quality={76}
+            widths={[480, 720, 900]}
+            sizes="(min-width: 56rem) 36vw, 55vw"
+            loading="eager"
+          />
+        </div>
+        <div class="historia__foto historia__foto--equipe media-fill" data-reveal="foto" style="--reveal-delay:150ms">
+          <Picture
+            src={fotoEquipe}
+            alt="Teacher Fabíola com integrantes da equipe, todas de blusa vermelha, diante da parede da Loft English"
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            quality={72}
+            widths={[480, 720, 1080]}
+            sizes="(min-width: 56rem) 36vw, 45vw"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div class="historia__texto">
+        <nav class="historia__migalha" aria-label="Você está em">
+          <a href={url('/')}>Início</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Nossa história</span>
+        </nav>
+        <p class="eyebrow">Nossa história</p>
+        <h1 id="historia-title" class="historia__titulo">Uma escola que nasceu para aproximar o inglês da vida real.</h1>
+
+        <div class="historia__blocos">
+          {
+            blocos.map(([titulo, texto]) => (
+              <div class="historia__bloco" data-reveal>
+                <h2>{titulo}</h2>
+                <p>{texto}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <figure class="parede" data-reveal>
+          <blockquote>
+            <p lang="en">
+              <span><b>we</b> don’t <b>do</b> average</span>
+              <span>we <b>do</b> <strong>AWESOME</strong></span>
+            </p>
+          </blockquote>
+          <figcaption>
+            Na parede da escola, o jeito Loft de aprender: <span lang="en">Let’s practice! Let’s be awesome!</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand
+    title="Agende sua aula experimental e descubra um jeito diferente de aprender inglês!"
+    text="A primeira aula é gratuita e sem compromisso."
+    secondary={{ href: url('/equipe/'), label: 'Conheça nossa equipe' }}
+  />
+</BaseLayout>
+
+<style>
+  .historia {
+    padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) clamp(4rem, 3rem + 4vw, 7rem);
+  }
+
+  .historia__grade {
+    display: grid;
+    gap: clamp(2.5rem, 2rem + 3vw, 5rem);
+    align-items: start;
+  }
+
+  .historia__fotos {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 1rem;
+    align-items: end;
+  }
+
+  .historia__foto {
+    border-radius: var(--r-xl, 1.5rem);
+    overflow: hidden;
+    background: var(--color-surface-alt);
+  }
+
+  .historia__foto :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .historia__foto--retrato {
+    aspect-ratio: 4 / 5;
+  }
+
+  .historia__foto--retrato :global(img) {
+    object-position: center 20%;
+  }
+
+  .historia__foto--equipe {
+    aspect-ratio: 4 / 5;
+  }
+
+  .historia__texto {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .historia__migalha {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .historia__migalha a {
+    color: var(--color-muted);
+  }
+
+  .historia__titulo {
+    font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    margin-bottom: 1rem;
+  }
+
+  .historia__blocos {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .historia__bloco h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.375rem;
+    letter-spacing: -0.01em;
+  }
+
+  .historia__bloco p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    max-width: 40rem;
+  }
+
+  .parede {
+    margin: 1.25rem 0 0;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--color-line, #e3e6ee);
+    display: grid;
+    gap: 1rem;
+  }
+
+  .parede blockquote {
+    margin: 0;
+  }
+
+  .parede p {
+    margin: 0;
+    display: grid;
+    gap: 0.1em;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .parede b {
+    font-weight: 700;
+  }
+
+  .parede strong {
+    font-weight: 700;
+    font-size: 1.45em;
+    letter-spacing: -0.01em;
+    color: var(--color-primary);
+  }
+
+  .parede figcaption {
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+
+  @media (min-width: 56rem) {
+    .historia__grade {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    .historia__fotos {
+      position: sticky;
+      top: 6.5rem;
+      grid-template-columns: 1fr;
+    }
+
+    .historia__foto--equipe {
+      aspect-ratio: 3 / 2;
+    }
+  }
+</style>

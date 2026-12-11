@@ -90,4 +90,13 @@ const cta = trialContact();
     gap: var(--sp-3);
     margin-top: var(--sp-2);
   }
+
+  /* Celular: rótulos longos (ex.: "Agendar minha aula experimental") quebram linha em vez de sair do painel */
+  @media (max-width: 30rem) {
+    .band__actions :global(.btn) {
+      max-width: 100%;
+      white-space: normal;
+      text-align: left;
+    }
+  }
 </style>
