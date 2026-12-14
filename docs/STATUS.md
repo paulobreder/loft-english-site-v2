@@ -205,3 +205,11 @@ Todas retratam menores de idade.
 - QA: `astro check` sem erros; sem overflow, colisões ou erros de console em 4 páginas × 7 larguras; título em 3 linhas de 360 a 1440 px.
 - Pendente: validar o novo mascote 3D com a proprietária antes de tratá-lo como versão oficial da marca.
 - Ajuste (11/12/2026, pedido do responsável): hero mais alto no desktop (ocupa a primeira tela, entre 40 e 52rem) e seção seguinte mais próxima do fim do cartão. Texto de apoio reescrito com foco em SEO local e diferenciais, sem repetir o ano: o "2014" aparece só na aba do canto. Novos selos: inglês americano, aulas VIP ou em pequenos grupos e acompanhamento pedagógico (todos confirmados).
+
+## "Por dentro da Loft" — estrutura da escola (14/12/2026)
+
+- Escolha do responsável: S1 (mural com 4 fotos, sem carrossel) do laboratório `08_ENTREGAS/laboratorio-sobre/`. Entra no lugar do depoimento demonstrativo ("Quem estuda na Loft conta"), que saiu da home; o componente `Depoimentos.astro` foi mantido para quando houver depoimentos reais e autorizados.
+- Home: `src/components/home/PorDentro.astro`. Página com todas as fotos: `/por-dentro-da-loft/` (`src/pages/[espaco].astro`), com ampliação em `<dialog>`.
+- **Como ativar fotos:** `src/data/espaco.ts` (instruções no topo do arquivo). Na prévia, ambiente sem foto mostra ícone e nome; no site oficial, a seção e a página só existem com as 4 fotos da home.
+- Pendente: fotos reais da escola; confirmar se há recepção e fachada para fotografar; autorização de imagem se aparecerem alunos.
+- QA: `astro check` sem erros; sem overflow nem erros de console em 2 páginas × 5 larguras, com e sem movimento reduzido, com e sem fotos (fotos de teste removidas).

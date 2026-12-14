@@ -1,0 +1,148 @@
+---
+/**
+ * "Por dentro da Loft" — estrutura da escola, no lugar do depoimento demonstrativo.
+ * Versão S1 (mural com 4 fotos, sem carrossel), escolhida pelo responsável em 14/12/2026
+ * (laboratório: 08_ENTREGAS/laboratorio-sobre/espaco-s1-mural.html).
+ * Fotos e ambientes: src/data/espaco.ts. O botão abre /por-dentro-da-loft/ com todas as fotos.
+ */
+import Button from '../Button.astro';
+import FotoAmbiente from '../FotoAmbiente.astro';
+import { destaques, espacoTextos, mostrarEspaco } from '../../data/espaco';
+import { site } from '../../config/site';
+import { url } from '../../lib/url';
+
+const sizes = [
+  '(min-width: 76rem) 42rem, (min-width: 56rem) 54vw, 92vw',
+  '(min-width: 76rem) 34rem, (min-width: 56rem) 44vw, 92vw',
+  '(min-width: 56rem) 22vw, 46vw',
+  '(min-width: 56rem) 22vw, 46vw',
+];
+---
+
+{
+  mostrarEspaco && (
+    <section class="section dentro" id="por-dentro" aria-labelledby="dentro-title">
+      <div class="container">
+        <div class="dentro__cabeca">
+          <div class="dentro__titulos">
+            <p class="eyebrow" data-reveal>{espacoTextos.nome}</p>
+            <h2 id="dentro-title" class="dentro__titulo" data-reveal style="--reveal-delay:80ms">
+              Entre e <span>sinta-se</span> em casa.
+            </h2>
+          </div>
+          <p class="lead" data-reveal style="--reveal-delay:150ms">
+            Salas, cozinha, mesas de estudo: veja onde os alunos da Loft aprendem, praticam e convivem em {site.city}.
+          </p>
+        </div>
+
+        <div class="dentro__mural">
+          {destaques.map((ambiente, i) => (
+            <div class={`dentro__item dentro__item--${i + 1}`} data-reveal="foto" style={`--reveal-delay:${i * 110}ms`}>
+              <FotoAmbiente ambiente={ambiente} sizes={sizes[i]} class="dentro__foto" />
+            </div>
+          ))}
+          <div class="dentro__botao">
+            <Button href={url(`/${espacoTextos.slug}/`)} icon="layout-grid" iconPosition="start">
+              Ver todas as fotos
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .dentro__cabeca {
+    display: grid;
+    gap: var(--sp-4);
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  }
+
+  .dentro__titulos {
+    display: grid;
+    gap: var(--sp-4);
+    justify-items: start;
+  }
+
+  .dentro__titulo {
+    font-size: clamp(2.1rem, 1.2rem + 3vw, 3.5rem);
+    line-height: 1.03;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .dentro__titulo span {
+    white-space: nowrap;
+  }
+
+  .dentro__mural {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem;
+  }
+
+  .dentro__item {
+    min-width: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .dentro__item :global(.dentro__foto) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .dentro__item--1,
+  .dentro__item--2,
+  .dentro__botao {
+    grid-column: 1 / -1;
+  }
+
+  .dentro__item--1 {
+    aspect-ratio: 5 / 4;
+  }
+
+  .dentro__item--2 {
+    aspect-ratio: 16 / 9;
+  }
+
+  .dentro__botao {
+    display: grid;
+    margin-top: var(--sp-2);
+  }
+
+  @media (min-width: 56rem) {
+    .dentro__cabeca {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: end;
+      gap: var(--sp-9);
+    }
+
+    .dentro__mural {
+      grid-template-columns: 2.5fr 1fr 1fr;
+      grid-template-rows: 1.1fr 1fr;
+      aspect-ratio: 1216 / 620;
+    }
+
+    .dentro__item {
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+
+    .dentro__item--1 {
+      grid-area: 1 / 1 / 3 / 2;
+    }
+
+    .dentro__item--2 {
+      grid-area: 1 / 2 / 2 / 4;
+    }
+
+    /* o botão fica sobre o canto da foto grande */
+    .dentro__botao {
+      grid-area: 1 / 1 / 3 / 2;
+      place-self: end;
+      z-index: 2;
+      margin: 0 0.875rem 0.875rem 0;
+    }
+  }
+</style>

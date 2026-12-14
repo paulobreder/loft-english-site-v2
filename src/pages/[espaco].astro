@@ -1,0 +1,226 @@
+---
+/**
+ * /por-dentro-da-loft/ — todas as fotos da escola, separadas por ambiente (sem carrossel).
+ * Rota dinâmica só para a página NÃO existir no site oficial enquanto faltarem as fotos (ver src/data/espaco.ts).
+ * Cada foto abre ampliada em <dialog>; Esc, botão Fechar ou clique fora fecham.
+ */
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBand from '../components/ContactBand.astro';
+import FotoAmbiente from '../components/FotoAmbiente.astro';
+import { grupos as base, espacoTextos, mostrarEspaco } from '../data/espaco';
+import { site } from '../config/site';
+import { url } from '../lib/url';
+
+export function getStaticPaths() {
+  return mostrarEspaco ? [{ params: { espaco: espacoTextos.slug } }] : [];
+}
+
+const grupos = await Promise.all(
+  base.map(async (g) => ({
+    ...g,
+    itens: await Promise.all(
+      g.ambientes.map(async (ambiente) => ({
+        ambiente,
+        grande: ambiente.foto
+          ? (await getImage({ src: ambiente.foto.src, format: 'webp', quality: 80, width: Math.min(2000, ambiente.foto.src.width) })).src
+          : null,
+      })),
+    ),
+  })),
+);
+const temFoto = grupos.some((g) => g.itens.some((i) => i.grande));
+---
+
+<BaseLayout
+  breadcrumb={espacoTextos.nome}
+  title={`${espacoTextos.nome} | Escola de inglês em ${site.city}`}
+  description={`Conheça os ambientes da Loft English, escola de inglês em ${site.city} (ES): salas de aula, cozinha, mesas de estudo e recepção. Agende sua aula experimental.`}
+>
+  <section class="galeria" aria-labelledby="galeria-title">
+    <div class="container">
+      <nav class="galeria__migalha" aria-label="Você está em">
+        <a href={url('/')}>Início</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{espacoTextos.nome}</span>
+      </nav>
+      <h1 id="galeria-title" class="galeria__titulo">{espacoTextos.nome}</h1>
+      <p class="lead">
+        Conheça cada ambiente da escola antes da sua primeira aula.{temFoto && ' Clique em uma foto para ver maior.'}
+      </p>
+
+      {
+        grupos.map((g) => (
+          <section class="grupo" aria-labelledby={`grupo-${g.id}`}>
+            <h2 id={`grupo-${g.id}`}>{g.titulo}</h2>
+            <div class:list={['grupo__fotos', g.itens.length >= 3 && 'grupo__fotos--destaque', g.itens.length === 1 && 'grupo__fotos--unica']}>
+              {g.itens.map(({ ambiente, grande }) =>
+                grande ? (
+                  <button type="button" class="grupo__item" data-ampliar={grande} data-alt={ambiente.foto?.alt} aria-label={`Ampliar foto: ${ambiente.nome}`}>
+                    <FotoAmbiente ambiente={ambiente} sizes="(min-width: 48rem) 60vw, 92vw" class="grupo__foto" />
+                  </button>
+                ) : (
+                  <div class="grupo__item">
+                    <FotoAmbiente ambiente={ambiente} sizes="92vw" class="grupo__foto" />
+                  </div>
+                ),
+              )}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+
+  <ContactBand
+    title="Quer conhecer pessoalmente?"
+    text="A primeira aula é gratuita e sem compromisso."
+    secondary={{ href: url('/equipe/'), label: 'Conheça nossa equipe' }}
+  />
+
+  <dialog class="ampliada" data-ampliada aria-label="Foto ampliada">
+    <form method="dialog"><button>Fechar</button></form>
+    <img alt="" />
+  </dialog>
+</BaseLayout>
+
+<script>
+  const dialogo = document.querySelector<HTMLDialogElement>('[data-ampliada]');
+  const img = dialogo?.querySelector('img');
+  if (dialogo && img) {
+    document.querySelectorAll<HTMLButtonElement>('[data-ampliar]').forEach((botao) =>
+      botao.addEventListener('click', () => {
+        img.src = botao.dataset.ampliar ?? '';
+        img.alt = botao.dataset.alt ?? '';
+        dialogo.showModal();
+      }),
+    );
+    dialogo.addEventListener('click', (e) => {
+      if (e.target === dialogo) dialogo.close();
+    });
+  }
+</script>
+
+<style>
+  .galeria {
+    padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) clamp(4rem, 3rem + 4vw, 7rem);
+  }
+
+  .galeria__migalha {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: var(--sp-5);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .galeria__migalha a {
+    color: var(--color-muted);
+  }
+
+  .galeria__titulo {
+    margin-bottom: var(--sp-4);
+    font-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .grupo {
+    margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+
+  .grupo h2 {
+    margin-bottom: 1.25rem;
+    font-size: var(--fs-xl);
+  }
+
+  .grupo__fotos {
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .grupo__item {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-xl);
+    background: none;
+    font: inherit;
+    text-align: inherit;
+    aspect-ratio: 4 / 3;
+  }
+
+  button.grupo__item {
+    cursor: zoom-in;
+  }
+
+  .grupo__item :global(.grupo__foto) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ampliada {
+    width: fit-content;
+    max-width: 94vw;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--r-xl);
+    background: var(--brand-navy);
+  }
+
+  .ampliada::backdrop {
+    background: rgb(7 29 61 / 0.85);
+  }
+
+  .ampliada img {
+    display: block;
+    max-width: 94vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+  }
+
+  .ampliada form {
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+  }
+
+  .ampliada button {
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: #fff;
+    color: var(--color-ink);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (min-width: 48rem) {
+    .grupo__fotos {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .grupo__fotos--unica {
+      grid-template-columns: 1fr;
+    }
+
+    .grupo__fotos--unica .grupo__item {
+      aspect-ratio: 16 / 9;
+    }
+
+    .grupo__fotos--destaque {
+      grid-template-columns: 1.6fr 1fr;
+    }
+
+    .grupo__fotos--destaque .grupo__item:first-child {
+      grid-row: 1 / 3;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+  }
+</style>
