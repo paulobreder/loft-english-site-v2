@@ -18,11 +18,11 @@ export interface ContactConfig {
   phoneDisplay: string | null;
   /** E-mail de atendimento. PENDENTE. */
   email: string | null;
-  /** Endereço completo (rua, número, bairro). PENDENTE — fontes divergentes no dossiê. */
+  /** Endereço (rua, número e bairro). Fonte: ficha no Google Maps; falta a confirmação da escola (ver flags.addressConfirmed). */
   addressLine: string | null;
-  /** CEP. PENDENTE. */
+  /** CEP. Mesma fonte do endereço. */
   zip: string | null;
-  /** Link da ficha correta no Google Maps. PENDENTE. */
+  /** Link da ficha da escola no Google Maps. */
   mapsUrl: string | null;
   /** Horário de atendimento em texto livre. PENDENTE. */
   businessHours: string | null;
@@ -54,9 +54,11 @@ export const contact: ContactConfig = {
   whatsappE164: null,
   phoneDisplay: null,
   email: null,
-  addressLine: null,
-  zip: null,
-  mapsUrl: null,
+  // Ficha "Loft English" no Google Maps, consultada em 14/12/2026 (grafada lá como "R. Sen. Atílio Vivaqua").
+  // O cadastro de empresas traz outro número (116): confirmar com a escola antes do site oficial.
+  addressLine: 'Rua Senador Atílio Vivacqua, 88, Santa Rita',
+  zip: '29780-000',
+  mapsUrl: 'https://www.google.com/maps?cid=3689025719141826687',
   businessHours: null,
   instagramUrl: 'https://www.instagram.com/loftenglishsg/',
   instagramHandle: '@loftenglishsg',
@@ -70,6 +72,8 @@ export const contact: ContactConfig = {
  */
 export const flags = {
   privacyReviewed: false,
+  /** Mude para `true` quando a escola confirmar o endereço. Enquanto `false`, ele só aparece nas prévias. */
+  addressConfirmed: false,
 } as const;
 
 /**
@@ -204,3 +208,10 @@ export const isProductionSite =
   !String(import.meta.env.SITE).includes('localhost') &&
   // PUBLIC_NOINDEX=true: prévia publicada (ex.: GitHub Pages) que não deve ser indexada.
   import.meta.env?.PUBLIC_NOINDEX !== 'true';
+
+// Endereço sem confirmação da escola não vai para o site oficial (nem nos dados estruturados).
+if (isProductionSite && !flags.addressConfirmed) {
+  contact.addressLine = null;
+  contact.zip = null;
+  contact.mapsUrl = null;
+}

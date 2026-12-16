@@ -17,7 +17,7 @@ const channelLink = `<a href="${channel.href}" target="_blank" rel="noopener nor
 }</a>`;
 
 const whereAnswer = contact.addressLine
-  ? `A Loft English fica em ${contact.addressLine}, ${site.city} – ${site.state}.${
+  ? `O endereço da Loft English é ${contact.addressLine}, ${site.city} – ${site.state}.${
       contact.mapsUrl ? ` <a href="${contact.mapsUrl}" target="_blank" rel="noopener noreferrer">Ver no mapa</a>.` : ''
     }`
   : `A Loft English está em ${site.city}, no ${site.stateName}. Para orientações sobre endereço e atendimento presencial, fale com a equipe pelo ${channelLink}.`;

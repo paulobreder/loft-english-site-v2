@@ -75,9 +75,11 @@ Atende ao feedback da proprietária (`06_CONTEUDOS_PLANEJADOS/FEEDBACK-PROPRIETA
 | Barra superior | Removida em 21/11/2026 (pedido do responsável) |
 | Cursos | Cards com rodapé colorido (vermelho, vermelho profundo, azul) |
 | Sobre a Loft English | Reformulada em 22/11/2026 (referência Overlake): frase "Aqui, o inglês aproxima pessoas e abre caminhos para o mundo.", foto da aula (quadro em inglês, bandeiras EUA/Canadá), mapa ilustrado, bisão, rota de voo em SVG que sai do marcador da Loft no mapa ("daqui para o mundo"; desenha uma vez ao rolar), vídeo da turma vertical, limpo, sem moldura de aparelho (toca ali mesmo, sem som e em loop, como um GIF; capa vertical extraída do próprio vídeo), blocos "Nosso propósito" e "Nosso compromisso" (textos a validar com a proprietária). **Vídeo**: liberado na prévia; no site oficial fica oculto (foto liberada no lugar) e o MP4 é removido da build até `videoSobreALoft.oficialAutorizado = true` em `src/config/site.ts` |
-| Carrossel de valores | "O que faz a Loft ser a Loft" após a faixa listrada: Confiança, Curiosidade, Acolhimento, Alegria de aprender (valores a validar com a proprietária). Imagens 1–2 geradas; 3–4 fotos reais da Loft com autorização confirmada em 20/11/2026 |
+| Carrossel de valores | "O que faz a Loft ser a Loft" após a faixa listrada: Confiança, Curiosidade, Acolhimento, Alegria de aprender (valores a validar com a proprietária). Em 14/12/2026, textos encurtados e imagens 1–2 trocadas por fotos de alunos (autorização a confirmar, ver manifesto) |
 | Rótulo "imagem ilustrativa" | Removido de todo o site (rodapé e textos alternativos) a pedido do responsável em 21/11/2026. As imagens geradas continuam sem ser apresentadas como alunos reais |
 | Página Nossa equipe | `/equipe/` (menu e rodapé): destaque da Teacher Fabiola (dona), equipe e professores, convite pelo Instagram. Fotos do kit de 21/11/2026, liberadas pelo responsável; textos editoriais a validar com a proprietária |
+| Tadi (página Equipe) | Bloco próprio com foto, "americano" e "aulas online", informados pela proprietária (14/12/2026). O outro professor saiu do site a pedido do responsável; foto guardada em `04_ASSETS_APROVADOS/equipe/` |
+| Prêmio Excelência In Foco 2026 | Cartão em `/equipe/` e bloco em `/nossa-historia/` (14/12/2026). Dados em `src/data/institucional/prova-social.ts`; categoria lida na plaquinha do troféu, a confirmar com a proprietária |
 | Depoimentos | Seção após "Vida na Loft" (referência Overlake): painel vermelho profundo com citação curta e PT/EN; metade da seção com foto de turma em roda de conversa (imagem de apoio de 21/11/2026) sob véu vermelho; retrato do aluno em círculo junto do nome. Dados em `src/data/institucional/depoimentos.ts` (fases, níveis, áudio e vídeo opcionais). **Sofia é persona DEMONSTRATIVA**: aparece só nas prévias (selo visível removido a pedido do responsável em 21/11/2026); no site oficial não é renderizada. Substituir por depoimentos reais autorizados |
 | Animação ao rolar | Elementos entram conforme a rolagem (como na Overlake): `data-reveal` em `global.css` + script em `BaseLayout`. Sem JS ou com "reduzir movimento", tudo aparece direto |
 | Metodologia | "Como você aprende na Loft" (Loft English Express, 10/12/2026): foco na fala, no seu ritmo, perto de você, para a vida real, com o búfalo no centro (balão *Let's practice!*) |
@@ -135,6 +137,8 @@ Não aproveitados por falta de dados verificáveis ou por regra do projeto: núm
 
 ## Vida na Loft — prévia e liberação (v0.2)
 
+**Atualização 14/12/2026:** a selfie da turma saiu do site e deu lugar à foto da equipe em estúdio (`equipe-loft.webp`), no mesmo espaço 4:5.
+
 **Seção:** "Muito além da sala de aula." na home, entre o manifesto e "Primeiros passos". Grade editorial assimétrica (sem carrossel): aula coletiva em destaque (3:2) + selfie da turma (retrato) na primeira linha; cartão navy com link para o Instagram + atividade com lanche (4:3) na segunda. Tablet e celular reorganizam/empilham; enquadramentos definidos por foto em `src/data/vida-na-loft/tipos.ts` para não cortar rostos. Fotos sem legendas sobrepostas (descrição apenas no texto alternativo).
 
 **Como funciona a trava** (`astro.config.mjs` → módulo `virtual:vida-na-loft`):
@@ -150,7 +154,7 @@ Verificado em 16/11/2026: build pública em modo `oculto`, 0 arquivos das fotos 
 
 **Liberar para produção (somente após autorização):**
 1. Obter autorização escrita de uso de imagem dos estudantes e dos **responsáveis legais** dos menores; aprovação da escola; e conferir pessoas/ambiente com os registros originais (idealmente substituir pelas fotos originais da escola, em boa resolução).
-2. Copiar (sem apagar os originais) para `src/assets/images/escola/` com os nomes `aula-coletiva.png`, `selfie-turma.png`, `atividade-lanche.png` (ou .jpg/.webp).
+2. Copiar (sem apagar os originais) para `src/assets/images/escola/` com os nomes `aula-coletiva.png`, `equipe-loft.webp`, `atividade-lanche.png` (ou .jpg/.webp).
 3. Em `src/config/site.ts`, marcar `true` os três itens de `mediaRelease.vidaNaLoft`.
 4. `npm run build` — o log deve mostrar `Vida na Loft: modo "publicado"`. Revisar a home antes de publicar.
 
@@ -211,5 +215,19 @@ Todas retratam menores de idade.
 - Escolha do responsável: S1 (mural com 4 fotos, sem carrossel) do laboratório `08_ENTREGAS/laboratorio-sobre/`. Entra no lugar do depoimento demonstrativo ("Quem estuda na Loft conta"), que saiu da home; o componente `Depoimentos.astro` foi mantido para quando houver depoimentos reais e autorizados.
 - Home: `src/components/home/PorDentro.astro`. Página com todas as fotos: `/por-dentro-da-loft/` (`src/pages/[espaco].astro`), com ampliação em `<dialog>`.
 - **Como ativar fotos:** `src/data/espaco.ts` (instruções no topo do arquivo). Na prévia, ambiente sem foto mostra ícone e nome; no site oficial, a seção e a página só existem com as 4 fotos da home.
-- Pendente: fotos reais da escola; confirmar se há recepção e fachada para fotografar; autorização de imagem se aparecerem alunos.
+- Fotos incluídas (14/12/2026): cantinho de leitura, mesa de estudo, cozinha e parede "We're awesome" (`src/assets/images/espaco/`). São todas em pé (3:4): a grade virou quatro colunas 3:4 (2 × 2 no celular) e cada foto aparece inteira, em alturas alternadas no computador, com canto discreto e sem etiqueta por cima (o nome fica só no texto alternativo). Os espaços vazios (quadro, recepção, fachada etc.) saíram.
+- 15/12/2026: página `/por-dentro-da-loft/` ganhou sala de aula, estante, parede "we do awesome" e quadros de missão, visão e valores (8 fotos em 3 grupos). A home continua com as 4 do mural.
+- Pendente: proprietária conferir nomes e fotos tratadas (a sala de aula ganhou um quadro branco que não existe no original; a estante ganhou boné e bandeirinhas no lugar de vasos).
 - QA: `astro check` sem erros; sem overflow nem erros de console em 2 páginas × 5 larguras, com e sem movimento reduzido, com e sem fotos (fotos de teste removidas).
+- 16/12/2026: bilhete-convite no fim da seção (`src/components/home/ConviteMensagem.astro`), opção 3 do laboratório `08_ENTREGAS/laboratorio-whatsapp/`: "Gostou do que viu? Venha fazer parte da Loft!" + botão "Mandar mensagem" e o búfalo ilustrado deitado (`src/assets/images/mascote/bufalo-deitado.webp`). No computador não aumenta a seção; no celular o búfalo fica deitado em cima do bilhete (+~70 px).
+  - O botão usa `trialContact()`: hoje abre o Instagram (ícone do Instagram); vira WhatsApp sozinho quando `contact.whatsappE164` for preenchido.
+  - **Pendente:** confirmação do WhatsApp oficial pela escola. Candidato: (27) 99900-5352, da ficha não reivindicada no Google Maps. Junto com ele entra o cartão do número na página Contato (desenhado no mesmo laboratório).
+  - QA: `astro check` sem erros; 6 larguras (1440 a 360): sem overflow, sem erros de console, mascote sem cobrir texto, botão nem fotos; botão com 48 px de altura.
+
+## Endereço e mapa da escola (14/12/2026)
+
+- Pedido do responsável: endereço literal no mapa, com o mapa e o link abaixo abrindo a ficha da escola no Google Maps.
+- Endereço usado: Rua Senador Atílio Vivacqua, 88, Santa Rita, CEP 29780-000 (ficha "Loft English" no Google Maps, consulta de 14/12/2026; a ficha não foi reivindicada pela escola). O cadastro de empresas traz o número 116.
+- **Pendente:** confirmação da escola. Até lá, `flags.addressConfirmed` (`src/config/site.ts`) fica `false` e o endereço aparece só nas prévias; no site oficial volta o mapa da cidade.
+- Mapa novo: `src/assets/images/mapa-escola-ruas.webp`, desenhado com dados do OpenStreetMap por `scripts/gerar-mapa-escola.mjs`. O pino fica no centro da imagem.
+- O endereço também passou a aparecer nas perguntas frequentes e nos dados estruturados da prévia.

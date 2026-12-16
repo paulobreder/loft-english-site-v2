@@ -1,7 +1,7 @@
 ---
 /**
- * Foto de um ambiente da escola com o nome sobre a imagem.
- * Sem foto (só na prévia): ícone do ambiente em fundo gelo, sem simular fotografia.
+ * Foto de um ambiente da escola, sem texto por cima (pedido do responsável, 14/12/2026).
+ * Sem foto (só na prévia): ícone e nome do ambiente em fundo gelo, sem simular fotografia.
  */
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
@@ -30,12 +30,14 @@ const { ambiente, sizes, class: className } = Astro.props;
         loading="lazy"
       />
     ) : (
-      <span class="ambiente__icone" aria-hidden="true">
-        <Icon name={ambiente.icone} size={30} />
-      </span>
+      <>
+        <span class="ambiente__icone" aria-hidden="true">
+          <Icon name={ambiente.icone} size={30} />
+        </span>
+        <figcaption class="ambiente__nome">{ambiente.nome}</figcaption>
+      </>
     )
   }
-  <figcaption class="ambiente__nome">{ambiente.nome}</figcaption>
 </figure>
 
 <style>
@@ -45,7 +47,7 @@ const { ambiente, sizes, class: className } = Astro.props;
     min-width: 0;
     margin: 0;
     overflow: hidden;
-    border-radius: var(--r-xl);
+    border-radius: var(--r-md); /* canto discreto: não come as pontas da foto */
     background: var(--brand-ice);
   }
 

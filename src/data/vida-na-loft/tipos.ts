@@ -9,7 +9,7 @@
 import type { ImageMetadata } from 'astro';
 
 export type VidaNaLoftMode = 'oculto' | 'previa' | 'publicado';
-export type PhotoId = 'aula-coletiva' | 'selfie-turma' | 'atividade-lanche';
+export type PhotoId = 'aula-coletiva' | 'equipe-loft' | 'atividade-lanche';
 
 export interface VidaPhoto {
   id: PhotoId;
@@ -30,9 +30,10 @@ export const photoMeta: Record<PhotoId, Omit<VidaPhoto, 'id' | 'src'>> = {
     alt: 'Estudantes em aula ao redor de uma mesa branca, com uma adulta em pé junto ao quadro ao fundo da sala',
     position: { mobile: '50% 50%', desktop: '50% 50%' },
   },
-  'selfie-turma': {
-    alt: 'Jovem adulto faz uma selfie sorridente com estudantes reunidos ao redor da mesa de aula',
-    position: { mobile: '50% 30%', desktop: '50% 30%' },
+  // Foto inteira em retrato (2:3): o enquadramento só tira fundo vazio do alto; ninguém perde cabeça nem pés.
+  'equipe-loft': {
+    alt: 'Cinco mulheres da equipe da Loft English, vestidas de preto, sorriem em foto de estúdio com fundo cinza',
+    position: { mobile: '50% 85%', desktop: '50% 85%' },
   },
   'atividade-lanche': {
     alt: 'Grupo de estudantes sorrindo ao redor de uma mesa com lanches, com um filme passando na TV ao fundo',
@@ -40,7 +41,7 @@ export const photoMeta: Record<PhotoId, Omit<VidaPhoto, 'id' | 'src'>> = {
   },
 };
 
-export const photoOrder: PhotoId[] = ['aula-coletiva', 'selfie-turma', 'atividade-lanche'];
+export const photoOrder: PhotoId[] = ['aula-coletiva', 'equipe-loft', 'atividade-lanche'];
 
 /** Monta a lista a partir de um resultado de import.meta.glob, casando pelo nome do arquivo. */
 export function buildPhotos(files: Record<string, { default: ImageMetadata }>): VidaPhoto[] {

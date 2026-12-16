@@ -31,3 +31,14 @@ export interface Reconhecimento {
 export const depoimentos: Depoimento[] = [];
 
 export const reconhecimentos: Reconhecimento[] = [];
+
+/**
+ * Prêmio Excelência In Foco 2026. Comprovação: foto original do troféu enviada pela Teacher Fabíola (08/12/2026),
+ * com a plaquinha "Escola de Idiomas / Loft English". ATENÇÃO: as versões dessas fotos tratadas por IA trocaram o texto
+ * da plaquinha (ex.: "Destaque em Liderança"); usar somente as fotos originais.
+ */
+export const premioExcelencia = {
+  nome: 'Prêmio Excelência In Foco 2026',
+  ano: '2026',
+  categoria: 'Escola de Idiomas',
+};

@@ -5,7 +5,7 @@
  *   oculto (padrão) → nada é renderizado · previa → só no dev local · publicado → após liberação.
  *
  * Grade desktop (≥64rem), espelhada:
- *   [ aula coletiva 3:2 ........ ][ selfie 4:5 ]
+ *   [ aula coletiva 3:2 ........ ][ equipe 4:5 ]
  *   [ nota ][ atividade com lanche 16:10 ....... ]
  */
 import { Picture } from 'astro:assets';
@@ -20,7 +20,7 @@ const show = mode !== 'oculto' && photos.length > 0;
 
 const sizes: Record<PhotoId, string> = {
   'aula-coletiva': '(min-width: 64rem) 58vw, 94vw',
-  'selfie-turma': '(min-width: 64rem) 30vw, (min-width: 48rem) 48vw, 94vw',
+  'equipe-loft': '(min-width: 64rem) 30vw, (min-width: 48rem) 48vw, 94vw',
   'atividade-lanche': '(min-width: 64rem) 58vw, 94vw',
 };
 ---
@@ -111,7 +111,7 @@ const sizes: Record<PhotoId, string> = {
     aspect-ratio: 3 / 2;
   }
 
-  .vida__photo--selfie-turma {
+  .vida__photo--equipe-loft {
     aspect-ratio: 4 / 5;
   }
 
@@ -186,7 +186,7 @@ const sizes: Record<PhotoId, string> = {
       grid-row: 1;
     }
 
-    .vida__photo--selfie-turma {
+    .vida__photo--equipe-loft {
       grid-column: 1;
       grid-row: 2;
     }
@@ -225,7 +225,7 @@ const sizes: Record<PhotoId, string> = {
       aspect-ratio: 3 / 2;
     }
 
-    .vida__photo--selfie-turma {
+    .vida__photo--equipe-loft {
       grid-column: 9 / span 4;
       grid-row: 1;
       aspect-ratio: auto;

@@ -6,7 +6,7 @@ Após confirmar os três itens de `mediaRelease.vidaNaLoft` em `src/config/site.
 (sem apagar os originais) os arquivos com estes nomes:
 
 - `aula-coletiva.png`
-- `selfie-turma.png`
+- `equipe-loft.webp` (substituiu a `selfie-turma.png` em 14/12/2026)
 - `atividade-lanche.png`
 
 Podem ser .png, .jpg ou .webp. O site gera automaticamente as versões AVIF/WebP otimizadas.

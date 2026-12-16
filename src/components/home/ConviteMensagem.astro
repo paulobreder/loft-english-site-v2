@@ -1,0 +1,121 @@
+---
+/**
+ * Bilhete-convite no fim de "Por dentro da Loft": chama para mandar mensagem e agendar a aula experimental.
+ * Opção 3 do laboratório (08_ENTREGAS/laboratorio-whatsapp/), escolhida pelo responsável em 16/12/2026.
+ * Pequeno de propósito: no computador não aumenta a altura da seção; no celular acrescenta só o mascote.
+ * O botão usa o canal oficial de `trialContact()`: WhatsApp quando `contact.whatsappE164` for confirmado,
+ * até lá o Instagram (o ícone e o texto para leitor de tela acompanham o canal).
+ * Mascote: búfalo ilustrado deitado (imagem gerada com IA a partir das ilustrações do búfalo; decorativo).
+ */
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import bufaloDeitado from '../../assets/images/mascote/bufalo-deitado.webp';
+import { trialContact } from '../../config/site';
+
+const cta = trialContact();
+---
+
+<aside class="convite" aria-labelledby="convite-titulo" data-reveal>
+  <Image
+    src={bufaloDeitado}
+    alt=""
+    aria-hidden="true"
+    class="convite__mascote"
+    width={160}
+    widths={[160, 320]}
+    sizes="(min-width: 40rem) 10rem, 7.5rem"
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="convite__texto">
+    <p class="convite__titulo" id="convite-titulo">Gostou do que viu? Venha fazer parte da Loft!</p>
+    <p class="convite__apoio">Mande uma mensagem e agende sua aula experimental gratuita.</p>
+  </div>
+  <Button
+    href={cta.href}
+    icon={cta.channel}
+    iconPosition="start"
+    external
+    ariaLabel={`Mandar mensagem ${cta.via} (abre em nova aba)`}
+    class="convite__botao"
+  >
+    Mandar mensagem
+  </Button>
+</aside>
+
+<style>
+  .convite {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-4) var(--sp-5);
+    /* espaço para o mascote deitado em cima do bilhete, no celular */
+    margin-top: calc(var(--sp-8) + 4rem);
+    padding: var(--sp-5) var(--sp-5);
+    border-radius: var(--r-lg);
+    background: var(--brand-blush);
+  }
+
+  .convite__mascote {
+    position: absolute;
+    right: var(--sp-4);
+    bottom: calc(100% - 1rem);
+    width: 7.5rem;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .convite__texto {
+    flex: 1 1 18rem;
+    min-width: 0;
+  }
+
+  .convite__titulo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  .convite__apoio {
+    margin-top: var(--sp-1);
+    color: var(--color-muted);
+  }
+
+  .convite :global(.convite__botao) {
+    width: 100%;
+  }
+
+  @media (min-width: 40rem) {
+    .convite {
+      flex-wrap: nowrap;
+      margin-top: var(--sp-8);
+      padding: var(--sp-5) var(--sp-5) var(--sp-5) 12rem;
+      min-height: 6.5rem;
+    }
+
+    /* no computador, deitado dentro do bilhete; a cabeça passa um pouco da borda */
+    .convite__mascote {
+      left: var(--sp-4);
+      right: auto;
+      bottom: var(--sp-2);
+      width: 10rem;
+    }
+
+    .convite :global(.convite__botao) {
+      width: auto;
+      flex: none;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    /* as fotos alternadas descem 3rem: o bilhete compensa para manter o respiro */
+    .convite {
+      margin-top: calc(var(--sp-8) + 1rem);
+    }
+  }
+</style>

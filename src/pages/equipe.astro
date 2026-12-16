@@ -2,10 +2,11 @@
 /**
  * Nossa equipe — fotos reais da equipe Loft English, com destaque para a Teacher Fabíola (dona da escola).
  * Imagens: kit "LOFT-ENGLISH-ASSETS-CLAUDE-CODE" (21/11/2026), WebPs otimizados, cópias em src/assets/images/equipe/.
- * Regras do kit: não inventar nomes, cargos ou biografias — só "Teacher Fabíola" é nomeada.
+ * Regras do kit: não inventar nomes, cargos ou biografias — só "Teacher Fabíola" e "Tadi" são nomeados.
  * Nome completo, cargo (gestora e professora), 17+ anos nos EUA, fundação em 2014 e visão de futuro:
  * confirmados pela proprietária em 08/12/2026 (06_CONTEUDOS_PLANEJADOS/NOVOS-CONTEXTOS-2026-12.md).
- * (forma como é chamada na escola, informada pelo responsável). Os professores não têm nome exibido.
+ * (forma como é chamada na escola, informada pelo responsável). Tadi: nome, nacionalidade e atuação nas aulas online
+ * informados pela proprietária (14/12/2026).
  * Textos curtos e editoriais; a proprietária deve validá-los antes da versão oficial.
  */
 import { Picture } from 'astro:assets';
@@ -15,11 +16,12 @@ import Icon from '../components/Icon.astro';
 import Mascote from '../components/Mascote.astro';
 import type { IconName } from '../components/icons';
 import { trialContact, site } from '../config/site';
+import { premioExcelencia } from '../data/institucional/prova-social';
 import fotoFabiola from '../assets/images/equipe/loft-equipe-fabiola.webp';
 import fotoEquipeVermelho from '../assets/images/equipe/loft-equipe-grupo-vermelho.webp';
 import fotoEquipeEmPe from '../assets/images/equipe/loft-equipe-grupo-em-pe.webp';
-import fotoProfessor1 from '../assets/images/equipe/loft-equipe-professor-01.webp';
-import fotoProfessor2 from '../assets/images/equipe/loft-equipe-professor-02.webp';
+import fotoPremio from '../assets/images/equipe/premio-excelencia-fabiola.webp';
+import fotoTadi from '../assets/images/equipe/loft-equipe-professor-02.webp';
 
 const cta = trialContact();
 const futuro: { icon: IconName; texto: string }[] = [
@@ -97,6 +99,34 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
     </div>
   </section>
 
+  <!-- Reconhecimento: foto original do troféu (a plaquinha comprova a categoria) -->
+  <section class="section premio" aria-labelledby="premio-title">
+    <div class="container">
+      <div class="premio__cartao on-dark">
+        <div class="premio__foto media-fill" data-reveal="foto">
+          <Picture
+            src={fotoPremio}
+            alt={`Teacher Fabíola sorri e mostra o troféu do ${premioExcelencia.nome}`}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            quality={80}
+            widths={[480, 720, 1068]}
+            sizes="(min-width: 48rem) 34rem, 92vw"
+            loading="lazy"
+          />
+        </div>
+        <div class="premio__texto">
+          <p class="premio__rotulo" data-reveal>Reconhecimento</p>
+          <h2 id="premio-title" data-reveal style="--reveal-delay:100ms">{premioExcelencia.nome}</h2>
+          <p class="premio__lead" data-reveal style="--reveal-delay:200ms">
+            A Loft English recebeu o troféu na categoria {premioExcelencia.categoria}. Uma conquista da Teacher Fabíola, da
+            equipe e de cada aluno que faz parte da escola.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- A equipe -->
   <section class="section section--alt time" aria-labelledby="time-title">
     <div class="container time__grid">
@@ -139,48 +169,48 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
     </div>
   </section>
 
-  <!-- Professores + convite -->
-  <section class="section professores" aria-labelledby="professores-title">
+  <!-- Tadi (nome e descrição informados pela proprietária, 14/12/2026) + convite -->
+  <section class="section tadi" aria-labelledby="tadi-title">
     <div class="container">
-      <h2 id="professores-title" class="professores__titulo" data-reveal>Também fazem parte do time.</h2>
-      <div class="professores__grid">
-        <div class="professor media-fill" data-reveal="arco">
-          <Picture
-            src={fotoProfessor1}
-            alt="Professor da equipe Loft English, de camisa polo clara, sorrindo"
-            formats={['avif', 'webp']}
-            fallbackFormat="jpg"
-            quality={78}
-            widths={[360, 540, 900]}
-            sizes="(min-width: 64rem) 22rem, 45vw"
-            loading="lazy"
-          />
+      <div class="tadi__grid">
+        <div class="tadi__retrato" data-reveal="arco">
+          <span class="tadi__arco-fundo" aria-hidden="true"></span>
+          <div class="tadi__foto media-fill">
+            <Picture
+              src={fotoTadi}
+              alt="Tadi, da equipe Loft English, de camiseta branca e vermelha, sorrindo diante da bandeira dos Estados Unidos"
+              formats={['avif', 'webp']}
+              fallbackFormat="jpg"
+              quality={80}
+              widths={[400, 600, 900]}
+              sizes="(min-width: 48rem) 26rem, 80vw"
+              loading="lazy"
+            />
+          </div>
         </div>
-        <div class="professor media-fill" data-reveal="arco" style="--reveal-delay:150ms">
-          <Picture
-            src={fotoProfessor2}
-            alt="Professor da equipe Loft English, de camiseta branca e vermelha, sorrindo diante da bandeira dos Estados Unidos"
-            formats={['avif', 'webp']}
-            fallbackFormat="jpg"
-            quality={78}
-            widths={[360, 540, 900]}
-            sizes="(min-width: 64rem) 22rem, 45vw"
-            loading="lazy"
-          />
+        <div class="tadi__texto">
+          <p class="eyebrow" data-reveal>Também faz parte do time</p>
+          <h2 id="tadi-title" class="tadi__nome" data-reveal style="--reveal-delay:100ms">Tadi</h2>
+          <p class="tadi__frase" data-reveal style="--reveal-delay:200ms">Um americano nas aulas online da Loft.</p>
+          <p class="tadi__bio" data-reveal style="--reveal-delay:300ms">
+            Tadi também é parte da nossa equipe. Com ele, o inglês dos Estados Unidos chega às aulas online, onde quer que você
+            esteja.
+          </p>
         </div>
+      </div>
 
-        <div class="convite on-dark" data-reveal="zoom" style="--reveal-delay:300ms">
-          <p class="convite__texto">Quer conhecer a equipe de perto? A primeira aula é gratuita.</p>
-          <a class="convite__link" href={cta.href} target="_blank" rel="noopener noreferrer">
-            <Icon name="calendar" size={20} />
-            <span>{cta.label}</span>
-            <span class="visually-hidden"> {cta.via} (abre em nova aba)</span>
-          </a>
-          <Mascote variante="corpo" largura={220} class="convite__mascote" />
-        </div>
+      <div class="convite on-dark" data-reveal="zoom">
+        <p class="convite__texto">Quer conhecer a equipe de perto? A primeira aula é gratuita.</p>
+        <a class="convite__link" href={cta.href} target="_blank" rel="noopener noreferrer">
+          <Icon name="calendar" size={20} />
+          <span>{cta.label}</span>
+          <span class="visually-hidden"> {cta.via} (abre em nova aba)</span>
+        </a>
+        <Mascote variante="corpo" largura={220} class="convite__mascote" />
       </div>
     </div>
   </section>
+
   <!-- Visão de futuro (direção da escola; não anuncia lançamentos) -->
   <section class="section section--alt futuro" aria-labelledby="futuro-title">
     <div class="container futuro__grid">
@@ -327,6 +357,66 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
     }
   }
 
+  /* ---------- Reconhecimento ---------- */
+  .premio {
+    padding-top: 0;
+  }
+
+  .premio__cartao {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    background: var(--brand-red-deep);
+    color: #fff;
+  }
+
+  .premio__foto {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #1b1718;
+  }
+
+  .premio__foto :global(img) {
+    object-position: 50% 52%;
+  }
+
+  .premio__texto {
+    display: grid;
+    align-content: center;
+    gap: var(--sp-4);
+    padding: clamp(1.75rem, 1rem + 4vw, 4.5rem);
+  }
+
+  .premio__rotulo {
+    font-weight: 600;
+  }
+
+  .premio__texto h2 {
+    color: #fff;
+    font-size: var(--fs-3xl);
+    line-height: 1.05;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+
+  .premio__lead {
+    max-width: 38ch;
+    font-size: var(--fs-md);
+    line-height: 1.7;
+  }
+
+  @media (min-width: 48rem) {
+    .premio__cartao {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    /* Acompanha a altura do cartão: nunca sobra faixa abaixo da foto */
+    .premio__foto {
+      aspect-ratio: auto;
+      min-height: min(46vw, 36rem);
+    }
+  }
+
   /* ---------- A equipe ---------- */
   .time__grid {
     display: grid;
@@ -397,16 +487,84 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
     }
   }
 
-  /* ---------- Professores + convite ---------- */
-  .professores {
+  /* ---------- Tadi + convite ---------- */
+  .tadi {
     overflow-x: clip;
   }
 
-  .professores__titulo {
-    font-size: var(--fs-2xl);
+  .tadi__grid {
+    display: grid;
+    gap: clamp(var(--sp-7), 2rem + 4vw, var(--sp-11));
+    align-items: center;
+    margin-bottom: clamp(var(--sp-8), 2rem + 4vw, var(--sp-11));
+  }
+
+  .tadi__retrato {
+    position: relative;
+    justify-self: center;
+    width: min(82%, 26rem);
+  }
+
+  .tadi__arco-fundo {
+    position: absolute;
+    inset: 6% 7% -4% -7%;
+    border-radius: 999px 999px var(--r-xl) var(--r-xl);
+    background: var(--brand-red);
+  }
+
+  .tadi__foto {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px var(--r-xl) var(--r-xl);
+    overflow: hidden;
+    background: var(--color-surface-deep);
+    box-shadow: var(--shadow-2);
+  }
+
+  .tadi__foto :global(img) {
+    object-position: 50% 30%;
+  }
+
+  .tadi__texto {
+    display: grid;
+    gap: var(--sp-4);
+    justify-items: start;
+  }
+
+  .tadi__nome {
+    font-size: var(--fs-3xl);
     font-weight: 800;
-    text-align: center;
-    margin-bottom: clamp(var(--sp-7), 2rem + 2vw, var(--sp-9));
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--brand-red-deep);
+  }
+
+  .tadi__frase {
+    max-width: 22ch;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--brand-navy);
+    text-wrap: balance;
+  }
+
+  .tadi__bio {
+    max-width: 44ch;
+    font-size: var(--fs-md);
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+
+  @media (min-width: 48rem) {
+    .tadi__grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .tadi__retrato {
+      width: 88%;
+      max-width: 26rem;
+    }
   }
 
   /* ---------- Visão de futuro ---------- */
@@ -472,25 +630,7 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
     }
   }
 
-  .professores__grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-4);
-  }
-
-  .professor {
-    aspect-ratio: 3 / 4;
-    border-radius: 999px 999px var(--r-lg) var(--r-lg);
-    overflow: hidden;
-    background: var(--color-surface-deep);
-  }
-
-  .professor :global(img) {
-    object-position: 50% 30%;
-  }
-
   .convite {
-    grid-column: 1 / -1;
     position: relative;
     overflow: hidden;
     isolation: isolate;
@@ -498,8 +638,8 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
     align-content: start;
     justify-items: start;
     gap: var(--sp-5);
-    min-height: 14rem;
     padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    padding-bottom: 8.5rem; /* celular: espaço para o mascote aparecer abaixo do botão */
     border-radius: var(--r-xl);
     background: var(--brand-red-deep);
     color: #fff;
@@ -540,24 +680,18 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
   }
 
   @media (min-width: 48rem) {
-    .professores__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--sp-5);
+    .convite {
+      padding: clamp(2.5rem, 1.5rem + 3vw, 4rem);
     }
 
-    .convite {
-      grid-column: auto;
-      min-height: 0;
-      border-radius: var(--r-xl) var(--r-xl) var(--r-xl) 999px;
-      align-content: start;
-      padding-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+    .convite__texto {
+      max-width: 22ch;
     }
 
     .convite :global(.convite__mascote) {
-      right: 6%;
-      bottom: 4%;
-      width: min(62%, 13rem);
-      z-index: 0;
+      right: 5%;
+      bottom: -8%;
+      width: min(32%, 17rem);
     }
   }
 </style>

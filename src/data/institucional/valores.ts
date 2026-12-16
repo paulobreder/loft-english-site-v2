@@ -7,10 +7,10 @@
  * Sem o rótulo "imagem ilustrativa" (pedido do responsável, 20/11/2026). Foto real autorizada pode substituí-la trocando só o import.
  */
 import type { ImageMetadata } from 'astro';
-// 1, 2 e 4: imagens geradas. 3: foto real da Loft (Instagram), com alunos menores — autorização
-// confirmada em 20/11/2026 (ver 06_CONTEUDOS_PLANEJADOS/MANIFESTO-DE-ASSETS.md).
-import confianca from '../../assets/images/valores/confianca.webp';
-import curiosidade from '../../assets/images/valores/curiosidade.webp';
+// Fotos de alunos da Loft; situação de cada uma em 06_CONTEUDOS_PLANEJADOS/MANIFESTO-DE-ASSETS.md.
+// 1 e 2: enviadas em 14/12/2026, tratadas com IA pelo responsável. Na 2, a vista da janela e a bandeira foram criadas na edição.
+import confianca from '../../assets/images/valores/confianca-foto-loft.webp';
+import curiosidade from '../../assets/images/valores/curiosidade-foto-loft.webp';
 import acolhimento from '../../assets/images/valores/acolhimento-foto-loft.webp';
 import alegria from '../../assets/images/valores/alegria.jpg'; // ampliada 2x com realce local (Core Image), 21/11/2026
 
@@ -28,8 +28,7 @@ export interface Valor {
 
 export const valoresIntro = {
   rotulo: 'O que faz a Loft ser a Loft:',
-  frase:
-    'Na Loft English, o inglês sai do livro e ganha vida: em cada pergunta, conversa e conquista, nossos alunos ganham confiança para abrir o mundo.',
+  frase: 'O inglês sai do livro, vira conversa e abre o mundo.',
 };
 
 export const valores: Valor[] = [
@@ -37,25 +36,24 @@ export const valores: Valor[] = [
     id: 'confianca',
     titulo: 'Confiança',
     ingles: 'Confidence',
-    texto: 'Aqui o erro faz parte do caminho. Cada aula é um espaço seguro para arriscar, praticar e ganhar coragem de falar.',
+    texto: 'Errar faz parte. Aqui você pratica até ganhar coragem de falar.',
     img: confianca,
-    alt: 'Aluno de camiseta vermelha fala sorrindo para a turma, com a professora ao fundo',
-    pos: '55% 35%',
+    alt: 'Cinco alunos sorriem com bonés vermelhos da Loft English diante da parede vermelha da escola',
   },
   {
     id: 'curiosidade',
     titulo: 'Curiosidade',
     ingles: 'Curiosity',
-    texto: 'Perguntar é o primeiro passo. Incentivamos cada aluno a explorar o idioma também por músicas, filmes, jogos e conversas do dia a dia.',
+    texto: 'Perguntas, músicas, filmes e jogos também ensinam inglês.',
     img: curiosidade,
-    alt: 'Crianças levantam a mão em sala de aula enquanto a professora explica no quadro',
-    pos: '50% 45%',
+    alt: 'Quatro alunos sorriem em volta de uma mesa redonda com cadernos, ao lado de uma árvore de Natal',
+    pos: '45% 50%',
   },
   {
     id: 'acolhimento',
     titulo: 'Acolhimento',
     ingles: 'Care',
-    texto: 'Um ambiente acolhedor, que respeita o ritmo de cada fase, de Kids a Adults, para que todos se sintam à vontade para aprender.',
+    texto: 'Cada aluno no seu ritmo, de Kids a Adults.',
     img: acolhimento,
     alt: 'Três alunos sorriem segurando uma moldura listrada com a bandeira dos Estados Unidos e o logo da Loft English',
     pos: '50% 40%',
@@ -64,7 +62,7 @@ export const valores: Valor[] = [
     id: 'alegria',
     titulo: 'Alegria de aprender',
     ingles: 'Fun',
-    texto: 'Atividades, jogos e momentos especiais tornam o inglês parte da rotina, dentro e fora da sala de aula.',
+    texto: 'Jogos e atividades que levam o inglês para o dia a dia.',
     img: alegria,
     alt: 'Menino de camisa polo vermelha sorri para a câmera durante uma atividade de pintura em sala',
     pos: '50% 32%',

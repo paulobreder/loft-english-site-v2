@@ -3,20 +3,18 @@
  * "Por dentro da Loft" — estrutura da escola, no lugar do depoimento demonstrativo.
  * Versão S1 (mural com 4 fotos, sem carrossel), escolhida pelo responsável em 14/12/2026
  * (laboratório: 08_ENTREGAS/laboratorio-sobre/espaco-s1-mural.html).
+ * As fotos reais chegaram todas em pé (3:4): o mural virou quatro colunas 3:4 para mostrar cada uma inteira.
  * Fotos e ambientes: src/data/espaco.ts. O botão abre /por-dentro-da-loft/ com todas as fotos.
+ * No fim, o bilhete-convite com o mascote (ConviteMensagem), aprovado em 16/12/2026.
  */
 import Button from '../Button.astro';
 import FotoAmbiente from '../FotoAmbiente.astro';
+import ConviteMensagem from './ConviteMensagem.astro';
 import { destaques, espacoTextos, mostrarEspaco } from '../../data/espaco';
 import { site } from '../../config/site';
 import { url } from '../../lib/url';
 
-const sizes = [
-  '(min-width: 76rem) 42rem, (min-width: 56rem) 54vw, 92vw',
-  '(min-width: 76rem) 34rem, (min-width: 56rem) 44vw, 92vw',
-  '(min-width: 56rem) 22vw, 46vw',
-  '(min-width: 56rem) 22vw, 46vw',
-];
+const sizes = '(min-width: 76rem) 19rem, (min-width: 56rem) 23vw, 46vw';
 ---
 
 {
@@ -31,14 +29,14 @@ const sizes = [
             </h2>
           </div>
           <p class="lead" data-reveal style="--reveal-delay:150ms">
-            Salas, cozinha, mesas de estudo: veja onde os alunos da Loft aprendem, praticam e convivem em {site.city}.
+            Cantinho de leitura, mesa de estudo, cozinha: veja onde os alunos da Loft aprendem, praticam e convivem em {site.city}.
           </p>
         </div>
 
         <div class="dentro__mural">
           {destaques.map((ambiente, i) => (
-            <div class={`dentro__item dentro__item--${i + 1}`} data-reveal="foto" style={`--reveal-delay:${i * 110}ms`}>
-              <FotoAmbiente ambiente={ambiente} sizes={sizes[i]} class="dentro__foto" />
+            <div class="dentro__item" data-reveal="foto" style={`--reveal-delay:${i * 110}ms`}>
+              <FotoAmbiente ambiente={ambiente} sizes={sizes} class="dentro__foto" />
             </div>
           ))}
           <div class="dentro__botao">
@@ -47,6 +45,8 @@ const sizes = [
             </Button>
           </div>
         </div>
+
+        <ConviteMensagem />
       </div>
     </section>
   )
@@ -82,9 +82,10 @@ const sizes = [
     gap: 0.875rem;
   }
 
+  /* mesma proporção das fotos: nada é cortado */
   .dentro__item {
     min-width: 0;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
   }
 
   .dentro__item :global(.dentro__foto) {
@@ -92,21 +93,8 @@ const sizes = [
     height: 100%;
   }
 
-  .dentro__item--1,
-  .dentro__item--2,
   .dentro__botao {
     grid-column: 1 / -1;
-  }
-
-  .dentro__item--1 {
-    aspect-ratio: 5 / 4;
-  }
-
-  .dentro__item--2 {
-    aspect-ratio: 16 / 9;
-  }
-
-  .dentro__botao {
     display: grid;
     margin-top: var(--sp-2);
   }
@@ -119,30 +107,19 @@ const sizes = [
     }
 
     .dentro__mural {
-      grid-template-columns: 2.5fr 1fr 1fr;
-      grid-template-rows: 1.1fr 1fr;
-      aspect-ratio: 1216 / 620;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
     }
 
-    .dentro__item {
-      aspect-ratio: auto;
-      min-height: 0;
+    /* colunas alternadas, como fotos penduradas na parede (aprovado pelo responsável, 14/12/2026) */
+    .dentro__item:nth-child(even) {
+      margin-top: 3rem;
+      margin-bottom: -3rem;
     }
 
-    .dentro__item--1 {
-      grid-area: 1 / 1 / 3 / 2;
-    }
-
-    .dentro__item--2 {
-      grid-area: 1 / 2 / 2 / 4;
-    }
-
-    /* o botão fica sobre o canto da foto grande */
     .dentro__botao {
-      grid-area: 1 / 1 / 3 / 2;
-      place-self: end;
-      z-index: 2;
-      margin: 0 0.875rem 0.875rem 0;
+      justify-content: start;
+      margin-top: var(--sp-5);
     }
   }
 </style>
