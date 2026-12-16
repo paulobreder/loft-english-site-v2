@@ -221,7 +221,10 @@ Todas retratam menores de idade.
 - QA: `astro check` sem erros; sem overflow nem erros de console em 2 páginas × 5 larguras, com e sem movimento reduzido, com e sem fotos (fotos de teste removidas).
 - 16/12/2026: bilhete-convite no fim da seção (`src/components/home/ConviteMensagem.astro`), opção 3 do laboratório `08_ENTREGAS/laboratorio-whatsapp/`: "Gostou do que viu? Venha fazer parte da Loft!" + botão "Mandar mensagem" e o búfalo ilustrado deitado (`src/assets/images/mascote/bufalo-deitado.webp`). No computador não aumenta a seção; no celular o búfalo fica deitado em cima do bilhete (+~70 px).
   - O botão usa `trialContact()`: hoje abre o Instagram (ícone do Instagram); vira WhatsApp sozinho quando `contact.whatsappE164` for preenchido.
-  - **Pendente:** confirmação do WhatsApp oficial pela escola. Candidato: (27) 99900-5352, da ficha não reivindicada no Google Maps. Junto com ele entra o cartão do número na página Contato (desenhado no mesmo laboratório).
+  - 16/12/2026: WhatsApp e telefone **(27) 99900-5352** informados pelo responsável (`src/config/site.ts`; pode mudar). O bilhete vai direto ao WhatsApp.
+  - Botões de agendamento (cabeçalho, menu do celular, barra fixa, hero, faixa final, Formas de estudar, faixas e Equipe) abrem a janela `EscolherContato.astro`: WhatsApp (mensagem pronta), Ligar e Instagram. No celular ela sobe de baixo; fecha no X, no Esc e clicando fora. Sem JavaScript, o botão abre o WhatsApp.
+  - Página Contato: opção C escolhida pelo responsável em 16/12/2026, lista "Escolha como falar com a gente." com WhatsApp (destaque), Ligar e Instagram, ao lado do mapa. Sem WhatsApp configurado, volta aos cartões de canal.
+  - Ícone do WhatsApp trocado pelo símbolo oficial da marca (glifo monocromático, desenho do Simple Icons, CC0) em todo o site.
   - QA: `astro check` sem erros; 6 larguras (1440 a 360): sem overflow, sem erros de console, mascote sem cobrir texto, botão nem fotos; botão com 48 px de altura.
 
 ## Endereço e mapa da escola (14/12/2026)
@@ -231,3 +234,16 @@ Todas retratam menores de idade.
 - **Pendente:** confirmação da escola. Até lá, `flags.addressConfirmed` (`src/config/site.ts`) fica `false` e o endereço aparece só nas prévias; no site oficial volta o mapa da cidade.
 - Mapa novo: `src/assets/images/mapa-escola-ruas.webp`, desenhado com dados do OpenStreetMap por `scripts/gerar-mapa-escola.mjs`. O pino fica no centro da imagem.
 - O endereço também passou a aparecer nas perguntas frequentes e nos dados estruturados da prévia.
+
+## Metodologias de ensino e livros (16/12/2026)
+
+- Escolha do responsável: opção B (trilha "Cada livro, uma parada nos Estados Unidos") + entrada H1 (faixa azul na home), do laboratório `08_ENTREGAS/laboratorio-capas/` (fora do repositório). Termo "metodologias de ensino" pedido pela proprietária.
+- Página `/metodologias-de-ensino/` (`src/pages/metodologias-de-ensino.astro`): três pilares confirmados do método Loft English Express (pronúncia e conversação, ritmo do aluno, acompanhamento pedagógico) e as capas por curso. Dados em `src/data/metodologias.ts`; capas em `src/assets/images/metodologias/`.
+- Home: faixa `src/components/home/MetodologiasFaixa.astro` logo após os cursos, com o leque das capas montado numa imagem só (montagem autorizada pela proprietária). Link também no rodapé.
+- Capas: PDFs enviados pela proprietária (frente e verso alternados; só as frentes). Kids 4 livros, Teens Part II 6 livros.
+- **Pendente:** a série com fotos (7 livros) não diz o curso na capa; tratada como Adults e marcada `cursoConfirmado: false` (aparece só nas prévias). Perguntar também se existe o Teens Part I.
+- **Avisar a proprietária:** nas capas do Teens Book 5 e Book 6, a legenda impressa diz "Statue of Liberty, Nova York", mas as imagens são Hollywood e um castelo. As capas trazem `loftenglish.com.br` e `@loftenglish` (o site usa `@loftenglishsg`).
+- QA: `astro check` sem erros; 7 larguras (1440 a 360): sem overflow, sem imagens quebradas nem erros; no computador as trilhas cabem inteiras, no celular rolam para o lado.
+- Texto de abertura da página (opção 1 do quadro de textos): "O que é a nossa metodologia." Item "Metodologia" no menu de cima, depois de Cursos; rótulos do menu sem quebra de linha e com espaçamento que se ajusta (testado de 1024 a 1920 px).
+- Convite final da página: 4 rascunhos animados em `08_ENTREGAS/laboratorio-convite-metodo/` (A rota com avião, B cartão de embarque, C livro que abre, D conversa). Aguardando escolha.
+- Convite final escolhido: V3 "Sai do passaporte" (`src/components/metodologias/ConviteEmbarque.astro`), no lugar da faixa vermelha. Cartão de embarque com dados confirmados; espia de vez em quando, sobe no mouse e sai no toque (botão com aria-pressed; parado com movimento reduzido). Botão da aula experimental abre a janela de contato. Testado em 7 larguras (1440 a 360): sem overflow nem erros.

@@ -9,7 +9,7 @@ import cityMap from '../assets/images/mapa-sao-gabriel-da-palha-vermelho.webp';
 // Ruas em volta da escola, com o centro no ponto da ficha do Google Maps (scripts/gerar-mapa-escola.mjs).
 import schoolMap from '../assets/images/mapa-escola-ruas.webp';
 import type { IconName } from '../components/icons';
-import { site, contact } from '../config/site';
+import { site, contact, aulaExperimental } from '../config/site';
 
 interface Channel {
   icon: IconName;
@@ -68,6 +68,48 @@ if (contact.email) {
   });
 }
 
+/**
+ * Com WhatsApp confirmado: lista de caminhos (WhatsApp, Ligar, Instagram), igual à janela de agendamento.
+ * Sem WhatsApp: cartões de canal (Instagram em destaque).
+ */
+interface Caminho {
+  icon: IconName;
+  titulo: string;
+  detalhe: string;
+  href: string;
+  external: boolean;
+  principal?: boolean;
+}
+const caminhos: Caminho[] | null = contact.whatsappE164
+  ? [
+      {
+        icon: 'whatsapp',
+        titulo: 'WhatsApp',
+        detalhe: `${contact.phoneDisplay ?? `+${contact.whatsappE164}`} · mensagem pronta`,
+        href: `https://wa.me/${contact.whatsappE164}?text=${encodeURIComponent('Olá! Vim pelo site da Loft English e gostaria de informações.')}`,
+        external: true,
+        principal: true,
+      },
+      {
+        icon: 'phone',
+        titulo: 'Ligar',
+        detalhe: contact.phoneDisplay ?? `+${contact.whatsappE164}`,
+        href: `tel:+${contact.whatsappE164}`,
+        external: false,
+      },
+      {
+        icon: 'instagram',
+        titulo: 'Instagram',
+        detalhe: `${contact.instagramHandle} · mensagem direta`,
+        href: contact.instagramUrl,
+        external: true,
+      },
+      ...(contact.email
+        ? [{ icon: 'mail' as IconName, titulo: 'E-mail', detalhe: contact.email, href: `mailto:${contact.email}`, external: false }]
+        : []),
+    ]
+  : null;
+
 const hasAddress = Boolean(contact.addressLine);
 
 const passos = [
@@ -103,6 +145,32 @@ const mapLink = contact.mapsUrl
 
   <section class="section contact" aria-label="Canais de atendimento">
     <div class="container contact__grid">
+      {caminhos ? (
+        <div class="caminhos" data-reveal>
+          <h2 class="caminhos__titulo">Escolha como falar com a gente.</h2>
+          <p class="caminhos__sub">{aulaExperimental.nota}</p>
+          <ul class="caminhos__lista">
+            {caminhos.map((c) => (
+              <li>
+                <a
+                  class:list={['caminho', c.principal && 'caminho--principal']}
+                  href={c.href}
+                  target={c.external ? '_blank' : undefined}
+                  rel={c.external ? 'noopener noreferrer' : undefined}
+                >
+                  <span class="caminho__icone"><Icon name={c.icon} size={24} /></span>
+                  <span class="caminho__texto">
+                    <span class="caminho__titulo">{c.titulo}</span>
+                    <span class="caminho__detalhe">{c.detalhe.split(' · ').map((parte, i) => <span class="caminho__parte">{i > 0 && '· '}{parte}</span>)}</span>
+                  </span>
+                  <Icon name={c.external ? 'arrow-up-right' : 'chevron-right'} size={20} class="caminho__seta" />
+                  {c.external && <span class="visually-hidden"> (abre em nova aba)</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
       <ul class="channels">
         {
           channels.map((c, i) => (
@@ -146,6 +214,7 @@ const mapLink = contact.mapsUrl
           ))
         }
       </ul>
+      )}
 
       <aside class="place" aria-labelledby="place-title" data-reveal="zoom" style="--reveal-delay:200ms">
         <figure class:list={['place__map', 'media-fill', hasAddress && 'place__map--escola']}>
@@ -468,6 +537,118 @@ const mapLink = contact.mapsUrl
   .channel--primary .channel__action:hover {
     background: var(--brand-blush);
     border-color: var(--brand-blush);
+  }
+
+  /* ---------- Caminhos de contato (com WhatsApp) ---------- */
+  .caminhos {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-3);
+  }
+
+  .caminhos__titulo {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+    max-width: 14ch;
+  }
+
+  .caminhos__sub {
+    color: var(--color-muted);
+    margin-bottom: var(--sp-2);
+  }
+
+  .caminhos__lista {
+    list-style: none;
+    display: grid;
+    gap: var(--sp-3);
+  }
+
+  .caminho {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    min-height: 5.5rem;
+    padding: var(--sp-4) var(--sp-5);
+    border-radius: var(--r-lg);
+    background: var(--brand-blush);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .caminho:hover {
+    background: var(--brand-blush-strong);
+  }
+
+  .caminho:active {
+    transform: scale(0.99);
+  }
+
+  .caminho__icone {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--brand-red);
+  }
+
+  .caminho__texto {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 0.125rem;
+  }
+
+  .caminho__titulo {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .caminho__detalhe {
+    font-size: var(--fs-sm);
+    color: var(--color-muted);
+  }
+
+  /* Número e complemento quebram como blocos inteiros, nunca no meio */
+  .caminho__parte {
+    white-space: nowrap;
+  }
+
+  .caminho__parte + .caminho__parte {
+    margin-left: 0.3em;
+  }
+
+  .caminho :global(.caminho__seta) {
+    flex: none;
+    opacity: 0.8;
+  }
+
+  .caminho--principal {
+    background: var(--brand-red-deep);
+    color: #fff;
+  }
+
+  .caminho--principal:hover {
+    background: var(--brand-red);
+  }
+
+  .caminho--principal .caminho__titulo {
+    font-size: var(--fs-xl);
+  }
+
+  .caminho--principal .caminho__detalhe {
+    color: rgb(255 255 255 / 0.82);
   }
 
   /* ---------- Onde estamos + mapa ---------- */

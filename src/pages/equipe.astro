@@ -15,7 +15,7 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Mascote from '../components/Mascote.astro';
 import type { IconName } from '../components/icons';
-import { trialContact, site } from '../config/site';
+import { trialContact, trialChooserAttrs, trialLinkHint, site } from '../config/site';
 import { premioExcelencia } from '../data/institucional/prova-social';
 import fotoFabiola from '../assets/images/equipe/loft-equipe-fabiola.webp';
 import fotoEquipeVermelho from '../assets/images/equipe/loft-equipe-grupo-vermelho.webp';
@@ -201,10 +201,10 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
 
       <div class="convite on-dark" data-reveal="zoom">
         <p class="convite__texto">Quer conhecer a equipe de perto? A primeira aula é gratuita.</p>
-        <a class="convite__link" href={cta.href} target="_blank" rel="noopener noreferrer">
+        <a class="convite__link" href={cta.href} target="_blank" rel="noopener noreferrer" {...trialChooserAttrs}>
           <Icon name="calendar" size={20} />
           <span>{cta.label}</span>
-          <span class="visually-hidden"> {cta.via} (abre em nova aba)</span>
+          <span class="visually-hidden"> {cta.via} {trialLinkHint}</span>
         </a>
         <Mascote variante="corpo" largura={220} class="convite__mascote" />
       </div>

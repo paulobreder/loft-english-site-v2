@@ -7,7 +7,7 @@
  */
 import Icon from '../Icon.astro';
 import type { IconName } from '../icons';
-import { modalidades, formatosDeAula, trialContact, aulaExperimental } from '../../config/site';
+import { modalidades, formatosDeAula, trialContact, trialChooserAttrs, trialLinkHint, aulaExperimental } from '../../config/site';
 
 const lista = (
   [
@@ -52,9 +52,9 @@ const agendar = trialContact();
         </ul>
 
         <p class="formas__acao" data-reveal>
-          <a class="arrow-link" href={agendar.href} target="_blank" rel="noopener noreferrer">
+          <a class="arrow-link" href={agendar.href} target="_blank" rel="noopener noreferrer" {...trialChooserAttrs}>
             {agendar.label} <Icon name="arrow-up-right" size={18} />
-            <span class="visually-hidden"> {agendar.via} (abre em nova aba)</span>
+            <span class="visually-hidden"> {agendar.via} {trialLinkHint}</span>
           </a>
           <span>{aulaExperimental.nota}</span>
         </p>

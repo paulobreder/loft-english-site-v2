@@ -1,0 +1,343 @@
+---
+/**
+ * Convite final da página Metodologias de ensino: variação V3 "Sai do passaporte"
+ * (laboratório 08_ENTREGAS/laboratorio-convite-metodo/embarque.html, escolha do responsável em 16/12/2026).
+ * O texto e os botões são o principal; o cartão é um detalhe: "espia" de vez em quando,
+ * sobe um pouco no mouse e sai do passaporte no toque (toque de novo guarda). Parado em prefers-reduced-motion.
+ * Os dados do cartão são só fatos confirmados (método, foco em conversação, ritmo do aluno, 1ª aula gratuita).
+ */
+import Button from '../Button.astro';
+import { url } from '../../lib/url';
+import { site, trialContact } from '../../config/site';
+const cta = trialContact();
+---
+
+<section class="embarque" aria-labelledby="embarque-title">
+  <div class="container">
+    <div class="embarque__painel on-dark">
+      <div class="embarque__texto">
+        <h2 id="embarque-title">Seu embarque para o inglês começa aqui.</h2>
+        <p>A primeira aula é gratuita e sem compromisso. Venha conhecer o método na prática.</p>
+        <div class="embarque__acoes">
+          <Button href={cta.href} external escolherContato icon="calendar" iconPosition="start" size="lg">
+            {cta.label}
+          </Button>
+          <Button href={url('/cursos/')} variant="ghost-light" icon="arrow-right" size="lg">Conheça os cursos</Button>
+        </div>
+      </div>
+
+      <div class="embarque__detalhe">
+        <button class="cartao" type="button" aria-pressed="false" aria-label="Tirar o cartão de embarque do passaporte">
+          <span class="bilhete" aria-hidden="true">
+            <span class="bilhete__corpo">
+              <span class="bilhete__topo"><span>BOARDING PASS</span><span>LOFT ENGLISH</span></span>
+              <span class="bilhete__rota">
+                <span>VOCÊ<small>Partida</small></span>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5Z" transform="rotate(90 12 12)"/></svg>
+                <span>INGLÊS<small>Destino</small></span>
+              </span>
+              <span class="campos">
+                <span class="campo"><small>Método</small>{site.methodName}</span>
+                <span class="campo"><small>Foco</small>Conversação</span>
+                <span class="campo"><small>Ritmo</small>O seu</span>
+                <span class="campo"><small>1ª aula</small>Gratuita</span>
+              </span>
+            </span>
+            <span class="canhoto">
+              <span class="barras">{Array.from({ length: 14 }, () => <i />)}</span>
+              <small>LOFT<br />EXPRESS</small>
+            </span>
+          </span>
+          <span class="passaporte" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+            <span>PASSPORT</span>
+          </span>
+          <span class="carimbo" aria-hidden="true">1ª AULA<br />GRÁTIS</span>
+        </button>
+        <p class="dica" aria-hidden="true">Toque no passaporte</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .embarque {
+    padding-block: 0 var(--section-y);
+  }
+
+  .embarque__painel {
+    display: grid;
+    gap: var(--sp-4);
+    align-items: center;
+    border-radius: var(--r-frame);
+    background: var(--brand-red-deep);
+    color: #fff;
+    padding: clamp(2rem, 1.25rem + 3vw, 3.5rem) clamp(1.5rem, 1rem + 4vw, 4.5rem);
+    overflow: hidden;
+  }
+
+  .embarque__texto {
+    display: grid;
+    gap: var(--sp-5);
+    max-width: 36rem;
+  }
+
+  .embarque h2 {
+    color: #fff;
+    font-size: var(--fs-2xl);
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  .embarque__texto p {
+    color: var(--color-on-ink-muted);
+    font-size: var(--fs-md);
+  }
+
+  .embarque__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-2);
+  }
+
+  @media (max-width: 30rem) {
+    .embarque__acoes :global(.btn) {
+      max-width: 100%;
+      white-space: normal;
+      text-align: left;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .embarque__painel {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--sp-8);
+    }
+
+    .cartao {
+      padding-top: 5.25rem;
+    }
+  }
+
+  /* ---------- O detalhe: passaporte com o cartão ---------- */
+  .embarque__detalhe {
+    justify-self: center;
+    width: min(100%, 21rem);
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-3);
+  }
+
+  .cartao {
+    width: 100%;
+    display: grid;
+    padding: 5rem 0 0;
+    background: none;
+    border: 0;
+    color: var(--brand-navy);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cartao:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 6px;
+    border-radius: var(--r-lg);
+  }
+
+  .bilhete,
+  .passaporte {
+    grid-area: 1 / 1;
+    align-self: end;
+  }
+
+  .bilhete {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 5.5rem;
+    margin: 0 0.5rem 4.5rem;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 1.5rem 2.5rem -1.5rem rgb(0 0 0 / 0.45);
+    transform: translateY(2.25rem) rotate(-2deg);
+    transition: transform 0.8s cubic-bezier(0.3, 1.4, 0.5, 1);
+    animation: embarque-espia 4.5s ease-in-out infinite;
+  }
+
+  /* Furos da linha picotada */
+  .bilhete::before,
+  .bilhete::after {
+    content: '';
+    position: absolute;
+    right: 5.5rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-right: -0.55rem;
+    border-radius: 50%;
+    background: var(--brand-red-deep);
+  }
+  .bilhete::before { top: -0.55rem; }
+  .bilhete::after { bottom: -0.55rem; }
+
+  .bilhete__corpo {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1.1rem 1.15rem 1rem;
+    border-right: 2px dashed #d5dae5;
+  }
+
+  .bilhete__topo {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font: 700 0.62rem/1.2 var(--font-body);
+    letter-spacing: 0.14em;
+    color: var(--brand-red);
+  }
+
+  .bilhete__rota {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font: 700 1.25rem/1 var(--font-display);
+  }
+
+  .bilhete__rota svg {
+    flex: none;
+    width: 1.25rem;
+    color: var(--brand-red);
+  }
+
+  .bilhete__rota small,
+  .campo small {
+    display: block;
+    font: 500 0.62rem/1.2 var(--font-body);
+    color: var(--color-muted);
+    margin-top: 0.25rem;
+  }
+
+  .campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem 0.8rem;
+  }
+
+  .campo {
+    font: 700 0.8rem/1.25 var(--font-body);
+  }
+
+  .campo small {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .canhoto {
+    display: grid;
+    justify-items: center;
+    align-content: space-between;
+    gap: 0.6rem;
+    padding: 1rem 0.5rem;
+  }
+
+  .canhoto small {
+    font: 700 0.55rem/1.2 var(--font-body);
+    letter-spacing: 0.1em;
+    color: var(--color-muted);
+    text-align: center;
+  }
+
+  .barras {
+    display: flex;
+    gap: 2px;
+    height: 3rem;
+  }
+
+  .barras :global(i) { width: 2px; background: var(--brand-navy); }
+  .barras :global(i:nth-child(3n)) { width: 3px; }
+  .barras :global(i:nth-child(4n + 1)) { width: 1px; }
+
+  .passaporte {
+    position: relative;
+    z-index: 2;
+    height: 9.5rem;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.35rem;
+    border-radius: 0.9rem;
+    background: var(--brand-navy);
+    color: #d9b25f;
+    box-shadow: 0 1.25rem 2rem -1rem rgb(0 0 0 / 0.5);
+    transform: rotate(2deg);
+  }
+
+  .passaporte svg { width: 2.4rem; height: 2.4rem; }
+  .passaporte span { font: 700 0.62rem var(--font-body); letter-spacing: 0.22em; }
+
+  .carimbo {
+    position: relative;
+    z-index: 3;
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: end;
+    margin: 0 1.25rem -0.3rem 0;
+    padding: 0.3rem 0.5rem;
+    border: 2.5px solid var(--brand-red);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--brand-red);
+    font: 700 0.72rem/1.1 var(--font-display);
+    text-align: center;
+    opacity: 0;
+    transform: rotate(-12deg) scale(2);
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.55s, opacity 0.2s 0.55s;
+  }
+
+  .cartao:hover .bilhete,
+  .cartao:focus-visible .bilhete {
+    animation: none;
+    transform: translateY(1.2rem) rotate(-3deg);
+  }
+
+  .cartao.is-aberto .bilhete {
+    animation: none;
+    transform: translateY(-4.75rem) rotate(-5deg);
+  }
+
+  .cartao.is-aberto .carimbo {
+    opacity: 1;
+    transform: rotate(-12deg) scale(1);
+  }
+
+  .dica {
+    font-size: var(--fs-xs, 0.8rem);
+    font-weight: 600;
+    color: var(--color-on-ink-muted);
+  }
+
+  @keyframes embarque-espia {
+    0%, 70%, 100% { transform: translateY(2.25rem) rotate(-2deg); }
+    80% { transform: translateY(1.6rem) rotate(-3deg); }
+    90% { transform: translateY(2.1rem) rotate(-2deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bilhete { animation: none; transition-duration: 1ms; }
+    .carimbo { transition-duration: 1ms; transition-delay: 0s; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.embarque .cartao').forEach((bt) => {
+    bt.addEventListener('click', () => {
+      const aberto = bt.classList.toggle('is-aberto');
+      bt.setAttribute('aria-pressed', String(aberto));
+    });
+  });
+</script>

@@ -51,8 +51,9 @@ export const site = {
 } as const;
 
 export const contact: ContactConfig = {
-  whatsappE164: null,
-  phoneDisplay: null,
+  // WhatsApp e telefone: informados pelo responsável em 16/12/2026 ("+55 27 99900-5352"; pode mudar).
+  whatsappE164: '5527999005352',
+  phoneDisplay: '(27) 99900-5352',
   email: null,
   // Ficha "Loft English" no Google Maps, consultada em 14/12/2026 (grafada lá como "R. Sen. Atílio Vivaqua").
   // O cadastro de empresas traz outro número (116): confirmar com a escola antes do site oficial.
@@ -198,9 +199,31 @@ export function trialContact(): ContactAction & { via: string } {
     href,
     label: 'Agendar minha aula experimental',
     shortLabel: 'Agendar aula',
-    via: contact.whatsappE164 ? 'pelo WhatsApp' : `pelo Instagram ${contact.instagramHandle}`,
+    via: contact.whatsappE164 ? 'pelo WhatsApp, telefone ou Instagram' : `pelo Instagram ${contact.instagramHandle}`,
   };
 }
+
+/**
+ * Opções da janela "Agendar aula experimental" (EscolherContato.astro), aberta pelos botões de agendamento.
+ * Só existe com WhatsApp confirmado; sem ele, os botões levam direto ao Instagram.
+ */
+export function trialOptions() {
+  if (!contact.whatsappE164) return null;
+  const tel = `+${contact.whatsappE164}`;
+  return {
+    numero: contact.phoneDisplay ?? tel,
+    whatsapp: `https://wa.me/${contact.whatsappE164}?text=${encodeURIComponent(`${WHATSAPP_MESSAGE} sobre a aula experimental.`)}`,
+    telefone: `tel:${tel}`,
+    instagram: contact.instagramUrl,
+  };
+}
+
+/** Atributos que fazem um botão de agendamento abrir a janela de escolha (vazio sem WhatsApp). */
+export const trialChooserAttrs: Record<string, string> = contact.whatsappE164
+  ? { 'data-escolher-contato': '', 'aria-haspopup': 'dialog' }
+  : {};
+/** Texto para leitor de tela no fim desses botões. */
+export const trialLinkHint = contact.whatsappE164 ? '(abre as opções de contato)' : '(abre em nova aba)';
 
 /** true quando a build tem domínio definitivo (SITE_URL). Sem ele: prévia não indexável. */
 export const isProductionSite =

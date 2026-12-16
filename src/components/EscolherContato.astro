@@ -1,0 +1,246 @@
+---
+/**
+ * Janela "Agendar aula experimental": ao clicar em qualquer botão de agendamento (links com
+ * `data-escolher-contato`), a pessoa escolhe WhatsApp, ligação ou Instagram.
+ * Pedido do responsável em 16/12/2026. Sem JavaScript, o botão continua abrindo o WhatsApp direto.
+ * Só aparece com WhatsApp confirmado em src/config/site.ts (`trialOptions()`).
+ */
+import Icon from './Icon.astro';
+import { trialOptions, aulaExperimental } from '../config/site';
+
+const op = trialOptions();
+---
+
+{
+  op && (
+    <dialog class="escolha" id="escolher-contato" aria-labelledby="escolha-titulo" aria-describedby="escolha-apoio">
+      <div class="escolha__caixa">
+        <div class="escolha__topo">
+          <p class="escolha__titulo" id="escolha-titulo">Agendar aula experimental</p>
+          <button class="escolha__fechar" type="button" data-fechar aria-label="Fechar">
+            <Icon name="x" size={20} />
+          </button>
+        </div>
+        <p class="escolha__apoio" id="escolha-apoio">Como prefere falar com a Loft?</p>
+
+        <ul class="escolha__lista">
+          <li>
+            <a class="opcao opcao--principal" href={op.whatsapp} target="_blank" rel="noopener noreferrer" data-fechar>
+              <span class="opcao__icone"><Icon name="whatsapp" size={22} /></span>
+              <span class="opcao__texto">
+                <span class="opcao__nome">WhatsApp</span>
+                <span class="opcao__detalhe">Mensagem pronta para agendar</span>
+              </span>
+              <Icon name="arrow-up-right" size={18} class="opcao__seta" />
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a class="opcao" href={op.telefone} data-fechar>
+              <span class="opcao__icone"><Icon name="phone" size={22} /></span>
+              <span class="opcao__texto">
+                <span class="opcao__nome">Ligar</span>
+                <span class="opcao__detalhe">{op.numero}</span>
+              </span>
+              <Icon name="chevron-right" size={18} class="opcao__seta" />
+            </a>
+          </li>
+          <li>
+            <a class="opcao" href={op.instagram} target="_blank" rel="noopener noreferrer" data-fechar>
+              <span class="opcao__icone"><Icon name="instagram" size={22} /></span>
+              <span class="opcao__texto">
+                <span class="opcao__nome">Instagram</span>
+                <span class="opcao__detalhe">Mensagem direta para @loftenglishsg</span>
+              </span>
+              <Icon name="arrow-up-right" size={18} class="opcao__seta" />
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="escolha__nota">{aulaExperimental.nota}</p>
+      </div>
+    </dialog>
+  )
+}
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#escolher-contato');
+  if (dialog && typeof dialog.showModal === 'function') {
+    document.addEventListener('click', (e) => {
+      const alvo = (e.target as Element | null)?.closest?.('a[data-escolher-contato]');
+      if (!alvo || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      dialog.showModal();
+    });
+    dialog.querySelectorAll('[data-fechar]').forEach((el) => el.addEventListener('click', () => dialog.close()));
+    // clicar fora da caixa fecha
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .escolha {
+    width: min(26rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-lg);
+    background: #fff;
+    color: var(--color-text);
+    box-shadow: 0 2rem 4rem -1.5rem rgb(7 29 61 / 0.45);
+  }
+
+  .escolha::backdrop {
+    background: rgb(7 29 61 / 0.45);
+  }
+
+  .escolha[open] {
+    animation: escolha-entra 0.22s cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+
+  @keyframes escolha-entra {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.98);
+    }
+  }
+
+  .escolha__caixa {
+    padding: var(--sp-5);
+  }
+
+  .escolha__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+  }
+
+  .escolha__titulo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.375rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .escolha__fechar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.5rem -0.5rem -0.5rem 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .escolha__fechar:hover {
+    background: var(--brand-blush);
+  }
+
+  .escolha__apoio {
+    margin-top: var(--sp-1);
+    color: var(--color-muted);
+  }
+
+  .escolha__lista {
+    display: grid;
+    gap: var(--sp-2);
+    margin: var(--sp-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .opcao {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: 4rem;
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--r-md);
+    background: var(--brand-blush);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+
+  .opcao:hover {
+    background: var(--brand-blush-strong);
+  }
+
+  .opcao__icone {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--brand-red);
+  }
+
+  .opcao--principal {
+    background: var(--brand-red);
+    color: #fff;
+  }
+
+  .opcao--principal:hover {
+    background: #a30014;
+  }
+
+  .opcao__texto {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .opcao__nome {
+    font-weight: 600;
+  }
+
+  .opcao__detalhe {
+    font-size: 0.875rem;
+    opacity: 0.8;
+  }
+
+  .opcao :global(.opcao__seta) {
+    flex: none;
+    opacity: 0.7;
+  }
+
+  .escolha__nota {
+    margin-top: var(--sp-4);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    text-align: center;
+  }
+
+  /* no celular, a janela sobe de baixo */
+  @media (max-width: 40rem) {
+    .escolha {
+      width: 100%;
+      max-width: none;
+      margin: auto 0 0;
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+    }
+
+    .escolha__caixa {
+      padding-bottom: calc(var(--sp-5) + env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .escolha[open] {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,279 @@
+---
+/**
+ * Metodologias de ensino — opção B do laboratório 08_ENTREGAS/laboratorio-capas/ (escolha do responsável, 16/12/2026).
+ * Termo "metodologias de ensino" pedido pela proprietária. Método e pilares: só fatos confirmados (NOVOS-CONTEXTOS-2026-12).
+ * Livros e capas: src/data/metodologias.ts.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ConviteEmbarque from '../components/metodologias/ConviteEmbarque.astro';
+import type { IconName } from '../components/icons';
+import { colecoes } from '../data/metodologias';
+import { site, isProductionSite } from '../config/site';
+
+const visiveis = colecoes.filter((c) => c.cursoConfirmado || !isProductionSite);
+
+const pilares: { icon: IconName; titulo: string; texto: string }[] = [
+  { icon: 'messages-square', titulo: 'Pronúncia e conversação', texto: 'A prática oral está no centro das aulas, para o aluno ganhar segurança para se expressar.' },
+  { icon: 'compass', titulo: 'No ritmo de cada aluno', texto: 'Ensino personalizado, dos fundamentos aos níveis avançados.' },
+  { icon: 'shield-check', titulo: 'Acompanhamento pedagógico', texto: 'A equipe acompanha a evolução do aluno em todas as modalidades.' },
+];
+---
+
+<BaseLayout
+  breadcrumb="Metodologias de ensino"
+  title="Metodologias de ensino e livros | Loft English"
+  description={`Conheça as metodologias de ensino da Loft English: método ${site.methodName}, foco em conversação e os livros dos cursos Kids, Teens e Adults em ${site.city} (ES).`}
+>
+  <PageHero
+    eyebrow="Metodologias de ensino"
+    title="Como se aprende inglês na Loft."
+    lead="Conheça o método da Loft English e os livros que acompanham cada curso."
+  />
+
+  <section class="section pilares" aria-labelledby="pilares-title">
+    <div class="container">
+      <!-- Texto de abertura: opção 1 do quadro de textos (escolha do responsável, 16/12/2026) -->
+      <div class="intro">
+        <div class="intro__titulo" data-reveal>
+          <p class="eyebrow">{site.methodName}</p>
+          <h2 id="pilares-title">O que é a nossa metodologia.</h2>
+        </div>
+        <p class="lead intro__texto" data-reveal style="--reveal-delay:120ms">
+          A {site.methodName} é a metodologia exclusiva da Loft. Ela leva o aluno dos fundamentos aos níveis avançados,
+          com foco em pronúncia e conversação, ensino personalizado e acompanhamento pedagógico em todas as aulas.
+        </p>
+      </div>
+      <ul class="pilares__lista">
+        {
+          pilares.map((p, i) => (
+            <li class="pilar" data-reveal style={`--reveal-delay:${i * 120}ms`}>
+              <span class="pilar__icone"><Icon name={p.icon} size={26} /></span>
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section livros" aria-labelledby="livros-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Os livros de cada curso</p>
+        <h2 id="livros-title">Cada livro, uma parada nos Estados Unidos.</h2>
+        <p class="lead">Do Golden Gate, em San Francisco, a Nova York: as capas dos livros da Loft acompanham o inglês americano, que é a referência das aulas.</p>
+      </div>
+
+      {
+        visiveis.map((c) => (
+          <div class="colecao" id={`livros-${c.curso}`} data-reveal>
+            <h3 class="colecao__titulo">
+              {c.nome}
+              <small>{c.livros.length} livros {c.publico}</small>
+            </h3>
+            <ol class="trilha" tabindex="0" aria-label={`Livros do curso ${c.nome}`}>
+              {c.livros.map((l) => (
+                <li class="parada">
+                  <Image
+                    class="parada__capa"
+                    src={l.capa}
+                    alt={`Capa do livro ${c.nome} Book ${l.numero}, com ${l.lugar}`}
+                    widths={[200, 320, 440]}
+                    sizes="(min-width: 64rem) 10rem, 9rem"
+                    loading="lazy"
+                  />
+                  <span class="parada__num">Book {l.numero}</span>
+                  <span class="parada__cidade">
+                    <Icon name="map-pin" size={15} />
+                    {l.cidade}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <ConviteEmbarque />
+</BaseLayout>
+
+<style>
+  /* ---------- Abertura + pilares ---------- */
+  .intro {
+    display: grid;
+    gap: var(--sp-4) var(--sp-10);
+    margin-bottom: clamp(var(--sp-7), 2rem + 2vw, var(--sp-9));
+  }
+
+  .intro__titulo {
+    display: grid;
+    gap: var(--sp-3);
+  }
+
+  .intro h2 {
+    font-size: var(--fs-2xl);
+    font-weight: 800;
+    color: var(--brand-navy);
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+
+  .intro__texto {
+    max-width: 52ch;
+  }
+
+  @media (min-width: 64rem) {
+    .intro {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: end;
+    }
+  }
+
+  .pilares {
+    padding-bottom: 0;
+  }
+
+  .pilares__lista {
+    list-style: none;
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .pilar {
+    display: grid;
+    gap: var(--sp-3);
+    align-content: start;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    border-radius: var(--r-xl);
+    background: var(--brand-blush);
+  }
+
+  .pilar__icone {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--brand-red);
+  }
+
+  .pilar h3 {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--brand-navy);
+  }
+
+  .pilar p {
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .pilares__lista {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ---------- Trilha de livros ---------- */
+  .colecao + .colecao {
+    margin-top: clamp(var(--sp-7), 2rem + 2vw, var(--sp-9));
+  }
+
+  .colecao__titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-2) var(--sp-3);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    color: var(--brand-navy);
+  }
+
+  .colecao__titulo small {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+
+  .trilha {
+    position: relative;
+    isolation: isolate;
+    list-style: none;
+    display: flex;
+    gap: clamp(1rem, 0.6rem + 1vw, 1.5rem);
+    margin-top: var(--sp-5);
+    padding: var(--sp-2) var(--sp-1) var(--sp-5);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  /* Linha pontilhada da "viagem", atrás das capas */
+  .trilha::before {
+    content: '';
+    position: absolute;
+    left: var(--sp-4);
+    right: var(--sp-4);
+    top: 38%;
+    border-top: 2px dashed rgb(196 0 24 / 0.35);
+    z-index: -1;
+  }
+
+  .trilha:focus-visible {
+    outline: 3px solid var(--brand-red);
+    outline-offset: 4px;
+    border-radius: var(--r-md);
+  }
+
+  .parada {
+    flex: 0 0 clamp(8.5rem, 6.5rem + 5vw, 9.25rem);
+    display: grid;
+    gap: var(--sp-2);
+    align-content: start;
+    scroll-snap-align: start;
+  }
+
+  .parada:nth-child(even) {
+    margin-top: var(--sp-6);
+  }
+
+  .parada :global(.parada__capa) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 210 / 297;
+    object-fit: cover;
+    border-radius: 0.625rem;
+    box-shadow: 0 1rem 2rem -1.25rem rgb(7 29 61 / 0.55);
+    background: var(--brand-blush);
+  }
+
+  .parada__num {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--brand-navy);
+  }
+
+  .parada__cidade {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: var(--fs-sm);
+    line-height: 1.25;
+    color: var(--color-muted);
+  }
+
+  .parada__cidade :global(.icon) {
+    flex: none;
+    color: var(--brand-red);
+  }
+</style>

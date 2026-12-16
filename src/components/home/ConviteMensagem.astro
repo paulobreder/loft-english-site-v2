@@ -3,8 +3,8 @@
  * Bilhete-convite no fim de "Por dentro da Loft": chama para mandar mensagem e agendar a aula experimental.
  * Opção 3 do laboratório (08_ENTREGAS/laboratorio-whatsapp/), escolhida pelo responsável em 16/12/2026.
  * Pequeno de propósito: no computador não aumenta a altura da seção; no celular acrescenta só o mascote.
- * O botão usa o canal oficial de `trialContact()`: WhatsApp quando `contact.whatsappE164` for confirmado,
- * até lá o Instagram (o ícone e o texto para leitor de tela acompanham o canal).
+ * O botão vai direto ao WhatsApp (`trialContact()`, número informado em 16/12/2026); sem número, ao Instagram.
+ * Diferente dos outros botões de agendamento, não abre a janela de escolha (pedido do responsável).
  * Mascote: búfalo ilustrado deitado (imagem gerada com IA a partir das ilustrações do búfalo; decorativo).
  */
 import { Image } from 'astro:assets';
@@ -36,7 +36,7 @@ const cta = trialContact();
     icon={cta.channel}
     iconPosition="start"
     external
-    ariaLabel={`Mandar mensagem ${cta.via} (abre em nova aba)`}
+    ariaLabel={`Mandar mensagem pelo ${cta.channel === 'whatsapp' ? 'WhatsApp' : 'Instagram'} (abre em nova aba)`}
     class="convite__botao"
   >
     Mandar mensagem

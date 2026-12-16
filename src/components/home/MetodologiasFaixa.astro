@@ -1,0 +1,102 @@
+---
+/**
+ * Faixa curta da home que leva a /metodologias-de-ensino/ (opção H1 do laboratório 08_ENTREGAS/laboratorio-capas/).
+ * O leque é uma montagem das capas reais numa imagem só (autorizada pela proprietária em 16/12/2026).
+ */
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import { url } from '../../lib/url';
+import { site } from '../../config/site';
+import leque from '../../assets/images/metodologias/leque-capas.webp';
+---
+
+<section class="metodologias-faixa" aria-labelledby="metodologias-faixa-title">
+  <div class="container">
+    <div class="faixa on-dark" data-reveal>
+      <div class="faixa__texto">
+        <p class="faixa__rotulo">Metodologias de ensino</p>
+        <h2 id="metodologias-faixa-title">Conheça como a Loft ensina.</h2>
+        <p>O método {site.methodName} e os livros de cada curso.</p>
+        <Button href={url('/metodologias-de-ensino/')} variant="light" icon="arrow-right" class="faixa__botao">
+          Ver as metodologias
+        </Button>
+      </div>
+      <Image
+        class="faixa__leque"
+        src={leque}
+        alt=""
+        widths={[420, 720, 1080]}
+        sizes="(min-width: 64rem) 34rem, 90vw"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .metodologias-faixa {
+    padding-bottom: var(--section-y);
+  }
+
+  .faixa {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: var(--sp-5);
+    align-items: center;
+    padding: clamp(1.75rem, 1.2rem + 2vw, 2.75rem) clamp(1.5rem, 1rem + 2vw, 3rem) 0;
+    border-radius: var(--r-xl);
+    background: var(--brand-navy);
+    color: #fff;
+  }
+
+  .faixa__texto {
+    display: grid;
+    gap: var(--sp-2);
+    justify-items: start;
+  }
+
+  .faixa__rotulo {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: #ffb3bd;
+  }
+
+  .faixa h2 {
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .faixa p:not(.faixa__rotulo) {
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  .faixa :global(.faixa__botao) {
+    margin-top: var(--sp-3);
+  }
+
+  /* O leque "sai" pela borda de baixo da faixa */
+  .faixa :global(.faixa__leque) {
+    justify-self: center;
+    width: min(100%, 34rem);
+    height: auto;
+    margin-bottom: -12%;
+  }
+
+  @media (min-width: 52rem) {
+    .faixa {
+      grid-template-columns: 1fr 1.1fr;
+      padding-bottom: 0;
+    }
+
+    .faixa__texto {
+      padding-bottom: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    }
+
+    .faixa :global(.faixa__leque) {
+      align-self: end;
+      margin-top: var(--sp-4);
+    }
+  }
+</style>

@@ -50,11 +50,11 @@ const agendar = trialContact();
           <li><Icon name="compass" size={18} /> Acompanhamento pedagógico</li>
         </ul>
         <div class="hero__actions">
-          <Button href={agendar.href} external variant="light" icon="calendar" iconPosition="start" size="lg" class="hero__cta">{agendar.label}</Button>
+          <Button href={agendar.href} external escolherContato variant="light" icon="calendar" iconPosition="start" size="lg" class="hero__cta">{agendar.label}</Button>
           <Button href={url('/cursos/')} variant="ghost-light" icon="arrow-up-right" size="lg">Conheça os cursos</Button>
         </div>
         <p class="hero__nota">
-          {aulaExperimental.nota} Agendamento {agendar.channel === 'whatsapp' ? 'pelo WhatsApp' : 'pelo Instagram'}.
+          {aulaExperimental.nota} Agendamento {agendar.via}.
         </p>
       </div>
 

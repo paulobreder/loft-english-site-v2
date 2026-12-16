@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import type { IconName } from './icons';
+import { trialChooserAttrs, trialLinkHint } from '../config/site';
 
 interface Props {
   href: string;
@@ -11,6 +12,8 @@ interface Props {
   size?: 'md' | 'lg';
   class?: string;
   ariaLabel?: string;
+  /** Abre a janela de escolha de contato (aula experimental) em vez de ir direto ao link. */
+  escolherContato?: boolean;
 }
 
 const {
@@ -22,7 +25,9 @@ const {
   size = 'md',
   class: className,
   ariaLabel,
+  escolherContato = false,
 } = Astro.props;
+const escolha = escolherContato ? trialChooserAttrs : {};
 ---
 
 <a
@@ -31,11 +36,12 @@ const {
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
   aria-label={ariaLabel}
+  {...escolha}
 >
   {icon && iconPosition === 'start' && <Icon name={icon} size={18} />}
   <span><slot /></span>
   {icon && iconPosition === 'end' && <Icon name={icon} size={18} class="btn__end" />}
-  {external && <span class="visually-hidden"> (abre em nova aba)</span>}
+  {external && <span class="visually-hidden"> {escolherContato ? trialLinkHint : '(abre em nova aba)'}</span>}
 </a>
 
 <style>

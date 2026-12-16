@@ -5,7 +5,7 @@
  * ou o rodapé ficam visíveis (para nunca cobrir conteúdo útil). Respeita a área segura do iPhone.
  */
 import Icon from './Icon.astro';
-import { trialContact } from '../config/site';
+import { trialContact, trialChooserAttrs, trialLinkHint } from '../config/site';
 
 const cta = trialContact();
 ---
@@ -15,10 +15,10 @@ const cta = trialContact();
     <strong>Primeira aula gratuita</strong>
     <span>Agende sua aula experimental</span>
   </p>
-  <a class="sticky-contact__btn" href={cta.href} target="_blank" rel="noopener noreferrer">
+  <a class="sticky-contact__btn" href={cta.href} target="_blank" rel="noopener noreferrer" {...trialChooserAttrs}>
     <Icon name="calendar" size={18} />
     <span aria-hidden="true">Agendar</span>
-    <span class="visually-hidden">{cta.label} {cta.via} (abre em nova aba)</span>
+    <span class="visually-hidden">{cta.label} {cta.via} {trialLinkHint}</span>
   </a>
 </div>
 

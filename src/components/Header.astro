@@ -2,7 +2,7 @@
 import { url, routePath } from '../lib/url';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { trialContact } from '../config/site';
+import { trialContact, trialChooserAttrs, trialLinkHint } from '../config/site';
 
 const path = routePath(Astro.url.pathname);
 const cta = trialContact();
@@ -10,6 +10,7 @@ const cta = trialContact();
 const nav = [
   { label: 'Início', href: url('/'), match: (p: string) => p === '/' },
   { label: 'Cursos', href: url('/cursos/'), match: (p: string) => p.startsWith('/cursos') },
+  { label: 'Metodologia', href: url('/metodologias-de-ensino/'), match: (p: string) => p.startsWith('/metodologias-de-ensino') },
   { label: 'Sobre nós', href: url('/#sobre-nos'), match: (p: string) => p.startsWith('/nossa-historia') || p.startsWith('/por-dentro-da-loft') },
   { label: 'Equipe', href: url('/equipe/'), match: (p: string) => p.startsWith('/equipe') },
   { label: 'Contato', href: url('/contato/'), match: (p: string) => p.startsWith('/contato') },
@@ -34,10 +35,10 @@ const nav = [
       </ul>
     </nav>
 
-    <a class="site-header__cta" href={cta.href} target="_blank" rel="noopener noreferrer">
+    <a class="site-header__cta" href={cta.href} target="_blank" rel="noopener noreferrer" {...trialChooserAttrs}>
       <Icon name="calendar" size={18} />
       <span aria-hidden="true">Aula experimental</span>
-      <span class="visually-hidden">{cta.label} {cta.via} (abre em nova aba)</span>
+      <span class="visually-hidden">{cta.label} {cta.via} {trialLinkHint}</span>
     </a>
 
     <button
@@ -67,10 +68,10 @@ const nav = [
           ))
         }
       </ul>
-      <a class="mobile-menu__cta" href={cta.href} target="_blank" rel="noopener noreferrer">
+      <a class="mobile-menu__cta" href={cta.href} target="_blank" rel="noopener noreferrer" {...trialChooserAttrs}>
         <Icon name="calendar" size={20} />
         <span>{cta.label}</span>
-        <span class="visually-hidden"> (abre em nova aba)</span>
+        <span class="visually-hidden"> {trialLinkHint}</span>
       </a>
     </nav>
   </div>
@@ -154,8 +155,9 @@ const nav = [
     display: inline-flex;
     align-items: center;
     min-height: 40px;
-    padding-inline: 0.95rem;
+    padding-inline: clamp(0.6rem, 0.05rem + 0.85vw, 0.95rem);
     font-size: var(--fs-sm);
+    white-space: nowrap;
     font-weight: 500;
     color: var(--color-ink);
     text-decoration: none;
