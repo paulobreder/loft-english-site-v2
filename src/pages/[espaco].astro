@@ -116,6 +116,9 @@ const temFoto = grupos.some((g) => g.itens.some((i) => i.grande));
 
   .galeria__migalha a {
     color: var(--color-muted);
+    /* área de toque maior no celular, sem mudar o desenho */
+    padding-block: 0.7rem;
+    margin-block: -0.7rem;
   }
 
   .galeria__titulo {
@@ -179,6 +182,7 @@ const temFoto = grupos.some((g) => g.itens.some((i) => i.grande));
     display: block;
     max-width: 94vw;
     max-height: 88vh;
+    max-height: 88dvh;
     width: auto;
     height: auto;
   }

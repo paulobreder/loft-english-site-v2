@@ -80,8 +80,10 @@ const escolha = escolherContato ? trialChooserAttrs : {};
     transition: transform var(--dur-base) var(--ease-out);
   }
 
-  .btn:hover :global(.btn__end) {
-    transform: translateX(3px);
+  @media (hover: hover) {
+    .btn:hover :global(.btn__end) {
+      transform: translateX(3px);
+    }
   }
 
   .btn:active {

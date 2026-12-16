@@ -247,3 +247,8 @@ Todas retratam menores de idade.
 - Texto de abertura da página (opção 1 do quadro de textos): "O que é a nossa metodologia." Item "Metodologia" no menu de cima, depois de Cursos; rótulos do menu sem quebra de linha e com espaçamento que se ajusta (testado de 1024 a 1920 px).
 - Convite final da página: 4 rascunhos animados em `08_ENTREGAS/laboratorio-convite-metodo/` (A rota com avião, B cartão de embarque, C livro que abre, D conversa). Aguardando escolha.
 - Convite final escolhido: V3 "Sai do passaporte" (`src/components/metodologias/ConviteEmbarque.astro`), no lugar da faixa vermelha. Cartão de embarque com dados confirmados; espia de vez em quando, sobe no mouse e sai no toque (botão com aria-pressed; parado com movimento reduzido). Botão da aula experimental abre a janela de contato. Testado em 7 larguras (1440 a 360): sem overflow nem erros.
+
+## Auditoria de celular (audit-responsive, 16/12/2026)
+- Medido: 9 páginas × 320/375/390/414/768 em pé e 667/844 deitado. Sem rolagem lateral, sem erros, imagens com resolução suficiente para tela 2x/3x, viewport sem bloqueio de zoom, barra fixa respeita a área do iPhone.
+- Aplicado (sem mudança visual; capturas comparadas com o site no ar: mesma altura e desenho): efeitos de "passar o mouse" que se movem só em aparelhos com mouse (`@media (hover: hover)`), para não ficarem presos depois de um toque; área de toque do "Início" nas migalhas de 22 para 45 px (padding compensado por margem negativa); foto ampliada da galeria com `88dvh`.
+- Não aplicado (mudaria espaçamento/tamanho): links do rodapé com 40 px de altura (acima do mínimo WCAG de 24 px, abaixo dos 44 px recomendados pela Apple); crédito do mapa em 11 px.

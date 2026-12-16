@@ -469,8 +469,10 @@ const mapLink = contact.mapsUrl
       box-shadow var(--dur-base) var(--ease-out);
   }
 
-  .channel__icon--link:hover {
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    .channel__icon--link:hover {
+      transform: translateY(-2px);
+    }
   }
 
   .channel--primary .channel__icon--link:hover {

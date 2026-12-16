@@ -667,8 +667,10 @@ const jeitos: { icon: IconName; titulo: string; texto: string }[] = [
     transition: transform var(--dur-base) var(--ease-out);
   }
 
-  .convite__link:hover {
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    .convite__link:hover {
+      transform: translateY(-2px);
+    }
   }
 
   .convite :global(.convite__mascote) {

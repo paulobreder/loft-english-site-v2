@@ -299,10 +299,16 @@ const cta = trialContact();
     transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.55s, opacity 0.2s 0.55s;
   }
 
-  .cartao:hover .bilhete,
   .cartao:focus-visible .bilhete {
     animation: none;
     transform: translateY(1.2rem) rotate(-3deg);
+  }
+
+  @media (hover: hover) {
+    .cartao:hover .bilhete {
+      animation: none;
+      transform: translateY(1.2rem) rotate(-3deg);
+    }
   }
 
   .cartao.is-aberto .bilhete {

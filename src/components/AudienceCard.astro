@@ -169,8 +169,10 @@ const num = String(index + 1).padStart(2, '0');
     transition: transform var(--dur-base) var(--ease-out);
   }
 
-  .aud-card:hover .aud-card__link :global(svg) {
-    transform: translateX(4px);
+  @media (hover: hover) {
+    .aud-card:hover .aud-card__link :global(svg) {
+      transform: translateX(4px);
+    }
   }
 
   /* Área clicável do card inteiro, mantendo um único link acessível */

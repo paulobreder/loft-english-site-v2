@@ -296,8 +296,10 @@ button {
   color: var(--color-primary);
 }
 
-.arrow-link:hover svg {
-  transform: translateX(3px);
+@media (hover: hover) {
+  .arrow-link:hover svg {
+    transform: translateX(3px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
